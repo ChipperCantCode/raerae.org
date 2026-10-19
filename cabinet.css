@@ -1,0 +1,209 @@
+/* ---------- Homepage: the cabinet ---------- */
+
+.hero {
+  text-align: center;
+  padding-top: 56px;
+  padding-bottom: 24px;
+}
+
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0 0 12px;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 7vw, 68px);
+  font-weight: 800;
+}
+
+.squiggle {
+  color: var(--coral);
+  text-decoration: underline wavy var(--mustard);
+  text-underline-offset: 8px;
+}
+
+.lede {
+  max-width: 540px;
+  margin: 0 auto;
+  color: var(--ink-soft);
+}
+
+.cabinet {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding-top: 24px;
+}
+@media (min-width: 560px) { .cabinet { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .cabinet { grid-template-columns: repeat(4, 1fr); } }
+
+.drawer {
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-top: 10px solid var(--accent);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.drawer.wide { grid-column: 1 / -1; }
+
+.drawer h2 { font-size: 26px; }
+
+.hint {
+  color: var(--ink-soft);
+  font-size: 15px;
+  margin: 0 0 16px;
+}
+
+.output {
+  min-height: 3.2em;
+  margin: 16px 0 0;
+  font-weight: 700;
+}
+
+/* Fortune cookie */
+.cookie {
+  font-size: 72px;
+  background: none;
+  border: none;
+  transition: transform 0.15s;
+}
+.cookie:hover { transform: rotate(-8deg) scale(1.08); }
+.cookie.crack { animation: crack 0.4s; }
+@keyframes crack {
+  30% { transform: rotate(14deg) scale(1.2); }
+  60% { transform: rotate(-14deg) scale(0.9); }
+}
+
+/* Do not press */
+.big-red {
+  background: #e63946;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  width: 140px;
+  height: 140px;
+  font-weight: 800;
+  font-size: 17px;
+  box-shadow: 0 8px 0 #9d1c27;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.big-red:active {
+  transform: translateY(6px);
+  box-shadow: 0 2px 0 #9d1c27;
+}
+.shake { animation: shake 0.4s; }
+@keyframes shake {
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-4px); }
+}
+
+/* Gerald */
+.rock {
+  width: 150px;
+  height: 110px;
+  border: none;
+  border-radius: 55% 45% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(circle at 35% 30%, #b9aea4, #85786d 70%);
+  box-shadow: inset -8px -10px 0 rgba(0,0,0,0.12), 0 6px 0 rgba(0,0,0,0.12);
+  transition: transform 0.15s;
+}
+.rock:active { transform: scale(0.95, 1.05); }
+.rock-face {
+  font-size: 26px;
+  color: #2d241d;
+  font-weight: 700;
+}
+
+/* Generic pill button */
+.pill {
+  background: var(--accent, var(--coral));
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-weight: 700;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.18);
+}
+.pill:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.18); }
+.pill.small { padding: 8px 16px; font-size: 15px; background: var(--ink-soft); }
+
+/* Doodle pad */
+#doodle {
+  width: 100%;
+  max-width: 900px;
+  aspect-ratio: 900 / 360;
+  height: auto;
+  background: #fff;
+  border: 2px dashed var(--line);
+  border-radius: 12px;
+  touch-action: none;
+  cursor: crosshair;
+}
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 14px;
+}
+.swatches [data-color] {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid var(--paper);
+  outline: 2px solid var(--line);
+}
+.swatches [data-color].active { outline: 3px solid var(--ink); }
+.swatches .rainbow {
+  background: conic-gradient(#ff7a59, #ffc145, #2bb3a3, #6fb7ff, #8e5bd8, #ff7a59);
+}
+
+/* Jar of fireflies */
+.night {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(#141b3d, #2c2f6b 60%, #5b3f75);
+}
+.jar {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 56px;
+  background: none;
+  border: none;
+  z-index: 2;
+}
+.jar:active { transform: translateX(-50%) scale(0.9); }
+.firefly {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff3a8;
+  box-shadow: 0 0 10px 4px rgba(255, 230, 120, 0.8);
+  pointer-events: none;
+  animation: twinkle 1.6s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

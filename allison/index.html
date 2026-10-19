@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Allison Sky Knowlton</title>
+  <meta name="description" content="In memory of Allison Sky Knowlton.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/allison/allison.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+</head>
+<body>
+
+  <header class="sky">
+    <div class="wrap">
+      <h1>Allison Sky Knowlton</h1>
+
+      <!-- ✏️ EDIT ME: her years, e.g. "1985 – 2003". Delete this line if you'd rather not show them. -->
+      <p class="years">[ years ]</p>
+    </div>
+  </header>
+
+  <main class="wrap memorial">
+
+    <section class="note">
+      <!-- ✏️ EDIT ME: write anything you'd like here, in your own words.
+           A memory, what she was like, why this page exists. Each <p> is a paragraph. -->
+      <p>[ A few words about Allison, written by you. ]</p>
+      <p>[ Maybe a favorite memory, or something she always said. ]</p>
+    </section>
+
+    <section class="book">
+      <h2>From her father</h2>
+      <!-- ✏️ EDIT ME: the book's title and her dad's name, if you want to include them.
+           If there's a line from the book you'd like to quote (with his blessing), it can go in the <blockquote>. -->
+      <p>Her father wrote a book of poetry about losing her, <em>[ Book Title ]</em>, and this address, raerae.org, is printed in it. Years ago this site held pictures of Allison. Now it does again.</p>
+      <!--
+      <blockquote>
+        [ A line from the book ]
+      </blockquote>
+      -->
+    </section>
+
+    <section>
+      <h2>Photos</h2>
+      <div class="gallery" id="gallery"></div>
+      <p class="empty" id="empty">Photos coming soon.</p>
+    </section>
+
+  </main>
+
+  <!-- Full-size photo viewer (opens when you click a photo) -->
+  <dialog id="viewer" aria-label="Photo viewer">
+    <img id="viewer-img" alt="">
+    <p id="viewer-caption"></p>
+    <button id="viewer-close" aria-label="Close">×</button>
+  </dialog>
+
+  <footer>
+    <p><a href="/">← back to raerae.org</a></p>
+  </footer>
+
+  <script>
+    // ✏️ EDIT ME: HOW TO ADD PHOTOS
+    // 1. Put the image files in the "allison/photos" folder.
+    // 2. Add one line per photo below: the file name, and a caption (or "" for none).
+    // Example:  { file: "beach-2001.jpg", caption: "At the beach, summer 2001" },
+    const photos = [
+      // { file: "example.jpg", caption: "A caption" },
+    ];
+
+    const gallery = document.getElementById("gallery");
+    const viewer = document.getElementById("viewer");
+    const viewerImg = document.getElementById("viewer-img");
+    const viewerCaption = document.getElementById("viewer-caption");
+
+    if (photos.length) document.getElementById("empty").hidden = true;
+
+    photos.forEach(({ file, caption }) => {
+      const fig = document.createElement("figure");
+      const img = document.createElement("img");
+      img.src = "/allison/photos/" + file;
+      img.alt = caption || "Photo of Allison";
+      img.loading = "lazy";
+      fig.appendChild(img);
+      if (caption) {
+        const cap = document.createElement("figcaption");
+        cap.textContent = caption;
+        fig.appendChild(cap);
+      }
+      fig.addEventListener("click", () => {
+        viewerImg.src = img.src;
+        viewerImg.alt = img.alt;
+        viewerCaption.textContent = caption || "";
+        viewer.showModal();
+      });
+      gallery.appendChild(fig);
+    });
+
+    document.getElementById("viewer-close").addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
+  </script>
+</body>
+</html>

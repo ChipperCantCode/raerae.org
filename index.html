@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>raerae.org: a cabinet of curiosities</title>
+  <meta name="description" content="A small cabinet of odd little toys. Poke things. See what happens.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/cabinet.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗝️</text></svg>">
+</head>
+<body>
+
+  <header class="hero wrap">
+    <p class="kicker">est. a long time ago · re-opened 2026</p>
+    <h1>The <span class="squiggle">raerae</span> cabinet of curiosities</h1>
+    <p class="lede">Nothing useful here. Just a few odd little things to poke at. Go on, open a drawer.</p>
+  </header>
+
+  <main class="wrap cabinet">
+
+    <!-- Drawer 1: Fortune cookie -->
+    <section class="drawer" style="--accent: var(--mustard)">
+      <h2>Fortune cookie</h2>
+      <p class="hint">Crack it open. Fortunes not legally binding.</p>
+      <button class="cookie" id="cookie" aria-label="Crack the fortune cookie">🥠</button>
+      <p class="output" id="fortune" aria-live="polite">&nbsp;</p>
+    </section>
+
+    <!-- Drawer 2: Do not press -->
+    <section class="drawer" style="--accent: var(--coral)">
+      <h2>Do not press</h2>
+      <p class="hint">Seriously.</p>
+      <button class="big-red" id="nopress">DO NOT PRESS</button>
+      <p class="output" id="nopress-msg" aria-live="polite">&nbsp;</p>
+    </section>
+
+    <!-- Drawer 3: Gerald the pet rock -->
+    <section class="drawer" style="--accent: var(--teal)">
+      <h2>Gerald</h2>
+      <p class="hint">Gerald is a rock. Gerald would like to be petted.</p>
+      <button class="rock" id="rock" aria-label="Pet Gerald">
+        <span class="rock-face" id="rock-face">•ᴗ•</span>
+      </button>
+      <p class="output" id="rock-msg" aria-live="polite">Petted 0 times. Gerald remembers.</p>
+    </section>
+
+    <!-- Drawer 4: Excuse generator -->
+    <section class="drawer" style="--accent: var(--plum)">
+      <h2>Excuse-o-matic</h2>
+      <p class="hint">For when you need to get out of something.</p>
+      <button class="pill" id="excuse-btn">Generate excuse</button>
+      <p class="output" id="excuse" aria-live="polite">&nbsp;</p>
+    </section>
+
+    <!-- Drawer 5: Doodle pad -->
+    <section class="drawer wide" style="--accent: var(--sky)">
+      <h2>Doodle pad</h2>
+      <p class="hint">Draw something. Nobody's grading.</p>
+      <canvas id="doodle" width="900" height="360" aria-label="Drawing area"></canvas>
+      <div class="swatches" id="swatches">
+        <button data-color="#3b2a20" style="background:#3b2a20" aria-label="Brown"></button>
+        <button data-color="#ff7a59" style="background:#ff7a59" aria-label="Coral"></button>
+        <button data-color="#ffc145" style="background:#ffc145" aria-label="Mustard"></button>
+        <button data-color="#2bb3a3" style="background:#2bb3a3" aria-label="Teal"></button>
+        <button data-color="#8e5bd8" style="background:#8e5bd8" aria-label="Purple"></button>
+        <button data-color="rainbow" class="rainbow" aria-label="Rainbow"></button>
+        <button class="pill small" id="clear">Clear</button>
+      </div>
+    </section>
+
+    <!-- Drawer 6: Jar of fireflies -->
+    <section class="drawer wide jar-drawer" style="--accent: var(--mustard)">
+      <h2>Jar of fireflies</h2>
+      <p class="hint">Tap the jar to let one out into the sky.</p>
+      <div class="night" id="night">
+        <button class="jar" id="jar" aria-label="Release a firefly">🫙</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>✨ <a href="/allison/">For Allison Sky Knowlton</a> ✨</p>
+    <p>raerae.org</p>
+  </footer>
+
+  <script src="/cabinet.js"></script>
+</body>
+</html>

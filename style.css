@@ -1,0 +1,64 @@
+/* ---------- Shared look for raerae.org ---------- */
+
+:root {
+  --cream: #fff7ec;
+  --paper: #fffdf8;
+  --ink: #3b2a20;
+  --ink-soft: #7a6253;
+  --coral: #ff7a59;
+  --mustard: #ffc145;
+  --teal: #2bb3a3;
+  --plum: #8e5bd8;
+  --sky: #6fb7ff;
+  --line: #ecd9c4;
+  --shadow: 0 6px 0 #ecd9c4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cream: #221a15;
+    --paper: #2d231d;
+    --ink: #fbeee0;
+    --ink-soft: #c9b3a2;
+    --line: #4a3a2f;
+    --shadow: 0 6px 0 #17110d;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Nunito", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+h1, h2, h3 {
+  font-family: "Fraunces", Georgia, serif;
+  line-height: 1.15;
+  margin: 0 0 0.4em;
+}
+
+a { color: var(--coral); }
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+footer {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 15px;
+  padding: 48px 16px 40px;
+}
