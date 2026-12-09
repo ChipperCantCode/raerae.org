@@ -1,0 +1,16 @@
+.portal{max-width:860px;margin:0 auto;padding:24px 16px 64px;font-family:Nunito,system-ui,sans-serif;color:var(--ink);}
+.portal h1,.portal h2,.portal h3{font-family:Fraunces,Georgia,serif}
+.hero{text-align:center;margin-bottom:24px}.hero h1{font-size:2.6rem;margin:.2em 0}
+.stamp{color:var(--ink-soft);font-size:.85rem}
+.chipper{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:16px 20px;box-shadow:var(--shadow);margin-bottom:24px}
+.buttons{display:flex;flex-wrap:wrap;gap:10px}.btn{display:inline-block;padding:10px 14px;border-radius:12px;background:var(--mustard);color:#3b2a20;font-weight:700;text-decoration:none}
+.btn.door{background:var(--plum);color:#fff}.hint{color:var(--ink-soft);font-size:.9rem}
+.tabs{position:sticky;top:0;display:flex;gap:16px;padding:10px 0;background:var(--cream);z-index:2}.tabs a{color:var(--ink);font-weight:700}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.card header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}.card h3{margin:.2em 0;font-size:1.15rem}
+.card summary{cursor:pointer;font-weight:700}.src,.when{color:var(--ink-soft);font-size:.8rem}
+.who{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:99px;color:#fff;background:var(--teal)}
+.who-zyme{background:var(--sky)}.who-symbi{background:var(--teal)}.who-chipper{background:var(--coral)}.who-lichen{background:var(--plum)}
+blockquote{border-left:4px solid var(--mustard);margin:8px 0;padding:4px 12px;color:var(--ink-soft)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.gallery img{width:100%;border-radius:12px}
+figcaption{font-size:.85rem;color:var(--ink-soft)}footer{margin-top:32px;text-align:center}
