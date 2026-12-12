@@ -33,6 +33,13 @@
     .card b { font-family: Fraunces, serif; }
     .hint { color: #7a6253; font-size: .9em; }
     a.back { color: #6b8f3a; font-weight: 700; }
+    .lights circle { filter: drop-shadow(0 0 3px currentColor); color: #fff7b0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .open .lights circle { animation: glow 3s ease-in-out infinite alternate; }
+      .lights circle:nth-child(3n) { animation-delay: -2s; }
+      .lights circle:nth-child(3n+1) { animation-delay: -4s; }
+      @keyframes glow { from { opacity: .45; } to { opacity: 1; } }
+    }
   </style>
 </head>
 <body>
@@ -51,6 +58,34 @@
           <polygon points="150,150 55,320 245,320" fill="#6b9a44"/>
           <rect x="138" y="320" width="24" height="40" fill="#8a5a3b"/>
           <path d="M100 170 Q150 195 200 170 M85 250 Q150 285 215 250" stroke="#ffc145" stroke-width="3" fill="none" stroke-dasharray="2 7"/>
+          <g class="lights" aria-hidden="true">
+            <circle cx="100.0" cy="170.0" r="2.6" fill="#fff195"/>
+            <circle cx="110.0" cy="174.5" r="2.6" fill="#ff6969"/>
+            <circle cx="120.0" cy="178.0" r="2.6" fill="#77ffff"/>
+            <circle cx="130.0" cy="180.5" r="2.6" fill="#ffafe7"/>
+            <circle cx="140.0" cy="182.0" r="2.6" fill="#fff195"/>
+            <circle cx="150.0" cy="182.5" r="2.6" fill="#ff6969"/>
+            <circle cx="160.0" cy="182.0" r="2.6" fill="#77ffff"/>
+            <circle cx="170.0" cy="180.5" r="2.6" fill="#ffafe7"/>
+            <circle cx="180.0" cy="178.0" r="2.6" fill="#fff195"/>
+            <circle cx="190.0" cy="174.5" r="2.6" fill="#ff6969"/>
+            <circle cx="200.0" cy="170.0" r="2.6" fill="#77ffff"/>
+            <circle cx="85.0" cy="250.0" r="2.6" fill="#ffafe7"/>
+            <circle cx="94.3" cy="254.6" r="2.6" fill="#fff195"/>
+            <circle cx="103.6" cy="258.6" r="2.6" fill="#ff6969"/>
+            <circle cx="112.9" cy="261.8" r="2.6" fill="#77ffff"/>
+            <circle cx="122.1" cy="264.3" r="2.6" fill="#ffafe7"/>
+            <circle cx="131.4" cy="266.1" r="2.6" fill="#fff195"/>
+            <circle cx="140.7" cy="267.1" r="2.6" fill="#ff6969"/>
+            <circle cx="150.0" cy="267.5" r="2.6" fill="#77ffff"/>
+            <circle cx="159.3" cy="267.1" r="2.6" fill="#ffafe7"/>
+            <circle cx="168.6" cy="266.1" r="2.6" fill="#fff195"/>
+            <circle cx="177.9" cy="264.3" r="2.6" fill="#ff6969"/>
+            <circle cx="187.1" cy="261.8" r="2.6" fill="#77ffff"/>
+            <circle cx="196.4" cy="258.6" r="2.6" fill="#ffafe7"/>
+            <circle cx="205.7" cy="254.6" r="2.6" fill="#fff195"/>
+            <circle cx="215.0" cy="250.0" r="2.6" fill="#ff6969"/>
+          </g>
         </svg>
       </div>
       <div class="doors"><div></div><div></div></div>
