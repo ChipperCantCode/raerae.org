@@ -83,7 +83,7 @@ cab.addEventListener('click', e => {
   stage.style.transform = 'scale(' + zoom + ')';
   cab.style.cursor = zoom >= 2.5 ? 'zoom-out' : 'zoom-in';
 });
-fetch('ornaments.json').then(r => r.json()).then(d => {
+fetch('ornaments.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
   const start = new Date(d.christmas_day1 + 'T00:00:00');
   const day = Math.floor((Date.now() - start) / 86400000) + 1;
   document.getElementById('day').textContent = 'Day ' + day + ' of our Christmas · ' + d.ornaments.length + ' ornaments';
