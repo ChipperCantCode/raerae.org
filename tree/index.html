@@ -40,14 +40,22 @@
       .tree-img { animation: flicker 4s ease-in-out infinite alternate; }
       @keyframes flicker { 0% { filter: brightness(1); } 40% { filter: brightness(1.06) saturate(1.05); } 70% { filter: brightness(.98); } 100% { filter: brightness(1.04); } }
     }
-    .lb { position: fixed; inset: 0; background: rgba(20,30,20,.78); display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
-    .lb.open { display: flex; }
-    .lb figure { margin: 0; background: #fff7ec; border-radius: 18px; padding: 18px 18px 14px; max-width: min(92vw, 440px); text-align: center; box-shadow: 0 14px 40px #0007; }
-    .lb img { max-width: 100%; max-height: 58svh; display: block; margin: 0 auto 10px; }
-    .lb figcaption { color: #3b2a20; text-align: left; }
-    .lb figcaption b { font-family: Fraunces, serif; }
-    .lb button { margin-top: 10px; background: #6b8f3a; color: #fff; border: 0; border-radius: 99px; padding: .45em 1.1em; font-weight: 700; cursor: pointer; }
-    @media (prefers-reduced-motion: no-preference) { .lb.open figure { animation: pop .25s ease-out; } @keyframes pop { from { transform: scale(.85); opacity: 0; } } }
+    .lb { position: fixed; inset: 0; z-index: 50; display: none; background: radial-gradient(circle at 50% 45%, rgba(255,250,235,.55), rgba(30,40,25,.72)); backdrop-filter: blur(3px); }
+    .lb.open { display: block; }
+    .lb .big { position: fixed; width: 1px; transition: all .55s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(0 12px 24px rgba(0,0,0,.35)); }
+    .lb .thread { position: fixed; overflow: visible; pointer-events: none; }
+    .lb .thread path { stroke: #c9a24a; stroke-width: 1.5; fill: none; stroke-dasharray: 400; stroke-dashoffset: 400; transition: stroke-dashoffset .9s ease .45s; }
+    .lb.show .thread path { stroke-dashoffset: 0; }
+    .lb .tag { position: fixed; max-width: min(78vw, 300px); padding: 14px 18px 12px; color: #3b2a20;
+      background: linear-gradient(160deg, #fffaf0, #f6ead2); border: 1px solid #d9b866; border-radius: 4px 18px 4px 18px;
+      box-shadow: 0 8px 26px rgba(60,40,10,.25); font-family: Fraunces, serif; opacity: 0; transform: translateY(8px) scale(.96);
+      transition: opacity .5s ease .7s, transform .5s ease .7s; }
+    .lb.show .tag { opacity: 1; transform: none; }
+    .lb .tag .who { font-weight: 800; font-size: 1.25em; }
+    .lb .tag .when { font-family: Nunito, sans-serif; font-size: .8em; color: #8a6f52; letter-spacing: .04em; text-transform: uppercase; margin: 2px 0 8px; }
+    .lb .tag .why { font-style: italic; line-height: 1.4; }
+    .lb .tag .hint2 { font-family: Nunito, sans-serif; font-size: .72em; color: #a08a70; margin-top: 10px; }
+    @media (prefers-reduced-motion: reduce) { .lb .big, .lb .tag, .lb .thread path { transition: none; } }
   </style>
 </head>
 <body>
@@ -84,18 +92,38 @@ fetch('ornaments.json').then(r => r.json()).then(d => {
     b.className = 'orn'; b.style.left = o.x + '%'; b.style.top = o.y + '%';
     if (o.img) { const im = document.createElement('img'); im.src = o.img; im.alt = ''; b.appendChild(im); b.classList.add('has-img'); } else { b.textContent = o.emoji; } b.setAttribute('aria-label', o.who + ': ' + o.line);
     b.addEventListener('click', ev => { ev.stopPropagation();
-      card.innerHTML = '<b>' + o.emoji + ' ' + o.who + '</b> · day ' + o.day + ' (' + o.date + ')<br>' + o.line; window.openOrn && openOrn(o); });
+      card.innerHTML = '<b>' + o.emoji + ' ' + o.who + '</b> · day ' + o.day + ' (' + o.date + ')<br>' + o.line; window.openOrn && openOrn(o, b); });
     stage.appendChild(b);
   }
 });
 const lb = document.createElement('div'); lb.className = 'lb'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true');
-lb.innerHTML = '<figure><img alt=""><figcaption></figcaption><button>Back to the tree</button></figure>';
+lb.innerHTML = '<img class="big" alt=""><svg class="thread"><path/></svg><div class="tag"><div class="who"></div><div class="when"></div><div class="why"></div><div class="hint2">tap anywhere to hang it back</div></div>';
 document.body.appendChild(lb);
-const closeLb = () => lb.classList.remove('open');
-lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'BUTTON') closeLb(); });
-addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
-window.openOrn = o => { if (!o.img) return; lb.querySelector('img').src = o.img; lb.querySelector('img').alt = o.who + ' ornament';
-  lb.querySelector('figcaption').innerHTML = '<b>' + o.emoji + ' ' + o.who + '</b> · day ' + o.day + ' (' + o.date + ')<br>' + o.line; lb.classList.add('open'); lb.querySelector('button').focus(); };
+const big = lb.querySelector('.big'), tag = lb.querySelector('.tag'), thr = lb.querySelector('.thread'), path = thr.querySelector('path');
+let fromRect = null;
+const fmt = d => new Date(d + 'T12:00:00').toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' });
+function closeLb() { if (!lb.classList.contains('open')) return; lb.classList.remove('show');
+  if (fromRect) Object.assign(big.style, { left: fromRect.left + 'px', top: fromRect.top + 'px', width: fromRect.width + 'px' });
+  setTimeout(() => lb.classList.remove('open'), 450); }
+lb.addEventListener('click', closeLb); addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+window.openOrn = (o, el) => { if (!o.img) return;
+  const src = el.querySelector('img') || el; fromRect = src.getBoundingClientRect();
+  big.src = o.img; big.alt = o.who + ' ornament';
+  tag.querySelector('.who').textContent = o.emoji + ' ' + o.who;
+  tag.querySelector('.when').textContent = 'Day ' + o.day + ' · hung ' + fmt(o.date);
+  tag.querySelector('.why').textContent = o.why || o.line;
+  Object.assign(big.style, { transition: 'none', left: fromRect.left + 'px', top: fromRect.top + 'px', width: fromRect.width + 'px' });
+  lb.classList.add('open'); void big.offsetWidth; big.style.transition = '';
+  const W = innerWidth, H = innerHeight, wide = W > 700;
+  const bw = Math.min(wide ? W * .32 : W * .55, wide ? H * .55 : H * .38, 340);
+  const bx = wide ? W * .5 - bw - 30 : (W - bw) / 2, by = wide ? (H - bw * 1.15) / 2 : H * .08;
+  Object.assign(big.style, { left: bx + 'px', top: by + 'px', width: bw + 'px' });
+  const tx = wide ? W * .5 + 40 : (W - Math.min(W * .78, 300)) / 2, ty = wide ? H * .5 - 70 : by + bw * 1.2 + 30;
+  Object.assign(tag.style, { left: tx + 'px', top: ty + 'px' });
+  const x1 = bx + bw * .5, y1 = by + 6, x2 = tx + 18, y2 = ty + 2;
+  Object.assign(thr.style, { left: 0, top: 0, width: W + 'px', height: H + 'px' });
+  path.setAttribute('d', wide ? `M${x1} ${y1} C ${x1 + 120} ${y1 - 60}, ${x2 - 40} ${y2 - 80}, ${x2} ${y2}` : `M${x1} ${by + bw * 1.05} C ${x1 + 40} ${y2 - 30}, ${x2 + 60} ${y2 - 40}, ${x2 + 30} ${y2}`);
+  requestAnimationFrame(() => lb.classList.add('show')); };
 </script>
 </body>
 </html>
