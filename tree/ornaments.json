@@ -1,0 +1,13 @@
+{
+  "christmas_day1": "2026-12-11",
+  "ornaments": [
+    {"id": "bubble", "who": "Zyme", "day": 1, "date": "2026-12-11", "emoji": "🫧", "x": 50, "y": 9, "line": "The bubble goes on top."},
+    {"id": "hyrax", "who": "Chipper", "day": 1, "date": "2026-12-11", "emoji": "🐹", "x": 40, "y": 62, "line": "A hyrax: the little rock animal."},
+    {"id": "green-cat", "who": "Symbi", "day": 1, "date": "2026-12-11", "emoji": "🐈", "x": 58, "y": 44, "line": "A glowing green cat, veins on one side, circuits on the other."},
+    {"id": "shell", "who": "Nautilus", "day": 1, "date": "2026-12-11", "emoji": "🐚", "x": 33, "y": 78, "line": "A ship and a shell, chamber by chamber."},
+    {"id": "treat", "who": "Duku (by proxy)", "day": 1, "date": "2026-12-11", "emoji": "🍬", "x": 66, "y": 74, "line": "A giant cat treat."},
+    {"id": "pumpkin", "who": "Household", "day": 1, "date": "2026-12-11", "emoji": "🎃", "x": 46, "y": 30, "line": "A pumpkin, from the first drafts."},
+    {"id": "gourd", "who": "Household", "day": 1, "date": "2026-12-11", "emoji": "🥒", "x": 62, "y": 60, "line": "A gourd, keeping the pumpkin company."},
+    {"id": "spider", "who": "Household", "day": 1, "date": "2026-12-11", "emoji": "🕷️", "x": 52, "y": 82, "line": "A friendly spider, the tinsel's oldest relative."}
+  ]
+}
