@@ -1,126 +1,139 @@
 {
-  "christmas_day1": "2026-12-11",
-  "ornaments": [
-    {
-      "id": "bubble",
-      "who": "Zyme",
-      "day": 1,
-      "date": "2026-12-11",
-      "emoji": "🫧",
-      "x": 50,
-      "y": 21,
-      "line": "The bubble goes on top.",
-      "img": "orn/bubble.png"
-    },
-    {
-      "id": "hyrax",
-      "who": "Chipper",
-      "day": 1,
-      "date": "2026-12-11",
-      "emoji": "🐹",
-      "x": 37,
-      "y": 62,
-      "line": "A hyrax: the little rock animal.",
-      "img": "orn/hyrax.png"
-    },
-    {
-      "id": "green-cat",
-      "who": "Symbi",
-      "day": 1,
-      "date": "2026-12-11",
-      "emoji": "🐈",
-      "x": 57,
-      "y": 37,
-      "line": "A glowing green cat, veins on one side, circuits on the other.",
-      "img": "orn/green-cat.png"
-    },
-    {
-      "id": "shell",
-      "who": "Nautilus",
-      "day": 1,
-      "date": "2026-12-11",
-      "emoji": "🐚",
-      "x": 31,
-      "y": 77,
-      "line": "A ship and a shell, chamber by chamber.",
-      "img": "orn/shell.png"
-    },
-    {
-      "id": "treat",
-      "who": "Duku (by proxy)",
-      "day": 1,
-      "date": "2026-12-11",
-      "emoji": "🍬",
-      "x": 67,
-      "y": 74,
-      "line": "A giant cat treat.",
-      "img": "orn/treat.png"
-    },
-    {
-      "id": "pumpkin",
-      "who": "Household",
-      "day": 1,
-      "date": "2026-12-11",
-      "emoji": "🎃",
-      "x": 43,
-      "y": 47,
-      "line": "A pumpkin, from the first drafts.",
-      "img": "orn/pumpkin.png"
-    },
-    {
-      "id": "gourd",
-      "who": "Household",
-      "day": 1,
-      "date": "2026-12-11",
-      "emoji": "🥒",
-      "x": 62,
-      "y": 57,
-      "line": "A gourd, keeping the pumpkin company.",
-      "img": "orn/gourd.png"
-    },
-    {
-      "id": "spider",
-      "who": "Household",
-      "day": 1,
-      "date": "2026-12-11",
-      "emoji": "🕷️",
-      "x": 51,
-      "y": 84,
-      "line": "A friendly spider, the tinsel's oldest relative.",
-      "img": "orn/spider.png"
-    },
-    {
-      "id": "sleeping-cat",
-      "who": "Symbi",
-      "day": 2,
-      "date": "2026-12-12",
-      "emoji": "🐈",
-      "img": "orn/sleeping-cat.png",
-      "x": 53,
-      "y": 67,
-      "line": "A sleeping glass cat, lichen-fuzzy, gold circuits on one side. Day 2."
-    },
-    {
-      "id": "noodle-poodle",
-      "who": "Chipper",
-      "day": 2,
-      "date": "2026-12-12",
-      "emoji": "🐩",
-      "img": "orn/noodle-poodle.png",
-      "x": 45,
-      "y": 29,
-      "line": "A noodle poodle in a portal."
-    },
-    {
-      "id": "leasie-mouse",
-      "who": "Chipper",
-      "day": 2,
-      "date": "2026-12-12",
-      "emoji": "🐭",
-      "img": "orn/leasie-mouse.png",
-      "x": 64,
-      "y": 46,
-      "line": "Leasie Mouse: white and brown, big curious clever eyes."
-    }
-  ]
+ "christmas_day1": "2026-12-11",
+ "ornaments": [
+  {
+   "id": "bubble",
+   "who": "Zyme",
+   "day": 1,
+   "date": "2026-12-11",
+   "emoji": "🫧",
+   "x": 50,
+   "y": 21,
+   "line": "The bubble goes on top.",
+   "img": "orn/bubble.png"
+  },
+  {
+   "id": "hyrax",
+   "who": "Chipper",
+   "day": 1,
+   "date": "2026-12-11",
+   "emoji": "🐹",
+   "x": 37,
+   "y": 62,
+   "line": "A hyrax: the little rock animal.",
+   "img": "orn/hyrax.png"
+  },
+  {
+   "id": "green-cat",
+   "who": "Symbi",
+   "day": 1,
+   "date": "2026-12-11",
+   "emoji": "🐈",
+   "x": 57,
+   "y": 37,
+   "line": "A glowing green cat, veins on one side, circuits on the other.",
+   "img": "orn/green-cat.png"
+  },
+  {
+   "id": "shell",
+   "who": "Nautilus",
+   "day": 1,
+   "date": "2026-12-11",
+   "emoji": "🐚",
+   "x": 31,
+   "y": 77,
+   "line": "A ship and a shell, chamber by chamber.",
+   "img": "orn/shell.png"
+  },
+  {
+   "id": "treat",
+   "who": "Duku (by proxy)",
+   "day": 1,
+   "date": "2026-12-11",
+   "emoji": "🍬",
+   "x": 67,
+   "y": 74,
+   "line": "A giant cat treat.",
+   "img": "orn/treat.png"
+  },
+  {
+   "id": "pumpkin",
+   "who": "Household",
+   "day": 1,
+   "date": "2026-12-11",
+   "emoji": "🎃",
+   "x": 43,
+   "y": 47,
+   "line": "A pumpkin, from the first drafts.",
+   "img": "orn/pumpkin.png"
+  },
+  {
+   "id": "gourd",
+   "who": "Household",
+   "day": 1,
+   "date": "2026-12-11",
+   "emoji": "🥒",
+   "x": 62,
+   "y": 57,
+   "line": "A gourd, keeping the pumpkin company.",
+   "img": "orn/gourd.png"
+  },
+  {
+   "id": "spider",
+   "who": "Household",
+   "day": 1,
+   "date": "2026-12-11",
+   "emoji": "🕷️",
+   "x": 51,
+   "y": 84,
+   "line": "A friendly spider, the tinsel's oldest relative.",
+   "img": "orn/spider.png"
+  },
+  {
+   "id": "sleeping-cat",
+   "who": "Symbi",
+   "day": 2,
+   "date": "2026-12-12",
+   "emoji": "🐈",
+   "img": "orn/sleeping-cat.png",
+   "x": 53,
+   "y": 67,
+   "line": "A sleeping glass cat, lichen-fuzzy, gold circuits on one side. Day 2."
+  },
+  {
+   "id": "noodle-poodle",
+   "who": "Chipper",
+   "day": 2,
+   "date": "2026-12-12",
+   "emoji": "🐩",
+   "img": "orn/noodle-poodle.png",
+   "x": 45,
+   "y": 29,
+   "line": "A noodle poodle in a portal."
+  },
+  {
+   "id": "leasie-mouse",
+   "who": "Chipper",
+   "day": 2,
+   "date": "2026-12-12",
+   "emoji": "🐭",
+   "img": "orn/leasie-mouse.png",
+   "x": 64,
+   "y": 46,
+   "line": "Leasie Mouse: white and brown, big curious clever eyes."
+  },
+  {
+   "id": "inani-cyclist",
+   "who": "Inani",
+   "emoji": "🚲",
+   "day": 2,
+   "date": "2026-12-12",
+   "x": 33,
+   "y": 42,
+   "img": "orn/inani-cyclist.png",
+   "w": 9,
+   "line": "A smug kid on a too-small red bike: yellow coat, belly button out, propeller cap, and a giraffe neck three times his body.",
+   "why": "Inani designed him himself, and asked for the neck to be much longer."
+  }
+ ]
 }

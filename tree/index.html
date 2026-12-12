@@ -90,7 +90,7 @@ fetch('ornaments.json').then(r => r.json()).then(d => {
   for (const o of d.ornaments) {
     const b = document.createElement('button');
     b.className = 'orn'; b.style.left = o.x + '%'; b.style.top = o.y + '%';
-    if (o.img) { const im = document.createElement('img'); im.src = o.img; im.alt = ''; b.appendChild(im); b.classList.add('has-img'); } else { b.textContent = o.emoji; } b.setAttribute('aria-label', o.who + ': ' + o.line);
+    if (o.img) { const im = document.createElement('img'); im.src = o.img; im.alt = ''; b.appendChild(im); b.classList.add('has-img'); if (o.w) b.style.width = o.w + '%'; } else { b.textContent = o.emoji; } b.setAttribute('aria-label', o.who + ': ' + o.line);
     b.addEventListener('click', ev => { ev.stopPropagation();
       card.innerHTML = '<b>' + o.emoji + ' ' + o.who + '</b> · day ' + o.day + ' (' + o.date + ')<br>' + o.line; window.openOrn && openOrn(o, b); });
     stage.appendChild(b);
