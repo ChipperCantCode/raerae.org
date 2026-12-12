@@ -17,9 +17,9 @@
     .rail { flex: 1; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .rail::-webkit-scrollbar { display: none; }
     .room { flex: 0 0 100%; scroll-snap-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 10px 18px 6px; gap: 10px; }
-    .frame { position: relative; height: min(58svh, 520px); max-width: 92vw; display: grid; place-items: center; cursor: pointer; }
-    .frame img { max-height: 100%; max-width: 100%; border-radius: 14px; box-shadow: 0 10px 34px #000a; display: block;
+      padding: 8px 18px 4px; gap: 8px; overflow-y: auto; }
+    .frame { position: relative; height: min(50svh, 500px); max-width: 92vw; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .frame img { height: 100%; width: auto; max-width: 92vw; object-fit: contain; border-radius: 14px; box-shadow: 0 10px 34px #000a; display: block;
       transition: opacity .35s ease; }
     .frame img.fade { opacity: 0; }
     .tap { position: absolute; bottom: 8px; right: 10px; font-size: .75em; background: #0009; padding: 2px 8px; border-radius: 99px; color: #ddd; }
