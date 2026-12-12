@@ -99,6 +99,28 @@
       "x": 53,
       "y": 67,
       "line": "A sleeping glass cat, lichen-fuzzy, gold circuits on one side. Day 2."
+    },
+    {
+      "id": "noodle-poodle",
+      "who": "Chipper",
+      "day": 2,
+      "date": "2026-12-12",
+      "emoji": "🐩",
+      "img": "orn/noodle-poodle.png",
+      "x": 45,
+      "y": 29,
+      "line": "A noodle poodle in a portal."
+    },
+    {
+      "id": "leasie-mouse",
+      "who": "Chipper",
+      "day": 2,
+      "date": "2026-12-12",
+      "emoji": "🐭",
+      "img": "orn/leasie-mouse.png",
+      "x": 64,
+      "y": 46,
+      "line": "Leasie Mouse: white and brown, big curious clever eyes."
     }
   ]
 }

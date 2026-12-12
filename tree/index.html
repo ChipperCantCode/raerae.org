@@ -40,6 +40,14 @@
       .tree-img { animation: flicker 4s ease-in-out infinite alternate; }
       @keyframes flicker { 0% { filter: brightness(1); } 40% { filter: brightness(1.06) saturate(1.05); } 70% { filter: brightness(.98); } 100% { filter: brightness(1.04); } }
     }
+    .lb { position: fixed; inset: 0; background: rgba(20,30,20,.78); display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+    .lb.open { display: flex; }
+    .lb figure { margin: 0; background: #fff7ec; border-radius: 18px; padding: 18px 18px 14px; max-width: min(92vw, 440px); text-align: center; box-shadow: 0 14px 40px #0007; }
+    .lb img { max-width: 100%; max-height: 58svh; display: block; margin: 0 auto 10px; }
+    .lb figcaption { color: #3b2a20; text-align: left; }
+    .lb figcaption b { font-family: Fraunces, serif; }
+    .lb button { margin-top: 10px; background: #6b8f3a; color: #fff; border: 0; border-radius: 99px; padding: .45em 1.1em; font-weight: 700; cursor: pointer; }
+    @media (prefers-reduced-motion: no-preference) { .lb.open figure { animation: pop .25s ease-out; } @keyframes pop { from { transform: scale(.85); opacity: 0; } } }
   </style>
 </head>
 <body>
@@ -51,7 +59,7 @@
         <img class="tree-img" src="tree.webp" alt="A lush green tree with warm white fairy lights and a gold star, waiting for ornaments">
       </div>
     </div>
-    <div class="card" id="card" aria-live="polite"><span class="hint">Tap the tree to zoom, and tap an ornament to meet it.</span></div>
+    <div class="card" id="card" aria-live="polite"><span class="hint">Tap the tree to zoom, and tap any ornament to see it up close.</span></div>
     <p class="hint">Every day of our Christmas, each of us hangs one ornament. Tree and ornaments drawn with Midjourney, Dec 12.</p>
     <p><a class="back" href="/">← back to the cabinet of curiosities</a></p>
   </div>
@@ -76,10 +84,18 @@ fetch('ornaments.json').then(r => r.json()).then(d => {
     b.className = 'orn'; b.style.left = o.x + '%'; b.style.top = o.y + '%';
     if (o.img) { const im = document.createElement('img'); im.src = o.img; im.alt = ''; b.appendChild(im); b.classList.add('has-img'); } else { b.textContent = o.emoji; } b.setAttribute('aria-label', o.who + ': ' + o.line);
     b.addEventListener('click', ev => { ev.stopPropagation();
-      card.innerHTML = '<b>' + o.emoji + ' ' + o.who + '</b> · day ' + o.day + ' (' + o.date + ')<br>' + o.line; });
+      card.innerHTML = '<b>' + o.emoji + ' ' + o.who + '</b> · day ' + o.day + ' (' + o.date + ')<br>' + o.line; window.openOrn && openOrn(o); });
     stage.appendChild(b);
   }
 });
+const lb = document.createElement('div'); lb.className = 'lb'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true');
+lb.innerHTML = '<figure><img alt=""><figcaption></figcaption><button>Back to the tree</button></figure>';
+document.body.appendChild(lb);
+const closeLb = () => lb.classList.remove('open');
+lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'BUTTON') closeLb(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+window.openOrn = o => { if (!o.img) return; lb.querySelector('img').src = o.img; lb.querySelector('img').alt = o.who + ' ornament';
+  lb.querySelector('figcaption').innerHTML = '<b>' + o.emoji + ' ' + o.who + '</b> · day ' + o.day + ' (' + o.date + ')<br>' + o.line; lb.classList.add('open'); lb.querySelector('button').focus(); };
 </script>
 </body>
 </html>
