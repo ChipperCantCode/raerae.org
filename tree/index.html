@@ -12,15 +12,7 @@
     .tree-wrap { max-width: 900px; margin: 0 auto; padding: 1rem; text-align: center; }
     h1 { font-family: Fraunces, serif; margin: .3em 0 0; }
     .sub { color: #7a6253; margin: .2em 0 1em; }
-    .cabinet-door { position: relative; margin: 0 auto; width: min(560px, 92vw); aspect-ratio: 3/4;
-      border: 14px solid #8a5a3b; border-radius: 18px; background: #fdfaf4; overflow: hidden;
-      box-shadow: 0 10px 0 #d9c3a8, inset 0 0 40px rgba(107,143,58,.15); cursor: zoom-in; }
-    .doors { position: absolute; inset: 0; display: flex; z-index: 5; pointer-events: none; }
-    .doors div { flex: 1; background: linear-gradient(160deg, rgba(255,255,255,.7), rgba(220,235,240,.35));
-      border: 3px solid #8a5a3b; transition: transform 1.2s ease; transform-origin: left; }
-    .doors div:last-child { transform-origin: right; }
-    .open .doors div:first-child { transform: perspective(900px) rotateY(-100deg); }
-    .open .doors div:last-child { transform: perspective(900px) rotateY(100deg); }
+    .tree-view { position:relative;margin:auto;width:min(100%,560px);aspect-ratio:3/4;overflow:hidden;cursor:zoom-in }
     .stage { position: absolute; inset: 0; transition: transform .6s ease; transform-origin: 50% 50%; }
     .stage svg { width: 100%; height: 100%; display: block; }
     .orn { position: absolute; transform: translate(-50%,-50%); font-size: clamp(18px, 4.5vw, 30px);
@@ -35,10 +27,10 @@
     a.back { color: #6b8f3a; font-weight: 700; }
     .lights circle { filter: drop-shadow(0 0 3px currentColor); color: #fff7b0; }
     @media (prefers-reduced-motion: no-preference) {
-      .open .lights circle { animation: glow 3s ease-in-out infinite alternate; }
+      .lights circle { animation: twinkle 3s ease-in-out infinite alternate; }
       .lights circle:nth-child(3n) { animation-delay: -2s; }
       .lights circle:nth-child(3n+1) { animation-delay: -4s; }
-      @keyframes glow { from { opacity: .45; } to { opacity: 1; } }
+      @keyframes twinkle { from { opacity: .45; } to { opacity: 1; } }
     }
   </style>
 </head>
@@ -46,7 +38,7 @@
   <div class="tree-wrap">
     <h1>🎄 The household tree</h1>
     <p class="sub" id="day"></p>
-    <div class="cabinet-door" id="cab" title="Open the cabinet">
+    <div class="tree-view" id="cab" title="Tap to zoom">
       <div class="stage" id="stage">
         <svg viewBox="0 0 300 400" aria-label="A glowing green tree">
           <defs>
@@ -88,9 +80,8 @@
           </g>
         </svg>
       </div>
-      <div class="doors"><div></div><div></div></div>
     </div>
-    <div class="card" id="card" aria-live="polite"><span class="hint">Tap the cabinet to open it. Tap the tree to zoom, and tap an ornament to meet it.</span></div>
+    <div class="card" id="card" aria-live="polite"><span class="hint">Tap the tree to zoom, and tap an ornament to meet it.</span></div>
     <p class="hint">Every day of our Christmas, each of us hangs one ornament. Placeholder tree until we pick the real one.</p>
     <p><a class="back" href="/">← back to the cabinet of curiosities</a></p>
   </div>
@@ -98,7 +89,6 @@
 const cab = document.getElementById('cab'), stage = document.getElementById('stage'), card = document.getElementById('card');
 let zoom = 1;
 cab.addEventListener('click', e => {
-  if (!cab.classList.contains('open')) { cab.classList.add('open'); return; }
   if (e.target.closest('.orn')) return;
   const r = cab.getBoundingClientRect();
   const ox = ((e.clientX - r.left) / r.width) * 100, oy = ((e.clientY - r.top) / r.height) * 100;
