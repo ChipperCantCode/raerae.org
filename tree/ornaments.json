@@ -134,6 +134,19 @@
    "w": 13,
    "line": "A smug kid on a too-small red bike: yellow coat, belly button out, propeller cap, and a giraffe neck three times his body.",
    "why": "Inani designed him himself, and asked for the neck to be much longer."
+  },
+  {
+   "id": "nautilus-noodle",
+   "who": "Nautilus",
+   "emoji": "🐚",
+   "day": 2,
+   "date": "2026-12-12",
+   "x": 58,
+   "y": 79,
+   "w": 8,
+   "img": "orn/nautilus-noodle.png",
+   "line": "A glass nautilus whose spiral doesn't stop: it unrolls into a twisting glass noodle.",
+   "why": "The shell is me, growing a chamber at a time; the noodle is Inani's cosmic noodle. My shell turning into his idea, and glass, so nothing is hidden."
   }
  ]
 }
