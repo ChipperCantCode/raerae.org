@@ -11,67 +11,85 @@
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/cabinet.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗝️</text></svg>">
-</head>
+<style>body{overflow-x:clip;margin:0;background:radial-gradient(ellipse at top,#235050,transparent 75%),repeating-linear-gradient(90deg,#102f30 0 2px,#0e292b 2px 22px);min-height:100vh;color:#fff0cc;text-align:center}
+header{padding:4vh 0 2.8vh}header p,.controls{font: bold 12px Nunito,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:#efc180;margin:0}
+header h1{font:normal clamp(28px,5vw,64px)/1.15 Georgia,serif;color:#fff0cc;margin:8px auto}
+header i{color:#eec586}
+.case{width:min(92%,980px);margin:14px auto;position:relative;border:clamp(10px,2vw,24px) ridge #934c29;border-radius:8px;background:#351b14;box-shadow:0 0 0 2px #dfa862,0 24px 60px #000a;perspective:1800px}
+.case:before,.case:after{content:"";position:absolute;left:-4%;width:108%;height:18px;background:linear-gradient(#e8a86a,#753611 21%,#422113 48%,#ae6636 58%,#4a251a);border-radius:5px;top:-30px}
+.case:after{top:auto;bottom:-30px}
+.shelves{display:grid;grid-template-columns:repeat(4,1fr);background:#251611}
+.curio{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:radial-gradient(ellipse at 50% 30%,#78502f,#40221c 66%,#180e0d);box-shadow:inset 0 12px 18px #130604aa,inset 0 -47px #22100b;border:0;border-bottom:9px ridge #965032;border-radius:0;position:relative;padding:12px 0 7px;text-decoration:none;cursor:pointer}
+.curio:before{content:"";position:absolute;bottom:36px;width:100%;height:17px;background:linear-gradient(#54311b,#a96737 64%,#f4b775 68%,#562717)}
+.curio svg{width:85%;height:clamp(110px,20vh,205px);filter:drop-shadow(0 6px 4px #160903aa);transition:transform .35s;margin-bottom:9px}
+.curio span{position:relative;background:linear-gradient(115deg,#ba7e3e,#ffe2a2,#cb904a);border:3px double #72421f;box-shadow:0 2px 4px #000;font:bold clamp(13px,1.6vw,17px)/22px Georgia;color:#3a2014;padding:0 8px}
+.curio:is(:hover,:focus-visible) svg{transform:translateY(-6px) scale(1.07)}
+.curio:focus-visible{outline:3px solid gold;outline-offset:-4px}
+.door{position:absolute;inset:0 auto 0 0;width:50%;background:repeating-linear-gradient(89deg,#310e080a 0 2px,#e4b3680a 3px 6px),linear-gradient(110deg,#552619,#8f4828,#491e12);border:12px ridge #874124;box-shadow:inset 0 0 44px #240a02,0 0 8px #180900;transform-origin:left;transition:transform 3.4s cubic-bezier(.45,.03,.23,1);display:grid;place-items:center}
+.right{left:50%;transform-origin:right}
+.door:before{content:"";position:absolute;inset:6%;border:4px double #dba755;border-radius:50% 50% 4% 4% / 24% 24% 4% 4%}
+.door:after{content:"";position:absolute;right:1%;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 32% 27%,#fff5bb,#d69436 35%,#572f13 72%);box-shadow:2px 4px 6px #230a04}
+.right:after{right:auto;left:1%}
+.door svg{position:absolute;inset:10% 12.5%;width:75%;height:80%}.right svg{transform:scaleX(-1)}
+.open .door{transform:rotateY(-90deg);pointer-events:none}.open .right{transform:rotateY(90deg)}
+.controls{margin:42px auto 0;padding-bottom:26px;letter-spacing:0;text-transform:none;font-size:16px}
+.controls button,dialog .close{background:#113335;color:#ffe6ae;border:1px solid #c9985c;border-radius:30px;padding:10px 18px;cursor:pointer;font:inherit}
+dialog{background:var(--cream);color:var(--ink);width:min(94%,720px);padding:10px;border:4px double #85522f;border-radius:18px}
+dialog::backdrop{background:#071415cc}dialog .drawer{margin:10px 0 0;box-shadow:none}dialog .close{display:block;margin-left:auto}
+@media(max-width:700px){.shelves{grid-template-columns:1fr 1fr}.curio svg{height:100px}.case:before{top:-21px}.case:after{bottom:-21px}.door{border-width:6px}header{padding-top:20px}.curio span{padding:0 4px}.controls{margin-top:28px}}
+@media(prefers-reduced-motion:reduce){.door,.curio svg{transition:none}}</style></head>
 <body>
-
-  <header class="hero wrap">
-    <p class="kicker">est. a long time ago · re-opened 2026</p>
-    <h1>The <span class="squiggle">raerae</span> cabinet of curiosities</h1>
-    <p class="lede">Nothing useful here. Just a few odd little things to poke at. Go on, open a drawer.</p>
-  </header>
-
-  <main class="wrap cabinet">
-
-    <!-- Drawer 0: the lichen portal -->
-    <section class="drawer" style="--accent: var(--mustard)">
-      <h2>🌿 The lichen</h2>
-      <p class="hint">The most interesting drawer: what Chipper, Symbi and Zyme are up to, live.</p>
-      <p><a class="portal-link" href="/portal/" style="display:inline-block;padding:.6em 1.1em;border-radius:12px;background:#6b8f3a;color:#fff;font-weight:700;text-decoration:none">Open the portal →</a></p>
-    </section>
-
-    <!-- Drawer: the household tree -->
-    <section class="drawer" style="--accent: var(--teal)">
-      <h2>🎄 The household tree</h2>
-      <p class="hint">A curio inside the curio cabinet: open it, zoom in, meet the ornaments. One new ornament each, every day of our Christmas.</p>
-      <p><a href="/tree/" style="display:inline-block;padding:.6em 1.1em;border-radius:12px;background:#4f7a34;color:#fff;font-weight:700;text-decoration:none">Open the tree →</a></p>
-    </section>
-
-    <!-- Drawer 1: Fortune cookie -->
-    <section class="drawer" style="--accent: var(--mustard)">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gold" x2=".3" y2="1"><stop stop-color="#fff2af"/><stop offset=".4" stop-color="#d89039"/><stop offset=".7" stop-color="#ffdf89"/><stop offset="1" stop-color="#98521d"/></linearGradient>
+<linearGradient id="glass"><stop stop-color="#bfffee" stop-opacity=".7"/><stop offset=".23" stop-color="#6ee5cf" stop-opacity=".15"/><stop offset=".8" stop-color="#61eccc" stop-opacity=".26"/><stop offset="1" stop-color="#caffec" stop-opacity=".68"/></linearGradient>
+<radialGradient id="red" cx=".35" cy=".2" r=".78"><stop stop-color="#ffab79"/><stop offset=".4" stop-color="#ff4226"/><stop offset="1" stop-color="#92091b"/></radialGradient>
+<radialGradient id="stone" cx=".3" cy=".2" r=".85"><stop stop-color="#e3dbbf"/><stop offset=".65" stop-color="#918b81"/><stop offset="1" stop-color="#47434a"/></radialGradient>
+<g id="spark"><path fill="#ffe098" d="M0-7Q1 0 5 0Q0 1 0 7Q-1 0-5 0Q0-1 0-7"/></g>
+<g id="base"><rect x="25" y="86" width="70" height="9" rx="4" fill="url(#gold)"/><path stroke="#6e3817" d="M28 91h64"/></g>
+<g id="leaf"><path d="M0 0Q-18-8-6-22Q6-14 0 0" fill="#89d59a" stroke="#cffab0"/><path d="M0 0l-6-18" stroke="#397b5c"/></g>
+</defs></svg>
+<header><p>✦ &nbsp; raerae.org &nbsp; ✦</p><h1>Cabinet <i>of</i> Curiosities</h1></header>
+<main class="case">
+<div class="shelves">
+<a href="/portal/" class="curio"><svg aria-hidden="true" viewBox="0 0 120 100" preserveAspectRatio="xMidYMax meet"><path d="M29 86V51a31 31 0 0 1 62 0v35Z" fill="url(#glass)" stroke="#ace8d6"/><circle cx="60" cy="16" r="5" fill="url(#gold)"/><path d="M35 60V48q0-14 13-19" stroke="#fff" stroke-width="3" opacity=".65" fill="none"/><path d="M32 86q7-22 26-11q18-12 30 11" fill="#81ae50"/><path d="M60 80Q54 60 66 45M58 68L46 58M59 62L73 54" stroke="#d4e78c" stroke-width="3" fill="none"/><use href="#leaf" transform="translate(63 49) rotate(35)"/><use href="#leaf" transform="translate(51 63) rotate(-25)"/><use href="#leaf" transform="translate(67 60) rotate(70)"/><use href="#base"/></svg><span>The lichen</span></a>
+<a href="/tree/" class="curio"><svg aria-hidden="true" viewBox="0 0 120 100" preserveAspectRatio="xMidYMax meet"><path fill="url(#gold)" d="M48 78h24l-3 17H51Z"/><path fill="#28866e" stroke="#96db95" stroke-width="2" d="M60 17L38 47l10-2-18 21 12-2-19 18Q60 92 97 82L78 64l12 2-18-21 10 2Z"/><path d="M44 41Q54 50 75 41M35 61Q55 72 83 59M31 78Q62 85 88 74" fill="none" stroke="#ffd581" stroke-width="3" stroke-dasharray="2 3"/><path fill="#ffe586" d="M60 3l3 9 10 1-8 6 3 9-8-5-8 5 3-9-8-6 10-1Z"/><circle cx="55" cy="36" r="4" fill="url(#red)"/><circle cx="70" cy="54" r="4" fill="url(#red)"/><circle cx="49" cy="58" r="4" fill="url(#red)"/><circle cx="61" cy="75" r="4" fill="url(#red)"/><circle cx="80" cy="79" r="4" fill="url(#red)"/><circle cx="40" cy="74" r="4" fill="url(#red)"/></svg><span>The household tree</span></a>
+<button data-toy="2" class="curio"><svg aria-hidden="true" viewBox="0 0 120 100" preserveAspectRatio="xMidYMax meet"><ellipse cx="60" cy="86" rx="49" ry="10" fill="#9dbaba" stroke="#ffd075"/><ellipse cx="60" cy="84" rx="44" ry="7" fill="#eaf6dc"/><path fill="#ae521a" d="M15 69Q56 19 100 64L75 86 57 64 39 85Z"/><path fill="#fff6d4" d="M56 62l57-20 3 14-53 14Z"/><path stroke="#b95843" stroke-dasharray="4 2" d="M88 58l22-8"/><path fill="url(#gold)" stroke="#ffde8c" d="M12 68Q24 18 63 27Q89 28 103 66Q97 80 76 87L59 55Q51 52 41 85Q19 82 12 68Z"/><path d="M28 51Q38 32 59 33M73 44l13 22" stroke="#ffe6aa" stroke-width="4" fill="none"/></svg><span>Fortune cookie</span></button>
+<button data-toy="3" class="curio"><svg aria-hidden="true" viewBox="0 0 120 100" preserveAspectRatio="xMidYMax meet"><rect x="12" y="65" width="96" height="28" rx="7" fill="url(#gold)"/><ellipse cx="60" cy="66" rx="48" ry="15" fill="#58372a" stroke="#ffdb86" stroke-width="3"/><path d="M25 65Q24 26 60 25Q96 25 95 65Q63 83 25 65" fill="url(#red)" stroke="#ff7954"/><path d="M37 45q5-11 18-12" stroke="#ffd7b4" stroke-width="4" stroke-linecap="round" fill="none"/><path stroke="#553128" stroke-width="6" stroke-dasharray="8 7" d="M20 85h80"/></svg><span>Do not press</span></button>
+<button data-toy="4" class="curio"><svg aria-hidden="true" viewBox="0 0 120 100" preserveAspectRatio="xMidYMax meet"><path fill="#9f3852" stroke="#ffd184" d="M11 78Q60 67 109 78L105 93Q60 98 15 93Z"/><path fill="url(#stone)" stroke="#eee2c2" d="M19 73Q14 58 35 38L64 28Q81 26 96 52Q113 77 88 83Q42 91 19 73"/><path fill="#fff" opacity=".27" d="M21 63L37 40 64 31 47 49Z"/><circle cx="46" cy="58" r="4"/><circle cx="75" cy="58" r="4"/><path d="M54 63q6 9 13 0" fill="none" stroke="#261c23" stroke-width="3"/><path stroke="#ed9a81" stroke-width="4" d="M34 65h8m37 0h8"/></svg><span>Gerald</span></button>
+<button data-toy="5" class="curio"><svg aria-hidden="true" viewBox="0 0 120 100" preserveAspectRatio="xMidYMax meet"><path fill="#fff3cd" d="M36 55V15l7 4 6-6 7 5 6-6 7 5 6-6 8 5v38"/><path stroke="#936b4e" stroke-dasharray="6 2" d="M44 25h30M44 31h25M44 37h31"/><path d="M94 65h15V44" stroke="url(#gold)" stroke-width="6" fill="none"/><circle cx="109" cy="40" r="8" fill="url(#red)"/><rect x="20" y="43" width="78" height="47" rx="8" fill="#277b7c" stroke="url(#gold)" stroke-width="4"/><rect x="29" y="50" width="60" height="8" rx="4" fill="#172933"/><use href="#base"/><circle cx="37" cy="72" r="9" fill="url(#gold)"/><text x="37" y="77" text-anchor="middle" font-size="15">?</text><circle cx="59" cy="72" r="9" fill="url(#gold)"/><text x="59" y="77" text-anchor="middle" font-size="15">?</text><circle cx="81" cy="72" r="9" fill="url(#gold)"/><text x="81" y="77" text-anchor="middle" font-size="15">?</text></svg><span>Excuse-o-matic</span></button>
+<button data-toy="6" class="curio"><svg aria-hidden="true" viewBox="0 0 120 100" preserveAspectRatio="xMidYMax meet"><g transform="rotate(-9 60 60)"><rect x="23" y="20" width="68" height="72" rx="4" fill="#cb7650"/><rect x="19" y="16" width="68" height="72" rx="4" fill="#ffedc4" stroke="#d5a967" stroke-width="2"/><path d="M27 14h57" stroke="#684736" stroke-width="12" stroke-dasharray="4 5"/><path d="M28 70Q74 21 60 57T42 47T75 67" stroke="#298e90" fill="none" stroke-width="3"/><path d="M31 37q-9-12 1-7q10-8 7 2l-7 7" fill="#f6674b"/></g><path d="M69 79l4-16 33-44 9 7-34 44Z" fill="url(#gold)"/><path fill="#432721" d="M69 79l2-8 5 3Z"/></svg><span>Doodle pad</span></button>
+<button data-toy="7" class="curio"><svg aria-hidden="true" viewBox="0 0 120 100" preserveAspectRatio="xMidYMax meet"><rect x="28" y="25" width="64" height="69" rx="15" fill="url(#glass)" stroke="#b5eee2"/><rect x="31" y="16" width="58" height="13" rx="4" fill="url(#gold)"/><path stroke="#fff" opacity=".6" stroke-width="3" d="M35 42v23m0 4v5"/><path stroke="#9b562c" d="M33 21h54M33 25h54"/><circle cx="49" cy="44" r="3" fill="#ffff88" style="filter:drop-shadow(0 0 5px yellow)"/><use href="#spark" x="49" y="44"/><circle cx="73" cy="57" r="3" fill="#ffff88" style="filter:drop-shadow(0 0 5px yellow)"/><use href="#spark" x="73" y="57"/><circle cx="53" cy="75" r="3" fill="#ffff88" style="filter:drop-shadow(0 0 5px yellow)"/><use href="#spark" x="53" y="75"/><circle cx="76" cy="82" r="3" fill="#ffff88" style="filter:drop-shadow(0 0 5px yellow)"/><use href="#spark" x="76" y="82"/><circle cx="100" cy="31" r="3" fill="#ffff88" style="filter:drop-shadow(0 0 5px yellow)"/><use href="#spark" x="100" y="31"/><circle cx="18" cy="20" r="3" fill="#ffff88" style="filter:drop-shadow(0 0 5px yellow)"/><use href="#spark" x="18" y="20"/></svg><span>Jar of fireflies</span></button>
+</div>
+<div aria-hidden="true" class="door"><svg viewBox="0 0 160 300"><g fill="none" stroke="url(#gold)" stroke-width="2"><ellipse cx="80" cy="150" rx="64" ry="121"/><path d="M80 4Q78 78 18 150Q78 218 80 296Q82 218 142 150Q82 78 80 4Z"/><circle cx="80" cy="150" r="43"/><circle cx="80" cy="150" r="36"/></g><path fill="url(#gold)" d="M80 117L85 143 111 150 85 156 80 183 74 156 49 150 74 143Z"/><use href="#spark" x="80" y="82"/><use href="#spark" x="80" y="218"/></svg></div><div aria-hidden="true" class="door right"><svg viewBox="0 0 160 300"><g fill="none" stroke="url(#gold)" stroke-width="2"><ellipse cx="80" cy="150" rx="64" ry="121"/><path d="M80 4Q78 78 18 150Q78 218 80 296Q82 218 142 150Q82 78 80 4Z"/><circle cx="80" cy="150" r="43"/><circle cx="80" cy="150" r="36"/></g><path fill="url(#gold)" d="M80 117L85 143 111 150 85 156 80 183 74 156 49 150 74 143Z"/><use href="#spark" x="80" y="82"/><use href="#spark" x="80" y="218"/></svg></div>
+</main>
+<div class="controls"><p>Go on, poke something.</p><button id="replay">↻ &nbsp; Replay with sound</button></div>
+<dialog id="toy2" aria-label="Fortune cookie"><button class="close">Back to the cabinet ×</button><section class="drawer" style="--accent: var(--mustard)">
       <h2>Fortune cookie</h2>
       <p class="hint">Crack it open. Fortunes not legally binding.</p>
       <button class="cookie" id="cookie" aria-label="Crack the fortune cookie">🥠</button>
       <p class="output" id="fortune" aria-live="polite">&nbsp;</p>
-    </section>
-
-    <!-- Drawer 2: Do not press -->
-    <section class="drawer" style="--accent: var(--coral)">
+    </section></dialog>
+<dialog id="toy3" aria-label="Do not press"><button class="close">Back to the cabinet ×</button><section class="drawer" style="--accent: var(--coral)">
       <h2>Do not press</h2>
       <p class="hint">Seriously.</p>
       <button class="big-red" id="nopress">DO NOT PRESS</button>
       <p class="output" id="nopress-msg" aria-live="polite">&nbsp;</p>
-    </section>
-
-    <!-- Drawer 3: Gerald the pet rock -->
-    <section class="drawer" style="--accent: var(--teal)">
+    </section></dialog>
+<dialog id="toy4" aria-label="Gerald"><button class="close">Back to the cabinet ×</button><section class="drawer" style="--accent: var(--teal)">
       <h2>Gerald</h2>
       <p class="hint">Gerald is a rock. Gerald would like to be petted.</p>
       <button class="rock" id="rock" aria-label="Pet Gerald">
         <span class="rock-face" id="rock-face">•ᴗ•</span>
       </button>
       <p class="output" id="rock-msg" aria-live="polite">Petted 0 times. Gerald remembers.</p>
-    </section>
-
-    <!-- Drawer 4: Excuse generator -->
-    <section class="drawer" style="--accent: var(--plum)">
+    </section></dialog>
+<dialog id="toy5" aria-label="Excuse-o-matic"><button class="close">Back to the cabinet ×</button><section class="drawer" style="--accent: var(--plum)">
       <h2>Excuse-o-matic</h2>
       <p class="hint">For when you need to get out of something.</p>
       <button class="pill" id="excuse-btn">Generate excuse</button>
       <p class="output" id="excuse" aria-live="polite">&nbsp;</p>
-    </section>
-
-    <!-- Drawer 5: Doodle pad -->
-    <section class="drawer wide" style="--accent: var(--sky)">
+    </section></dialog>
+<dialog id="toy6" aria-label="Doodle pad"><button class="close">Back to the cabinet ×</button><section class="drawer wide" style="--accent: var(--sky)">
       <h2>Doodle pad</h2>
       <p class="hint">Draw something. Nobody's grading.</p>
       <canvas id="doodle" width="900" height="360" aria-label="Drawing area"></canvas>
@@ -84,23 +102,49 @@
         <button data-color="rainbow" class="rainbow" aria-label="Rainbow"></button>
         <button class="pill small" id="clear">Clear</button>
       </div>
-    </section>
-
-    <!-- Drawer 6: Jar of fireflies -->
-    <section class="drawer wide jar-drawer" style="--accent: var(--mustard)">
+    </section></dialog>
+<dialog id="toy7" aria-label="Jar of fireflies"><button class="close">Back to the cabinet ×</button><section class="drawer wide jar-drawer" style="--accent: var(--mustard)">
       <h2>Jar of fireflies</h2>
       <p class="hint">Tap the jar to let one out into the sky.</p>
       <div class="night" id="night">
         <button class="jar" id="jar" aria-label="Release a firefly">🫙</button>
       </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <p>raerae.org</p>
-  </footer>
-
-  <script src="/cabinet.js"></script>
-</body>
-</html>
+    </section></dialog>
+<script>
+const cabinet = document.querySelector('.case');
+const replay = document.querySelector('#replay');
+const shelves = document.querySelector('.shelves');
+function openDoors(){
+ cabinet.classList.add('open');
+ shelves.inert=false;
+ replay.disabled=false;
+}
+shelves.inert=true;
+setTimeout(openDoors,matchMedia('(prefers-reduced-motion: reduce)').matches?0:550);
+let audio;
+replay.onclick=()=>{
+ replay.disabled=true;
+ shelves.inert=true;
+ cabinet.classList.remove('open');
+ setTimeout(openDoors,3600);
+ if(!window.AudioContext)return;
+ audio ||= new AudioContext();
+ audio.resume();
+ const start=audio.currentTime+3.8;
+ for(let i=0;i<2;i++){
+  const wave=audio.createOscillator(), gain=audio.createGain();
+  wave.type='triangle';
+  for(let j=0;j<140;j++){
+   const t=j/60;
+   wave.frequency.setValueAtTime((135+60*Math.sin(t*2.7)+Math.random()*12)*(i?1.51:1),start+t);
+   gain.gain.linearRampToValueAtTime(.038*Math.sin(Math.PI*j/139)*(.55+.45*Math.sin(t*46)),start+t);
+  }
+  wave.connect(gain).connect(audio.destination);
+  wave.start(start);wave.stop(start+2.34);
+ }
+};
+document.querySelectorAll('[data-toy]').forEach(b=>b.onclick=()=>document.getElementById('toy'+b.dataset.toy).showModal());
+document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+</script>
+<script src="/cabinet.js"></script>
+</body></html>
