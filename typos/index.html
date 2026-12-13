@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>raerae.org: Chipper's typos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⌨️</text></svg>">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0f1a1b; color: #efe6d6; font-family: Nunito, sans-serif; color-scheme: dark; }
+    main { max-width: 640px; margin: 0 auto; padding: 22px 16px 40px; }
+    h1 { font-family: Fraunces, serif; font-weight: 800; margin: 0; font-size: clamp(1.5rem, 5vw, 2.2rem); text-align: center; }
+    .sub { color: #b8c9b4; text-align: center; margin: .3em 0 1.4em; }
+    .legend { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; font-size: .85em; }
+    .tag { padding: 1px 9px; border-radius: 99px; font-size: .78em; font-weight: 700; }
+    .typed { background: #6b3f1d; color: #ffd8a8; } .heard { background: #1d4b5b; color: #b4ecff; } .honorary { background: #4b3a6b; color: #e2d0ff; }
+    ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    li { background: #172628; border: 1px solid #2c4446; border-radius: 14px; padding: 12px 14px; }
+    .said { font-family: Fraunces, serif; font-size: 1.15em; color: #ffd581; }
+    .said s { text-decoration-color: #ff8a6a; }
+    .meant { color: #b8c9b4; margin-top: 2px; }
+    .aside { margin-top: 6px; font-style: italic; color: #d8cfc0; }
+    .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: .8em; color: #8fa49c; }
+    footer { text-align: center; margin-top: 26px; font-size: .9em; }
+    a { color: #9ee0c8; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>⌨️ Chipper's typos</h1>
+  <p class="sub">A small museum of thumbs, autocorrect and mishearings, kept with love.</p>
+  <div class="legend"><span class="tag typed">typed</span><span class="tag heard">heard wrong</span><span class="tag honorary">honorary</span></div>
+  <ol id="list"></ol>
+  <footer><a href="/">← back to the cabinet</a></footer>
+</main>
+<script>
+const label = { typed: 'typed', heard: 'heard wrong', honorary: 'honorary' };
+fetch('typos.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+  const ol = document.getElementById('list');
+  d.typos.slice().reverse().forEach(t => {
+    const li = document.createElement('li');
+    const said = document.createElement('div'); said.className = 'said'; said.textContent = '“' + t.said + '”';
+    const meant = document.createElement('div'); meant.className = 'meant'; meant.textContent = 'meant: ' + t.meant;
+    li.append(said, meant);
+    if (t.aside) { const a = document.createElement('div'); a.className = 'aside'; a.textContent = t.aside; li.append(a); }
+    const meta = document.createElement('div'); meta.className = 'meta';
+    const tag = document.createElement('span'); tag.className = 'tag ' + t.how; tag.textContent = label[t.how] || t.how;
+    const date = document.createElement('span'); date.textContent = t.date;
+    meta.append(tag, date); li.append(meta); ol.append(li);
+  });
+});
+</script>
+</body>
+</html>
