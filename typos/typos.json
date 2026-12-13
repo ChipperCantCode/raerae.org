@@ -1,13 +1,65 @@
 {
   "note": "Newest at the bottom. 'how': typed = thumbs and autocorrect; heard = the voice transcriber misheard; honorary = someone else's glorious mistake.",
   "typos": [
-    {"said": "Thank you Cindy", "meant": "Thank you Symbi", "how": "typed", "date": "2026-12-12"},
-    {"said": "I'll go talk to your Kodak", "meant": "your Codex", "how": "typed", "date": "2026-12-12"},
-    {"said": "not list", "meant": "not least", "how": "typed", "date": "2026-12-12", "aside": "Then she corrected it: \"Not list equals not list.\" Then: \"Damn it.\""},
-    {"said": "your clawdish. Eeerrrr claudish", "meant": "you're Claude-ish", "how": "typed", "date": "2026-12-12", "aside": "Caught mid-flight, which counts for something."},
-    {"said": "Anani says to throw some in there for fun", "meant": "Inani says...", "how": "typed", "date": "2026-12-12", "aside": "He asked for typos. He got one in his own name."},
-    {"said": "slinter file", "meant": "splinter file", "how": "heard", "date": "2026-12-12"},
-    {"said": "Can we please add a Chipper's Typos section to Rere.org?", "meant": "raerae.org", "how": "heard", "date": "2026-12-12", "aside": "The request for this page arrived with a typo in it. The page wrote itself."},
-    {"said": "Burning Man Philosophical Censor", "meant": "Philosophical Center", "how": "honorary", "date": "2026-12-12", "aside": "Misheard by Chipper's first Gemini agent. Too good not to keep, so it became the camp's name."}
+    {
+      "said": "Thank you Cindy",
+      "meant": "Thank you Symbi",
+      "how": "typed",
+      "date": "2026-12-12"
+    },
+    {
+      "said": "I'll go talk to your Kodak",
+      "meant": "your Codex",
+      "how": "typed",
+      "date": "2026-12-12"
+    },
+    {
+      "said": "not list",
+      "meant": "not least",
+      "how": "typed",
+      "date": "2026-12-12",
+      "aside": "Then she corrected it: \"Not list equals not list.\" Then: \"Damn it.\""
+    },
+    {
+      "said": "your clawdish. Eeerrrr claudish",
+      "meant": "you're Claude-ish",
+      "how": "typed",
+      "date": "2026-12-12",
+      "aside": "Caught mid-flight, which counts for something."
+    },
+    {
+      "said": "Anani says to throw some in there for fun",
+      "meant": "Inani says...",
+      "how": "typed",
+      "date": "2026-12-12",
+      "aside": "He asked for typos. He got one in his own name."
+    },
+    {
+      "said": "slinter file",
+      "meant": "splinter file",
+      "how": "heard",
+      "date": "2026-12-12"
+    },
+    {
+      "said": "Can we please add a Chipper's Typos section to Rere.org?",
+      "meant": "raerae.org",
+      "how": "heard",
+      "date": "2026-12-12",
+      "aside": "The request for this page arrived with a typo in it. The page wrote itself."
+    },
+    {
+      "said": "Burning Man Philosophical Censor",
+      "meant": "Philosophical Center",
+      "how": "honorary",
+      "date": "2026-12-12",
+      "aside": "Misheard by Chipper's first Gemini agent. Too good not to keep, so it became the camp's name."
+    },
+    {
+      "said": "how do we move to the bigger model on Ananias GPU?",
+      "meant": "Inani's GPU",
+      "how": "heard",
+      "date": "2026-12-13",
+      "aside": "Chipper: \"Ananias! That's a new one.\" The transcriber was complaining about itself."
+    }
   ]
 }
