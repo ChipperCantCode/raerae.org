@@ -36,3 +36,10 @@ body{background:#060606}
 .curio.poke svg{animation:poke .45s}
 @keyframes poke{0%{transform:none}30%{transform:translateY(-8%) rotate(-6deg)}60%{transform:translateY(-3%) rotate(5deg)}100%{transform:none}}
 @media(prefers-reduced-motion:reduce){.curio.poke svg{animation:none}.slip{transition:none}}
+/* Phones (#32): zoom in on the shelves. The cabinet grows to 180vw, centred,
+   and the crown and feet are clipped so the toys are big enough to tap. */
+@media(max-width:600px){
+  html,body{overflow-x:hidden}
+  .case{width:180vw; max-width:none; margin:-46vw 0 -27vw calc(50% - 90vw); clip-path:inset(19.3% 0 11.3% 0)}
+  .curio span{font-size:13px}
+}
