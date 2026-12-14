@@ -16,3 +16,6 @@ blockquote{border-left:4px solid var(--mustard);margin:8px 0;padding:4px 12px;co
 figcaption{font-size:.85rem;color:var(--ink-soft)}footer{margin-top:32px;text-align:center}
 
 .qs{list-style:none;padding:0;margin:.5em 0 1.2em}.qs li{background:#3b2a20;color:#fff8e6;border-left:4px solid #e0a43a;border-radius:8px;padding:.6em .8em;margin:.4em 0}
+.qs .reply{margin-top:.4em}.qs .reply summary{cursor:pointer;color:#ffd98a;font-size:.9em}
+.qs .reply textarea{display:block;width:100%;box-sizing:border-box;margin:.4em 0;padding:.5em;border-radius:6px;border:1px solid #a67a44;background:#fff8e6;color:#24150b;font:inherit;color-scheme:light}
+.qs .reply .send{background:#d89039;color:#24150b;border:1px solid #ffdf89;border-radius:6px;padding:.35em .8em;font-weight:700;cursor:pointer}
