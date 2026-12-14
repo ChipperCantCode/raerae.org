@@ -1,0 +1,29 @@
+/* The honey-oak Midjourney cabinet (Chipper's pick, 12-13; #32 step 3).
+   The picture is the cabinet; the toys sit on its glass shelves. */
+body{background:#060606}
+.case{
+  width:min(96vw, calc(86vh * 0.753), 760px); aspect-ratio:928/1232;
+  margin:6px auto 0; border:0; border-radius:0; box-shadow:none;
+  background:url(/img/cabinet.jpg) center/contain no-repeat;
+  --fx:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);--fy:linear-gradient(transparent,#000 3%,#000 95%,transparent);
+  -webkit-mask-image:var(--fx),var(--fy);-webkit-mask-composite:source-in;mask-image:var(--fx),var(--fy);mask-composite:intersect;
+}
+.case:before,.case:after{display:none}
+.door{display:none}
+.shelves{
+  position:absolute; left:32.5%; right:30.5%; top:29.5%; bottom:26%;
+  display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:12fr 12fr 12fr 9fr;
+  background:none; align-items:end;
+  opacity:0; transition:opacity 1.6s ease .2s;
+}
+.open .shelves{opacity:1}
+.curio{background:none; box-shadow:none; border:0; padding:0 0 2%; height:100%; justify-content:flex-end}
+.curio:before{display:none}
+.curio svg{width:100%; height:auto; max-height:92%; margin:0; filter:drop-shadow(0 3px 3px #000c) saturate(.85)}
+.curio span{
+  position:absolute; bottom:100%; left:50%; transform:translateX(-50%); white-space:nowrap; z-index:2;
+  font-size:12px; line-height:18px; padding:0 6px; opacity:0; pointer-events:none; transition:opacity .2s;
+}
+.curio:is(:hover,:focus-visible) span{opacity:1}
+.knot{position:absolute; left:50%; bottom:15.5%; transform:translateX(-50%); margin:0; width:clamp(28px,6%,40px); height:auto; aspect-ratio:4/3; opacity:.75}
+@media(max-width:700px){.shelves{grid-template-columns:repeat(3,1fr)}.curio svg{height:auto}}
