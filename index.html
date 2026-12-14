@@ -126,15 +126,24 @@ function openDoors(){
 shelves.inert=true;
 setTimeout(openDoors,matchMedia('(prefers-reduced-motion: reduce)').matches?0:550);
 let audio;
-replay.onclick=()=>{
+document.addEventListener('click',function firstActivation(event){
+ if(!event.isTrusted)return;
+ document.removeEventListener('click',firstActivation,true);
+ if(!replay.contains(event.target))playOpening(0);
+},true);
+replay.onclick=event=>{
  replay.disabled=true;
  shelves.inert=true;
  cabinet.classList.remove('open');
  setTimeout(openDoors,3600);
+ if(event.isTrusted)playOpening(3.8);
+};
+async function playOpening(delay){
+ try{
  if(!window.AudioContext)return;
  audio ||= new AudioContext();
- audio.resume();
- const start=audio.currentTime+3.8;
+ const start=audio.currentTime+delay;
+ await audio.resume();
  for(let i=0;i<2;i++){
   const wave=audio.createOscillator(), gain=audio.createGain();
   wave.type='triangle';
@@ -146,7 +155,8 @@ replay.onclick=()=>{
   wave.connect(gain).connect(audio.destination);
   wave.start(start);wave.stop(start+2.34);
  }
-};
+ }catch{}
+}
 document.querySelectorAll('[data-toy]').forEach(b=>b.onclick=()=>document.getElementById('toy'+b.dataset.toy).showModal());
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 </script>
