@@ -125,7 +125,7 @@ function openDoors(){
 }
 shelves.inert=true;
 setTimeout(openDoors,matchMedia('(prefers-reduced-motion: reduce)').matches?0:550);
-let audio;
+let audio, creakBuf;
 document.addEventListener('click',function firstActivation(event){
  if(!event.isTrusted)return;
  document.removeEventListener('click',firstActivation,true);
@@ -144,6 +144,13 @@ async function playOpening(delay){
  audio ||= new AudioContext();
  const start=audio.currentTime+delay;
  await audio.resume();
+ try{
+  creakBuf ||= await fetch('/audio/creak.wav').then(r=>r.arrayBuffer()).then(b=>audio.decodeAudioData(b));
+  const src=audio.createBufferSource(), vol=audio.createGain();
+  src.buffer=creakBuf; vol.gain.value=.55;
+  src.connect(vol).connect(audio.destination); src.start(start);
+  return;
+ }catch{}
  for(let i=0;i<2;i++){
   const wave=audio.createOscillator(), gain=audio.createGain();
   wave.type='triangle';
