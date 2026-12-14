@@ -52,3 +52,7 @@ body{background:#060606}
 .brass-key:active svg{transform:rotate(90deg)}
 .brass-key:disabled{opacity:.45;cursor:default}
 .brass-key:focus-visible{outline:2px solid #e8c27a;outline-offset:4px;border-radius:6px}
+/* The creak-open video sits over the cabinet picture while it plays, then fades away (#32) */
+.case video.opening{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transition:opacity .5s;z-index:0}
+.case.playing video.opening{opacity:1;transition:none}
+.shelves{z-index:1}
