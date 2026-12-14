@@ -27,3 +27,12 @@ body{background:#060606}
 .curio:is(:hover,:focus-visible) span{opacity:1}
 .knot{position:absolute; left:50%; bottom:15.5%; transform:translateX(-50%); margin:0; width:clamp(28px,6%,40px); height:auto; aspect-ratio:4/3; opacity:.75}
 @media(max-width:700px){.shelves{grid-template-columns:repeat(3,1fr)}.curio svg{height:auto}}
+/* In-place toys (#32 step 4): a paper slip pops up above the toy */
+.slip{position:absolute;z-index:5;transform:translate(-50%,-100%) scale(.6);opacity:0;pointer-events:none;
+  max-width:min(70vw,300px);width:max-content;margin:0;padding:8px 12px;border-radius:4px;
+  background:linear-gradient(#fffaf0,#f3e6c8);color:#3a2014;font:15px/1.35 Georgia,serif;text-align:center;
+  box-shadow:0 6px 18px #000c;transition:opacity .25s,transform .25s}
+.slip.show{opacity:1;transform:translate(-50%,-108%) scale(1)}
+.curio.poke svg{animation:poke .45s}
+@keyframes poke{0%{transform:none}30%{transform:translateY(-8%) rotate(-6deg)}60%{transform:translateY(-3%) rotate(5deg)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.curio.poke svg{animation:none}.slip{transition:none}}
