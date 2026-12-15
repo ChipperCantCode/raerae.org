@@ -61,3 +61,23 @@ body{background:#060606}
 .curio:is(:hover,:focus-visible) img.real{transform:translateY(-6px) scale(1.07)}
 .curio.poke img.real{animation:poke .45s}
 @media(prefers-reduced-motion:reduce){.curio.poke img.real{animation:none}}
+/* Shelf labels (Chipper 12-15): every toy wears a little brass tag, always visible */
+.curio{position:relative}
+.curio span{
+  top:auto; bottom:1%; transform:translate(-50%,50%); opacity:1; z-index:3;
+  font:600 10px/1.5 Georgia,serif; letter-spacing:.04em; color:#2b1a08; padding:0 7px; border-radius:2px;
+  background:linear-gradient(#f4d996,#c79a4c 55%,#8e6326); border:1px solid #5b3a12;
+  box-shadow:0 1px 2px #000a, inset 0 1px 0 #fff3c4;
+}
+.curio:is(:hover,:focus-visible) span{filter:brightness(1.12)}
+@media(max-width:600px){.curio span{font-size:9px; padding:0 5px}}
+/* Gerald's face changes again as you pet him: painted over the stone's own face */
+.gerald-face{position:absolute; left:55.5%; top:24%; transform:translate(-50%,-50%); z-index:2; pointer-events:none;
+  font:normal 700 clamp(7px,1.15vw,13px)/1 system-ui,sans-serif; color:#2a1c12; white-space:nowrap; padding:.15em .35em;
+  background:radial-gradient(closest-side,#8d7f68 72%,#8d7f6800); }
+@media(max-width:600px){.gerald-face{font-size:clamp(6px,2vw,11px)}}
+.gerald-face.pet{color:#6b1d2a}
+/* The real-photo toys wiggle when poked, like the old drawings did */
+.curio.poke img.real{animation:poke .45s}
+@media(prefers-reduced-motion:reduce){.curio.poke img.real{animation:none}}
+.curio span{white-space:normal; width:max-content; max-width:92%; text-align:center; line-height:1.2; padding:1px 6px}

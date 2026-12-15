@@ -19,6 +19,7 @@
     slip.classList.remove("show"); void slip.offsetWidth; slip.classList.add("show");
     clearTimeout(timer); timer = setTimeout(() => slip.classList.remove("show"), 5200);
   }
+  { const gf = document.querySelector(".gerald-face"), rf = document.getElementById("rock-face"); if (gf && rf) gf.textContent = rf.textContent; }
   document.querySelectorAll(".shelves [data-toy]").forEach(b => {
     const pair = inPlace[b.dataset.toy];
     if (!pair) return;
@@ -28,6 +29,9 @@
       inner.click();
       b.classList.remove("poke"); void b.offsetWidth; b.classList.add("poke");
       say(b, out.textContent.trim());
+      const gf = b.querySelector(".gerald-face"), rf = document.getElementById("rock-face");
+      if (gf && rf) { gf.textContent = "≧ᴗ≦"; gf.classList.add("pet"); clearTimeout(gf._t);
+        gf._t = setTimeout(() => { gf.textContent = rf.textContent; gf.classList.remove("pet"); }, 900); }
     };
   });
 })();

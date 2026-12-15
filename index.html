@@ -39,7 +39,7 @@ dialog{background:var(--cream);color:var(--ink);width:min(94%,720px);padding:10p
 dialog::backdrop{background:#071415cc}dialog .drawer{margin:10px 0 0;box-shadow:none}dialog .close{display:block;margin-left:auto}
 @media(max-width:700px){.shelves{grid-template-columns:1fr 1fr}.curio svg{height:100px}.case:before{top:-21px}.case:after{bottom:-21px}.door{border-width:6px}header{padding-top:20px}.curio span{padding:0 4px}.controls{margin-top:28px}}
 @media(prefers-reduced-motion:reduce){.door,.curio svg{transition:none}}</style>
-<link rel="stylesheet" href="/cabinet-mj.css"></head>
+<link rel="stylesheet" href="/cabinet-mj.css?v=20261215b"></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="gold" x2=".3" y2="1"><stop stop-color="#fff2af"/><stop offset=".4" stop-color="#d89039"/><stop offset=".7" stop-color="#ffdf89"/><stop offset="1" stop-color="#98521d"/></linearGradient>
@@ -59,7 +59,7 @@ dialog::backdrop{background:#071415cc}dialog .drawer{margin:10px 0 0;box-shadow:
 <a href="/typos/" class="curio"><img class="real" src="/img/toys/typewriter.png" alt="" width="320" height="214" loading="lazy"><span>Chipper's typos</span></a>
 <button data-toy="2" class="curio"><img class="real" src="/img/toys/fortune.png" alt="" width="320" height="185" loading="lazy"><span>Fortune cookie</span></button>
 <button data-toy="3" class="curio"><img class="real" src="/img/toys/button.png" alt="" width="320" height="275" loading="lazy"><span>Do not press</span></button>
-<button data-toy="4" class="curio"><img class="real" src="/img/toys/gerald.png" alt="" width="320" height="199" loading="lazy"><span>Gerald</span></button>
+<button data-toy="4" class="curio"><img class="real" src="/img/toys/gerald.png" alt="" width="320" height="199" loading="lazy"><i class="gerald-face" aria-hidden="true">•ᴗ•</i><span>Gerald</span></button>
 <button data-toy="5" class="curio"><img class="real" src="/img/toys/excuse.png" alt="" width="320" height="419" loading="lazy"><span>Excuse-o-matic</span></button>
 <button data-toy="6" class="curio"><img class="real" src="/img/toys/doodle.png" alt="" width="320" height="227" loading="lazy"><span>Doodle pad</span></button>
 <button data-toy="7" class="curio"><img class="real" src="/img/toys/fireflies.png" alt="" width="260" height="398" loading="lazy"><span>Jar of fireflies</span></button>
@@ -186,5 +186,5 @@ document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog')
 </script>
 <script src="/cabinet.js"></script>
 <script src="/knot.js"></script>
-<script src="/toys-inplace.js"></script>
+<script src="/toys-inplace.js?v=20261215"></script>
 </body></html>
