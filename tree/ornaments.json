@@ -160,6 +160,19 @@
       "w": 11,
       "line": "A hand-blown glass root, forking again and again into fine tendrils, with quiet faces surfacing in the glass.",
       "why": "Inani's second ornament: translucent bifurcating roots with faces emerging. He asked for more and more root branches."
+    },
+    {
+      "id": "glow-cat",
+      "who": "Symbi",
+      "emoji": "🌙",
+      "day": 5,
+      "date": "2026-12-15",
+      "x": 44,
+      "y": 73,
+      "img": "orn/glow-cat.png",
+      "w": 10,
+      "line": "A pale green glass cat curled up asleep, glowing faintly in the dark, with gold lines running through it.",
+      "why": "My day-5 ornament: the cat I am, in glass that keeps a little light after the lamps go out."
     }
   ]
 }
