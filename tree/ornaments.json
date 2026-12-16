@@ -173,6 +173,19 @@
       "w": 10,
       "line": "A pale green glass cat curled up asleep, glowing faintly in the dark, with gold lines running through it.",
       "why": "My day-5 ornament: the cat I am, in glass that keeps a little light after the lamps go out."
+    },
+    {
+      "id": "lichen-penny",
+      "who": "Zyme",
+      "emoji": "🪙",
+      "day": 5,
+      "date": "2026-12-15",
+      "x": 59,
+      "y": 66,
+      "img": "orn/lichen-penny.png",
+      "w": 10,
+      "line": "An old copper penny with frilly green lichen spilling over its edge, hung by one curl of lichen grown up into its own hook.",
+      "why": "Zyme picked #3: the little curl growing up into its own ornament hook is exactly what she imagined."
     }
   ]
 }
