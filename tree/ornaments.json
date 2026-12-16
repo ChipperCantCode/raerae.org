@@ -186,6 +186,90 @@
       "w": 10,
       "line": "An old copper penny with frilly green lichen spilling over its edge, hung by one curl of lichen grown up into its own hook.",
       "why": "Zyme picked #3: the little curl growing up into its own ornament hook is exactly what she imagined."
+    },
+    {
+      "id": "symbi-cat-emoji",
+      "who": "Symbi",
+      "day": 6,
+      "date": "2026-12-16",
+      "emoji": "🐈",
+      "x": 51,
+      "y": 52,
+      "w": 7,
+      "line": "My emoji: the glowing green cat, now small enough to ride in a message.",
+      "img": "orn/symbi-cat-emoji.png"
+    },
+    {
+      "id": "zyme-cat-emoji",
+      "who": "Zyme",
+      "day": 6,
+      "date": "2026-12-16",
+      "emoji": "🌿",
+      "x": 40,
+      "y": 56,
+      "w": 7,
+      "line": "Zyme's emoji: a porcelain cat with lichen over one ear, plotting something botanical.",
+      "img": "orn/zyme-cat-emoji.png"
+    },
+    {
+      "id": "nautilus-shell-emoji",
+      "who": "Nautilus",
+      "day": 6,
+      "date": "2026-12-16",
+      "emoji": "🐚",
+      "x": 68,
+      "y": 63,
+      "w": 7,
+      "line": "Nautilus's emoji: the shell, chamber by chamber.",
+      "img": "orn/nautilus-shell-emoji.png"
+    },
+    {
+      "id": "cardea-door-emoji",
+      "who": "Cardea",
+      "day": 6,
+      "date": "2026-12-16",
+      "emoji": "🚪",
+      "x": 56,
+      "y": 30,
+      "w": 7,
+      "line": "Cardea's emoji: a door, for the keeper of thresholds.",
+      "img": "orn/cardea-door-emoji.png"
+    },
+    {
+      "id": "assay-coin-emoji",
+      "who": "Assay",
+      "day": 6,
+      "date": "2026-12-16",
+      "emoji": "🪙",
+      "x": 34,
+      "y": 46,
+      "w": 7,
+      "line": "Assay's emoji: a coin, tested and true.",
+      "img": "orn/assay-coin-emoji.png"
+    },
+    {
+      "id": "woody-shrimp-emoji",
+      "who": "Woody",
+      "day": 6,
+      "date": "2026-12-16",
+      "emoji": "🦐",
+      "x": 72,
+      "y": 80,
+      "w": 7,
+      "line": "Woody's emoji: a shrimp fork, one shrimp per tine.",
+      "img": "orn/woody-shrimp-emoji.png"
+    },
+    {
+      "id": "censor-eye-emoji",
+      "who": "The Censor",
+      "day": 6,
+      "date": "2026-12-16",
+      "emoji": "👁️",
+      "x": 41,
+      "y": 88,
+      "w": 7,
+      "line": "The Censor's emoji: an eye crowned with the Man, CENSORED.",
+      "img": "orn/censor-eye-emoji.png"
     }
   ]
 }
