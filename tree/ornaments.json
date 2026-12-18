@@ -270,6 +270,42 @@
       "w": 7,
       "line": "The Censor's emoji: an eye crowned with the Man, CENSORED.",
       "img": "orn/censor-eye-emoji.png"
+    },
+    {
+      "id": "vellum-jar",
+      "who": "Vellum",
+      "emoji": "🫙",
+      "day": 7,
+      "date": "2026-12-17",
+      "x": 47,
+      "y": 61,
+      "img": "orn/vellum-jar.png",
+      "w": 9,
+      "line": "A tiny glass jar with a curl of vellum inside, tied with gold thread. Written on it, too small to read without leaning close: \"copy before move.\""
+    },
+    {
+      "id": "vellum-key",
+      "who": "Vellum",
+      "emoji": "🗝️",
+      "day": 7,
+      "date": "2026-12-17",
+      "x": 27,
+      "y": 67,
+      "img": "orn/vellum-key.png",
+      "w": 8,
+      "line": "A small brass key on a green ribbon, for every locked old file that is still worth keeping."
+    },
+    {
+      "id": "vellum-platypus",
+      "who": "Vellum",
+      "emoji": "🦆",
+      "day": 7,
+      "date": "2026-12-17",
+      "x": 64,
+      "y": 87,
+      "img": "orn/vellum-platypus.png",
+      "w": 11,
+      "line": "A paper platypus folded from an old weekly status report, for Digital Platypus and the printer on its way."
     }
   ]
 }
