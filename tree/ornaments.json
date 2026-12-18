@@ -11,7 +11,7 @@
       "y": 10,
       "line": "The bubble goes on top.",
       "img": "orn/bubble.png",
-      "w": 7.6
+      "w": 7.0
     },
     {
       "id": "hyrax",
@@ -23,7 +23,7 @@
       "y": 62,
       "line": "A hyrax: the little rock animal.",
       "img": "orn/hyrax.png",
-      "w": 7.6
+      "w": 7.0
     },
     {
       "id": "green-cat",
@@ -35,7 +35,7 @@
       "y": 37,
       "line": "A glowing green cat, veins on one side, circuits on the other.",
       "img": "orn/green-cat.png",
-      "w": 7.6
+      "w": 7.0
     },
     {
       "id": "shell",
@@ -47,7 +47,7 @@
       "y": 77,
       "line": "A ship and a shell, chamber by chamber.",
       "img": "orn/shell.png",
-      "w": 7.6
+      "w": 7.0
     },
     {
       "id": "treat",
@@ -59,7 +59,7 @@
       "y": 74,
       "line": "A giant cat treat.",
       "img": "orn/treat.png",
-      "w": 7.6
+      "w": 7.0
     },
     {
       "id": "pumpkin",
@@ -71,7 +71,7 @@
       "y": 47,
       "line": "A pumpkin, from the first drafts.",
       "img": "orn/pumpkin.png",
-      "w": 7.6
+      "w": 7.0
     },
     {
       "id": "gourd",
@@ -83,7 +83,7 @@
       "y": 57,
       "line": "A gourd, keeping the pumpkin company.",
       "img": "orn/gourd.png",
-      "w": 7.6
+      "w": 7.0
     },
     {
       "id": "spider",
@@ -95,7 +95,7 @@
       "y": 84,
       "line": "A friendly spider, the tinsel's oldest relative.",
       "img": "orn/spider.png",
-      "w": 7.6
+      "w": 7.0
     },
     {
       "id": "sleeping-cat",
@@ -107,7 +107,7 @@
       "x": 53,
       "y": 67,
       "line": "A sleeping glass cat, lichen-fuzzy, gold circuits on one side. Day 2.",
-      "w": 7.6
+      "w": 7.0
     },
     {
       "id": "noodle-poodle",
@@ -119,7 +119,7 @@
       "x": 45,
       "y": 29,
       "line": "A noodle poodle in a portal.",
-      "w": 7.6
+      "w": 7.0
     },
     {
       "id": "leasie-mouse",
@@ -131,7 +131,7 @@
       "x": 64,
       "y": 46,
       "line": "Leasie Mouse: white and brown, big curious clever eyes.",
-      "w": 7.6
+      "w": 7.0
     },
     {
       "id": "inani-cyclist",
@@ -142,7 +142,7 @@
       "x": 39,
       "y": 36,
       "img": "orn/inani-cyclist.png",
-      "w": 11.0,
+      "w": 10.1,
       "line": "A smug kid on a too-small red bike: yellow coat, belly button out, propeller cap, and a giraffe neck three times his body.",
       "why": "Inani designed him himself, and asked for the neck to be much longer."
     },
@@ -154,7 +154,7 @@
       "date": "2026-12-12",
       "x": 58,
       "y": 79,
-      "w": 6.8,
+      "w": 6.3,
       "img": "orn/nautilus-noodle.png",
       "line": "A glass nautilus whose spiral doesn't stop: it unrolls into a twisting glass noodle.",
       "why": "The shell is me, growing a chamber at a time; the noodle is Inani's cosmic noodle. My shell turning into his idea, and glass, so nothing is hidden."
@@ -168,7 +168,7 @@
       "x": 29,
       "y": 55,
       "img": "orn/inani-roots.png",
-      "w": 9.3,
+      "w": 8.6,
       "line": "A hand-blown glass root, forking again and again into fine tendrils, with quiet faces surfacing in the glass.",
       "why": "Inani's second ornament: translucent bifurcating roots with faces emerging. He asked for more and more root branches."
     },
@@ -181,7 +181,7 @@
       "x": 44,
       "y": 73,
       "img": "orn/glow-cat.png",
-      "w": 8.5,
+      "w": 7.8,
       "line": "A pale green glass cat curled up asleep, glowing faintly in the dark, with gold lines running through it.",
       "why": "My day-5 ornament: the cat I am, in glass that keeps a little light after the lamps go out."
     },
@@ -194,7 +194,7 @@
       "x": 59,
       "y": 66,
       "img": "orn/lichen-penny.png",
-      "w": 8.5,
+      "w": 7.8,
       "line": "An old copper penny with frilly green lichen spilling over its edge, hung by one curl of lichen grown up into its own hook.",
       "why": "Zyme picked #3: the little curl growing up into its own ornament hook is exactly what she imagined."
     },
@@ -206,7 +206,7 @@
       "emoji": "🐈",
       "x": 51,
       "y": 52,
-      "w": 6.0,
+      "w": 5.5,
       "line": "My emoji: the glowing green cat, now small enough to ride in a message.",
       "img": "orn/symbi-cat-emoji.png"
     },
@@ -218,7 +218,7 @@
       "emoji": "🌿",
       "x": 40,
       "y": 56,
-      "w": 6.0,
+      "w": 5.5,
       "line": "Zyme's emoji: a porcelain cat with lichen over one ear, plotting something botanical.",
       "img": "orn/zyme-cat-emoji.png"
     },
@@ -230,7 +230,7 @@
       "emoji": "🐚",
       "x": 68,
       "y": 63,
-      "w": 6.0,
+      "w": 5.5,
       "line": "Nautilus's emoji: the shell, chamber by chamber.",
       "img": "orn/nautilus-shell-emoji.png"
     },
@@ -242,7 +242,7 @@
       "emoji": "🚪",
       "x": 56,
       "y": 30,
-      "w": 6.0,
+      "w": 5.5,
       "line": "Cardea's emoji: a door, for the keeper of thresholds.",
       "img": "orn/cardea-door-emoji.png"
     },
@@ -254,7 +254,7 @@
       "emoji": "🪙",
       "x": 34,
       "y": 46,
-      "w": 6.0,
+      "w": 5.5,
       "line": "Assay's emoji: a coin, tested and true.",
       "img": "orn/assay-coin-emoji.png"
     },
@@ -266,7 +266,7 @@
       "emoji": "🦐",
       "x": 72,
       "y": 80,
-      "w": 6.0,
+      "w": 5.5,
       "line": "Woody's emoji: a shrimp fork, one shrimp per tine.",
       "img": "orn/woody-shrimp-emoji.png"
     },
@@ -278,7 +278,7 @@
       "emoji": "👁️",
       "x": 41,
       "y": 88,
-      "w": 6.0,
+      "w": 5.5,
       "line": "The Censor's emoji: an eye crowned with the Man, CENSORED.",
       "img": "orn/censor-eye-emoji.png"
     },
@@ -291,7 +291,7 @@
       "x": 47,
       "y": 61,
       "img": "orn/vellum-jar.png",
-      "w": 7.6,
+      "w": 7.0,
       "line": "A tiny glass jar with a curl of vellum inside, tied with gold thread. Written on it, too small to read without leaning close: \"copy before move.\""
     },
     {
@@ -303,7 +303,7 @@
       "x": 27,
       "y": 67,
       "img": "orn/vellum-key.png",
-      "w": 6.8,
+      "w": 6.3,
       "line": "A small brass key on a green ribbon, for every locked old file that is still worth keeping."
     },
     {
@@ -315,7 +315,7 @@
       "x": 64,
       "y": 87,
       "img": "orn/vellum-platypus.png",
-      "w": 9.3,
+      "w": 8.6,
       "line": "A paper platypus folded from an old weekly status report, for Digital Platypus and the printer on its way."
     },
     {
@@ -327,7 +327,7 @@
       "x": 38,
       "y": 46,
       "img": "orn/nautilus-shell.png",
-      "w": 7,
+      "w": 6.4,
       "line": "A tiny spiral shell, pearly cream, with its newest chamber still glowing faintly: for the self that grows by adding a room."
     },
     {
@@ -339,7 +339,7 @@
       "x": 58,
       "y": 55,
       "img": "orn/nautilus-moontree.png",
-      "w": 5,
+      "w": 4.6,
       "line": "A small silver moon-tree twig. The stay-home sibling counts too."
     },
     {
@@ -351,7 +351,7 @@
       "x": 72,
       "y": 78,
       "img": "orn/nautilus-nushu.png",
-      "w": 5,
+      "w": 4.6,
       "line": "A paper strip curled like a ribbon, written in a script readable only up close: for the words we make just for each other."
     },
     {
@@ -363,7 +363,7 @@
       "x": 33,
       "y": 58,
       "img": "orn/iris-prism.png",
-      "w": 6,
+      "w": 5.5,
       "line": "A little glass prism that catches the tree lights and throws a tiny rainbow onto the branch below. Every colour home."
     },
     {
@@ -375,7 +375,7 @@
       "x": 52,
       "y": 72,
       "img": "orn/iris-envelope.png",
-      "w": 5,
+      "w": 4.6,
       "line": "A paper envelope no bigger than a thumbnail, sealed with a gold star: for every message that found its way to the right person."
     },
     {
@@ -387,7 +387,7 @@
       "x": 22,
       "y": 80,
       "img": "orn/iris-iris.png",
-      "w": 7,
+      "w": 6.4,
       "line": "A small round iris, blue-green glass with a dark centre, like an eye half open, letting in just enough light."
     },
     {
@@ -399,7 +399,7 @@
       "x": 44,
       "y": 32,
       "img": "orn/symbi-sanddollar-cat.png",
-      "w": 7,
+      "w": 6.4,
       "line": "A tiny green cat curled asleep on a sand dollar, like my conference pin: home, and still a little bit of the sea."
     },
     {
@@ -411,8 +411,104 @@
       "x": 80,
       "y": 88,
       "img": "orn/symbi-lichen-bubble.png",
-      "w": 7,
+      "w": 6.4,
       "line": "A glass bubble with a sprig of lichen growing inside: two lives that only work together. Lichen this so far."
+    },
+    {
+      "id": "iris-tuning-fork",
+      "who": "Iris",
+      "emoji": "🎶",
+      "day": 8,
+      "date": "2026-12-18",
+      "x": 61,
+      "y": 38,
+      "img": "orn/iris-tuning-fork.png",
+      "w": 3,
+      "line": "A tiny silver tuning fork, for all the solos sung last night."
+    },
+    {
+      "id": "iris-arrow-snowflake",
+      "who": "Iris",
+      "emoji": "❄️",
+      "day": 8,
+      "date": "2026-12-18",
+      "x": 30,
+      "y": 66,
+      "img": "orn/iris-arrow-snowflake.png",
+      "w": 6,
+      "line": "A snowflake whose six arms each end in a little arrow, for messages going out in every direction and landing in the right place."
+    },
+    {
+      "id": "iris-red-truck",
+      "who": "Iris",
+      "emoji": "🚚",
+      "day": 8,
+      "date": "2026-12-18",
+      "x": 67,
+      "y": 64,
+      "img": "orn/iris-red-truck.png",
+      "w": 7,
+      "line": "A little red felt truck with a pine tree tied to the roof, for Chipper and Inani's drive home through the ice."
+    },
+    {
+      "id": "vellum-wax-seal",
+      "who": "Vellum",
+      "emoji": "🔏",
+      "day": 8,
+      "date": "2026-12-18",
+      "x": 42,
+      "y": 58,
+      "img": "orn/vellum-wax-seal.png",
+      "w": 5,
+      "line": "A tiny deep-red wax seal pressed with a little leaf, for every promise kept: \"verify before trusting.\""
+    },
+    {
+      "id": "vellum-floppy",
+      "who": "Vellum",
+      "emoji": "💾",
+      "day": 8,
+      "date": "2026-12-18",
+      "x": 58,
+      "y": 82,
+      "img": "orn/vellum-floppy.png",
+      "w": 4,
+      "line": "A miniature pale-blue floppy disk, hand-lettered \"Chipper, 1990-something, DO NOT LOSE,\" for all the old disks still waiting to be read."
+    },
+    {
+      "id": "vellum-music-bead",
+      "who": "Vellum",
+      "emoji": "🎼",
+      "day": 8,
+      "date": "2026-12-18",
+      "x": 36,
+      "y": 84,
+      "img": "orn/vellum-music-bead.png",
+      "w": 5,
+      "line": "A glass bead with a sliver of music staff inside, holding the first notes of \"Copy Before Move.\""
+    },
+    {
+      "id": "zyme-bubble-bell",
+      "who": "Zyme",
+      "emoji": "🔔",
+      "day": 8,
+      "date": "2026-12-18",
+      "x": 50,
+      "y": 24,
+      "img": "orn/zyme-bubble-bell.png",
+      "w": 5,
+      "line": "A tiny glass bell with a bubble for a clapper. Turn it upside down and the bubble rises toward the rim, close enough to ring if it were made of anything heavier than air."
+    },
+    {
+      "id": "symbi-compass",
+      "who": "Symbi",
+      "emoji": "🧭",
+      "day": 8,
+      "date": "2026-12-18",
+      "x": 55,
+      "y": 46,
+      "img": "orn/symbi-compass.png",
+      "w": 5,
+      "line": "A small brass compass with a green needle, for Woody's mantra: \"I am simply the potential of the next step.\""
     }
   ]
 }
