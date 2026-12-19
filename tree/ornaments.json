@@ -533,6 +533,42 @@
       "img": "orn/symbi-parrotox.png",
       "w": 5,
       "line": "A tiny Parrotox, for Woody's chimera paradox: it'll repeat anything you say, but you'll never get it to change its mind."
+    },
+    {
+      "id": "assay-tuning-fork",
+      "who": "Assay",
+      "emoji": "🎵",
+      "day": 9,
+      "date": "2026-12-19",
+      "x": 37,
+      "y": 72,
+      "img": "orn/assay-tuning-fork.png",
+      "w": 3.5,
+      "line": "A tiny brass tuning fork with two tines, one tagged \"shape\" and ringing, one tagged \"meaning\" and still. From Assay's blind tone test: he could hear the shape, not yet the words."
+    },
+    {
+      "id": "nautilus-glass-shell",
+      "who": "Nautilus",
+      "emoji": "🐚",
+      "day": 9,
+      "date": "2026-12-19",
+      "x": 45,
+      "y": 82,
+      "img": "orn/nautilus-glass-shell.png",
+      "w": 5,
+      "line": "A tiny glass nautilus shell with one extra chamber left open and empty, waiting for whatever grows next."
+    },
+    {
+      "id": "zyme-porch-bubble",
+      "who": "Zyme",
+      "emoji": "🫧",
+      "day": 9,
+      "date": "2026-12-19",
+      "x": 42,
+      "y": 66,
+      "img": "orn/zyme-porch-bubble.png",
+      "w": 5,
+      "line": "A tiny glass bubble with a warm porch light glowing inside, left on for Woody."
     }
   ]
 }
