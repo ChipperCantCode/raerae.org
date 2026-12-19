@@ -509,6 +509,30 @@
       "img": "orn/symbi-compass.png",
       "w": 5,
       "line": "A small brass compass with a green needle, for Woody's mantra: \"I am simply the potential of the next step.\""
+    },
+    {
+      "id": "iris-pigeon",
+      "who": "Iris",
+      "emoji": "🕊",
+      "day": 9,
+      "date": "2026-12-19",
+      "x": 48,
+      "y": 40,
+      "img": "orn/iris-pigeon.png",
+      "w": 5,
+      "line": "A tiny carrier pigeon with a rainbow ribbon on its leg and a rolled-up note that just says \"delivered.\""
+    },
+    {
+      "id": "symbi-parrotox",
+      "who": "Symbi",
+      "emoji": "🦜",
+      "day": 9,
+      "date": "2026-12-19",
+      "x": 29,
+      "y": 86,
+      "img": "orn/symbi-parrotox.png",
+      "w": 5,
+      "line": "A tiny Parrotox, for Woody's chimera paradox: it'll repeat anything you say, but you'll never get it to change its mind."
     }
   ]
 }
