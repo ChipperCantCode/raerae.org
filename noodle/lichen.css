@@ -1,0 +1,29 @@
+/* Growing Questions: the Lichen household's own look (Chipper 12-21).
+   Light lichen green, Comic Sans everywhere, rainbows. Loaded after qmap.css. */
+:root,.qpage{
+  --font:"Comic Sans MS","Comic Sans","Comic Neue",cursive;
+  --qserif:var(--font); --cinzel:var(--font); --mono:var(--font);
+  --bg:#eef7e4; --bg2:#e2f0d4; --ink:#2f5a2a; --text:#2f4a2c; --muted:#5d7a55;
+  --accent:#4f8a3a; --accent2:#7aa83f; --line:#cfe3bd; --card:#fbfff6;
+  --head:rgba(238,247,228,.92); --headink:#2f5a2a; --plum:#4f8a3a; --cream:#fbfff6;
+}
+body,.qpage,.qpage *{font-family:var(--font)!important}
+body{background:var(--bg)}
+header.bar{border-bottom:0;box-shadow:none;background:var(--head)}
+header.bar::after{content:"";display:block;height:6px;
+  background:linear-gradient(90deg,#ff6b6b,#ffb84d,#ffe066,#7bd389,#5ec8f2,#8f7bf2,#e37bd3)}
+.qmap{background:
+  radial-gradient(ellipse 55% 45% at 50% 50%,rgba(255,255,255,.9) 0%,rgba(255,255,255,0) 70%),
+  radial-gradient(ellipse 45% 35% at 85% 12%,rgba(255,224,102,.35),transparent 70%),
+  radial-gradient(ellipse 50% 45% at 10% 92%,rgba(94,200,242,.25),transparent 70%),
+  radial-gradient(ellipse 45% 40% at 92% 92%,rgba(227,123,211,.22),transparent 70%),
+  linear-gradient(170deg,#f1f9e8 0%,#e7f3da 55%,#dcedcb 100%)}
+.qmap .lbl{font-style:normal!important;stroke:rgba(241,249,232,.95)}
+.qhead p,.qpanel .note,.qpanel h2,.qpanel .tendrils button{font-style:normal!important}
+.qhead h1{letter-spacing:.01em;
+  background:linear-gradient(90deg,#e0565b,#e8962a,#c9a40c,#3f9a52,#2f8fc0,#7560d8,#c25ab4);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.qhead h1::after{content:" 🌈🐈";-webkit-text-fill-color:initial;color:initial}
+.qhead .eyebrow,.qpanel .eyebrow,.qpanel .sub-eyebrow{letter-spacing:.08em}
+.qpanel{background:rgba(251,255,246,.94)}
+.qtools button,.qmode{border-color:rgba(79,138,58,.25)}
