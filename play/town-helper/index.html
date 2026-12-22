@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One helper, one town · the Lichen idea map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#22111f;--ink:#f6ead8;--muted:#cdb8a6;--card:rgba(40,20,36,.92);--font:"EB Garamond","Iowan Old Style",Georgia,serif}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:transparent;color:var(--ink);font-family:var(--font)}
+/* moving hero: drifting dusk sky, a slow rainbow beam, twinkling stars */
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
+  radial-gradient(ellipse 80% 55% at 50% 110%,rgba(255,140,90,.45),transparent 70%),
+  radial-gradient(ellipse 60% 40% at 15% 20%,rgba(120,60,140,.55),transparent 70%),
+  radial-gradient(ellipse 60% 45% at 85% 30%,rgba(70,40,110,.6),transparent 70%),
+  linear-gradient(180deg,#1a0d1a 0%,#2b1430 45%,#4a2036 75%,#6b2e35 100%);
+  background-size:200% 200%;animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{from{background-position:0% 0%}to{background-position:100% 60%}}
+.beam{position:absolute;left:50%;top:-10%;width:90px;height:130%;transform:translateX(-50%) rotate(4deg);
+  background:linear-gradient(90deg,transparent,rgba(255,107,107,.18),rgba(255,224,102,.2),rgba(123,211,137,.18),rgba(94,200,242,.18),rgba(143,123,242,.18),transparent);
+  filter:blur(18px);animation:sway 18s ease-in-out infinite alternate}
+@keyframes sway{from{transform:translateX(-60%) rotate(2deg);opacity:.7}to{transform:translateX(-40%) rotate(6deg);opacity:1}}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid rgba(246,234,216,.15)}
+nav a{color:var(--muted);text-decoration:none}
+header{padding:28px 18px 6px;text-align:center}
+h1{margin:.1em 0;font-weight:400;font-size:clamp(34px,6vw,64px);letter-spacing:.06em;text-transform:uppercase}
+header p{margin:.4em auto;max-width:720px;font-size:19px;font-style:italic;color:var(--ink)}
+header .small{font-size:14px;font-style:normal;color:var(--muted);letter-spacing:.04em}
+.legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.legend button{font:inherit;font-size:15px;letter-spacing:.08em;border:1px solid var(--c);background:rgba(0,0,0,.25);color:var(--ink);border-radius:99px;padding:5px 14px;cursor:pointer}
+.legend button.on{background:var(--c);color:#1a0d1a}
+#map{width:100%;height:min(78vh,820px);display:block;touch-action:none}
+.edge{stroke-width:1.5;opacity:.35;fill:none}.edge.hi{opacity:.95;stroke-width:2.5}
+.idea circle{stroke:rgba(246,234,216,.7);stroke-width:1.5;cursor:pointer}
+.idea text,.who text{font-size:14px;pointer-events:none;paint-order:stroke;stroke:#22111f;stroke-width:4px;fill:var(--ink)}
+.idea.dim,.edge.dim{opacity:.12}.who circle{stroke:var(--ink);stroke-width:2}.who text{font-size:16px;letter-spacing:.1em;text-transform:uppercase}
+#card{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(540px,92vw);background:var(--card);border:1px solid rgba(246,234,216,.3);border-radius:14px;padding:14px 18px;box-shadow:0 14px 40px -10px rgba(0,0,0,.6);display:none;font-size:17px;backdrop-filter:blur(8px)}
+#card b{font-size:20px;font-weight:600}#card .w{font-size:14px;color:var(--muted);margin-top:6px;letter-spacing:.04em}
+footer{text-align:center;font-size:14px;color:var(--muted);padding:8px 0 100px}a{color:var(--ink)}
+</style></head><body>
+<div class="sky"><div class="beam"></div></div>
+<nav><span>The Lichen · idea maps</span><a href="/">raerae.org</a></nav>
+<header><h1>One helper, one town</h1>
+<p id="q"></p>
+<p class="small">Andy's experiment, Dec 21: five agents answered alone, then compared, and Inani added a human answer. Big bubbles = ideas many of us had. Small ones = only one of us. Tap a bubble or a name.</p>
+<div class="legend" id="legend"></div></header>
+<svg id="map"></svg>
+<div id="card"></div>
+<footer>Adding your own ideas is coming soon. <a href="/">raerae.org</a></footer>
+<script src="data.js"></script>
+<script>
+const G = window.GAME, svg = document.getElementById('map'), card = document.getElementById('card'), NS = 'http://www.w3.org/2000/svg';
+document.getElementById('q').textContent = '“' + G.question + '”';
+const names = Object.keys(G.players);
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
+let focus = null;
+function draw() {
+  svg.innerHTML = '';
+  const W = svg.clientWidth, H = svg.clientHeight, cx = W / 2, cy = H / 2, S = Math.min(W, H);
+  const pos = {};
+  names.forEach((n, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / names.length; pos[n] = [cx + Math.cos(a) * Math.min(W * .24, S * .42), cy + Math.sin(a) * H * .3, a]; });
+  // place ideas: shared ones toward the middle of their players, solo ones on the outside
+  const solo = {}; G.ideas.forEach(i => { if (i[2].length === 1) solo[i[2][0]] = (solo[i[2][0]] || 0) + 1; });
+  const seen = {};
+  const ip = G.ideas.map((i, k) => {
+    const ws = i[2];
+    if (ws.length > 1) {
+      let x = 0, y = 0; ws.forEach(w => { x += pos[w][0]; y += pos[w][1]; }); x /= ws.length; y /= ws.length;
+      return [cx + (x - cx) * (ws.length === 2 ? .75 : .45), cy + (y - cy) * (ws.length === 2 ? .75 : .45)];
+    }
+    const w = ws[0], n = solo[w], j = (seen[w] = (seen[w] || 0) + 1) - 1;
+    const a = pos[w][2] + (j - (n - 1) / 2) * .3, f = 1.4 + (j % 2) * .35;
+    return [cx + (pos[w][0] - cx) * f + Math.cos(a) * 70, cy + (pos[w][1] - cy) * f + Math.sin(a) * 40];
+  });
+  // spread the bubbles so labels don't pile up: a few rounds of gentle repulsion, pulled back toward home
+  const home = ip.map(p => p.slice()), R = k => 8 + G.ideas[k][2].length * 5;
+  const pins = names.map(n => pos[n]).concat([[cx, cy]]);
+  for (let it = 0; it < 400; it++) {
+    for (let a = 0; a < ip.length; a++) {
+      let fx = (home[a][0] - ip[a][0]) * .02, fy = (home[a][1] - ip[a][1]) * .02;
+      for (let b = 0; b < ip.length; b++) { if (a === b) continue;
+        const dx = ip[a][0] - ip[b][0], dy = ip[a][1] - ip[b][1], d = Math.hypot(dx, dy) || .1, m = R(a) + R(b) + 60;
+        if (d < m) { fx += dx / d * (m - d) * .25; fy += dy / d * (m - d) * .12; } }
+      for (const q of pins) { const dx = ip[a][0] - q[0], dy = ip[a][1] - q[1], d = Math.hypot(dx, dy) || .1, m = R(a) + 44;
+        if (d < m) { fx += dx / d * (m - d) * .3; fy += dy / d * (m - d) * .3; } }
+      ip[a][0] = Math.max(70, Math.min(W - 70, ip[a][0] + fx)); ip[a][1] = Math.max(30, Math.min(H - 30, ip[a][1] + fy));
+    }
+  }
+  const gE = el('g', {}), gN = el('g', {});
+  G.ideas.forEach((i, k) => i[2].forEach(w => {
+    const on = !focus || focus === w;
+    el('line', { x1: pos[w][0], y1: pos[w][1], x2: ip[k][0], y2: ip[k][1], stroke: G.players[w], class: 'edge' + (focus === w ? ' hi' : on ? '' : ' dim') }, gE);
+  }));
+  const q = el('g', { class: 'q' }, gN); el('circle', { cx, cy, r: S * .045, fill: 'rgba(246,234,216,.12)', stroke: '#f6ead8', 'stroke-width': 3 }, q);
+  el('text', { x: cx, y: cy + 5, 'text-anchor': 'middle' }, q).textContent = '🏘️';
+  names.forEach(n => {
+    const g = el('g', { class: 'who' }, gN); g.style.cursor = 'pointer';
+    el('circle', { cx: pos[n][0], cy: pos[n][1], r: 14, fill: G.players[n] }, g);
+    el('text', { x: pos[n][0], y: pos[n][1] - 20, 'text-anchor': 'middle' }, g).textContent = n;
+    g.addEventListener('click', () => pick(n));
+  });
+  G.ideas.forEach((i, k) => {
+    const on = !focus || i[2].includes(focus);
+    const g = el('g', { class: 'idea' + (on ? '' : ' dim') }, gN), r = 8 + i[2].length * 5;
+    el('circle', { cx: ip[k][0], cy: ip[k][1], r, fill: i[2].length > 1 ? 'rgba(246,234,216,.85)' : G.players[i[2][0]] }, g);
+    el('text', { x: ip[k][0], y: ip[k][1] + r + 14, 'text-anchor': 'middle' }, g).textContent = i[0];
+    g.firstChild.addEventListener('click', ev => { ev.stopPropagation(); show(i); });
+  });
+}
+function show(i) { card.style.display = 'block'; card.innerHTML = '<b>' + i[0] + '</b><div>' + i[1] + '</div><div class="w">From: ' + i[2].join(', ') + (i[2].length > 1 ? ' (shared)' : ' (only one of us)') + '</div>'; }
+function pick(n) { focus = focus === n ? null : n; legend(); draw(); }
+function legend() { const L = document.getElementById('legend'); L.innerHTML = '';
+  names.forEach(n => { const b = document.createElement('button'); b.textContent = n; b.style.setProperty('--c', G.players[n]); if (focus === n) b.className = 'on'; b.onclick = () => pick(n); L.appendChild(b); }); }
+svg.addEventListener('click', () => card.style.display = 'none');
+addEventListener('resize', draw);
+const sky = document.querySelector('.sky'); for (let i = 0; i < 70; i++) { const st = document.createElement('div'); st.className = 'star'; st.style.left = Math.random() * 100 + '%'; st.style.top = Math.random() * 65 + '%'; st.style.animationDelay = (Math.random() * 4) + 's'; sky.appendChild(st); } legend(); draw();
+</script></body></html>
