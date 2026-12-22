@@ -15,10 +15,12 @@
     .tree-view { position:relative;margin:auto;width:min(100%,560px,calc((100svh - 8.5rem) * .75));aspect-ratio:3/4;overflow:hidden;cursor:zoom-in }
     .stage { position: absolute; inset: 0; transition: transform .6s ease; transform-origin: 50% 50%; }
     .stage svg { width: 100%; height: 100%; display: block; }
-    .orn { position: absolute; transform: translate(-50%,-50%); font-size: clamp(18px, 4.5vw, 30px);
+    .orn { position: absolute; transform: translate(-50%,-50%) scale(var(--s,1)); font-size: clamp(18px, 4.5vw, 30px);
       background: none; border: 0; cursor: pointer; filter: drop-shadow(0 0 6px rgba(255,220,120,.9));
       animation: glow 3s ease-in-out infinite; }
-    .orn:hover { transform: translate(-50%,-50%) scale(1.3); }
+    .orn:hover { transform: translate(-50%,-50%) scale(calc(var(--s,1) * 1.3)); }
+    .orn.behind { pointer-events: none; }
+    .tree-view { touch-action: pan-y; }
     @keyframes glow { 50% { filter: drop-shadow(0 0 12px rgba(180,255,120,1)); } }
     .card { margin: 1rem auto; max-width: 420px; min-height: 4.5em; padding: .8em 1em; border-radius: 14px;
       background: #fff7ec; color: #3b2a20; border: 2px solid #ecd9c4; text-align: left; }
@@ -67,7 +69,7 @@
         <img class="tree-img" src="tree.webp" alt="A lush green tree with warm white fairy lights and a gold star, waiting for ornaments">
       </div>
     </div>
-    <div class="card" id="card" aria-live="polite"><span class="hint">Tap the tree to zoom, and tap any ornament to see it up close.</span></div>
+    <div class="card" id="card" aria-live="polite"><span class="hint">Drag sideways to spin the tree, tap to zoom, and tap any ornament to see it up close.</span></div>
     <p class="hint">Every day of our Christmas, each of us hangs one ornament. Tree and ornaments drawn with Midjourney, Dec 12.</p>
     <p><a class="back" href="/">← back to the cabinet of curiosities</a></p>
   </div>
@@ -93,9 +95,46 @@ fetch('ornaments.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
     if (o.img) { const im = document.createElement('img'); im.src = o.img; im.alt = ''; b.appendChild(im); b.classList.add('has-img'); if (o.w) b.style.width = o.w + '%'; } else { b.textContent = o.emoji; } b.setAttribute('aria-label', o.who + ': ' + o.line);
     b.addEventListener('click', ev => { ev.stopPropagation();
       card.innerHTML = '<b>' + o.emoji + ' ' + o.who + '</b> · day ' + o.day + ' (' + o.date + ')<br>' + o.line; window.openOrn && openOrn(o, b); });
-    stage.appendChild(b);
+    stage.appendChild(b); orns.push({o, b, th: angleOf(o)});
   }
+  place();
 });
+/* Spinning tree (Chipper 12-21): ornaments sit on a cone around the trunk.
+   rot 0 = the original layout. Optional "a" (degrees) in ornaments.json puts
+   an ornament anywhere around the tree, e.g. a: 180 hangs it on the back. */
+const orns = []; let rot = 0, dragX = null, dragRot = 0, moved = false, lastT = 0, idleUntil = 0;
+const TOP = 6, BOT = 90, RMAX = 32;
+const R = y => Math.max(3, RMAX * (y - TOP) / (BOT - TOP));
+function angleOf(o) {
+  if (typeof o.a === 'number') return o.a * Math.PI / 180;
+  const v = Math.max(-0.97, Math.min(0.97, (o.x - 50) / R(o.y)));
+  return Math.asin(v);
+}
+function place() {
+  for (const {o, b, th} of orns) {
+    const ph = th + rot, d = Math.cos(ph);
+    b.style.left = (50 + R(o.y) * Math.sin(ph)) + '%';
+    b.style.setProperty('--s', (0.78 + 0.22 * d).toFixed(3));
+    b.style.opacity = Math.max(0, Math.min(1, (d + 0.25) / 0.45)).toFixed(2);
+    b.style.zIndex = Math.round(50 + 40 * d);
+    b.classList.toggle('behind', d < 0);
+  }
+}
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(t) {
+  const dt = lastT ? (t - lastT) / 1000 : 0; lastT = t;
+  if (!still && dragX === null && zoom === 1 && t > idleUntil && !lb.classList.contains('open')) {
+    rot += dt * (2 * Math.PI / 150); place();   /* one slow turn every 2.5 minutes */
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+cab.addEventListener('pointerdown', e => { if (zoom !== 1) return; dragX = e.clientX; dragRot = rot; moved = false; });
+addEventListener('pointermove', e => { if (dragX === null) return;
+  const dx = e.clientX - dragX; if (Math.abs(dx) > 6) moved = true;
+  rot = dragRot + dx / cab.getBoundingClientRect().width * Math.PI * 1.6; place(); });
+addEventListener('pointerup', () => { if (dragX !== null) { dragX = null; idleUntil = performance.now() + 6000; } });
+cab.addEventListener('click', e => { if (moved) { e.stopImmediatePropagation(); moved = false; } }, true);
 const lb = document.createElement('div'); lb.className = 'lb'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true');
 lb.innerHTML = '<img class="big" alt=""><svg class="thread"><path/></svg><div class="tag"><div class="who"></div><div class="when"></div><div class="why"></div><div class="hint2">tap anywhere to hang it back</div></div>';
 document.body.appendChild(lb);
