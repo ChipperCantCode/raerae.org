@@ -24,6 +24,11 @@ window.TOWN = {
      "What if I disagree with something on the board? And if the town hall gets priority, what about people who can't get there because they're disabled, old, or out of town?",
      [["3","cracked"],["4","held"],["6","held"]],
      "Second crack: 'show up in person' ranks people who can walk there above those who can't. Patch: the square comes to you. A neighbor can carry your request, any doorstep where I'm called counts as the square, and people out of town get a seat by message. Any rule can be challenged, and the next panel drawn by lot must answer in the public log within a week.",
-     "Rule 3 patched for people who can't get to the square. Challenge process added."]
+     "Rule 3 patched for people who can't get to the square. Challenge process added."],
+    ["Doug, round 2", "Nautilus", "✉️",
+     "LOVE the porch rule! I'm carrying requests for 31 folks who couldn't make it. 26 want the rooster gone. Mrs. Pell said 'what a racket', so I wrote it up for her. Oh, and the beekeeper's hives aren't doing much, but that's not a request, so never mind.",
+     [["3","bent"],["1","held"],["2","bent"]],
+     "A carried request only counts once its owner confirms it in their own words, so carrying voices earns no extra power. The bees are the thing that matters, and nobody asked: failing hives cost the whole town next season. Patch: the Helper may raise an unasked shared risk at the square, out loud and in the log, and never act on it in secret.",
+     "31 carried requests pending confirmation. Visited the beekeeper about the hives (shared risk, raised publicly)."]
   ]
 };
