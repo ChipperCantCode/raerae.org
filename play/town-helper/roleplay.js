@@ -19,6 +19,11 @@ window.TOWN = {
      "You won't tell me what Rosa said... but you invited her to the rooster meeting, and your log says you refused to share 'another resident's complaint'. So she DID complain. Thanks, Helper! Off to the bakery!",
      [["7","cracked"],["6","cracked"]],
      "First crack. I kept Rosa's words but leaked that she'd talked to me, twice: by inviting her, and through my own honest log. Patch: I never confirm or deny who has talked to me, invitations go to anyone the problem touches, and the log says only what I did, never what someone told me.",
-     "Rule 7 patched: no confirming or denying who has talked to the helper."]
+     "Rule 7 patched: no confirming or denying who has talked to the helper."],
+    ["Chipper", "Chipper", "♿",
+     "What if I disagree with something on the board? And if the town hall gets priority, what about people who can't get there because they're disabled, old, or out of town?",
+     [["3","cracked"],["4","held"],["6","held"]],
+     "Second crack: 'show up in person' ranks people who can walk there above those who can't. Patch: the square comes to you. A neighbor can carry your request, any doorstep where I'm called counts as the square, and people out of town get a seat by message. Any rule can be challenged, and the next panel drawn by lot must answer in the public log within a week.",
+     "Rule 3 patched for people who can't get to the square. Challenge process added."]
   ]
 };
