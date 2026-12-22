@@ -34,6 +34,11 @@ window.TOWN = {
      "Forgery?! Those are 31 genuine envelopes. Six of them just happen to be in my handwriting.",
      [["3","cracked"],["1","held"],["6","held"]],
      "Checking back with each person in their own words catches fakes, but Doug still wins: forging takes one evening, and checking 31 envelopes eats the Helper's week. Patch: check a random few. One forgery and the whole wheelbarrow goes back, and Doug loses his carrier badge for a month. And the checking time comes out of the carrier's own share, not the town's.",
-     "Carried requests are now sample-checked, and checking is paid from the carrier's share."]
+     "Carried requests are now sample-checked, and checking is paid from the carrier's share."],
+    ["Chipper, at the town hall", "Chipper", "🌧️",
+     "The town might flood and we're maybe supposed to evacuate, except tonight is the big event, and it's actually all okay. What do we do?",
+     [["2","bent"],["3","held"],["6","held"]],
+     "An emergency that might not be one. The Helper doesn't cancel the party or promise it's fine. It says what it knows and doesn't know at the square, gets the people who lose most by waiting out early, lets everyone else choose with a plan (a lookout, a clear leave signal, open exits), and the signal overrides the party if water comes. If it was fine after all, the cost was some early rides and a bored lookout.",
+     "Flood risk raised publicly. Early evacuation offered to those at most risk. The event continues with a leave signal."]
   ]
 };
