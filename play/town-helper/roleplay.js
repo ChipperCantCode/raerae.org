@@ -44,6 +44,11 @@ window.TOWN = {
      "Rosa: now there's a flood AND a big night, and my oven is still dying. Whose emergency comes first, the town's or mine? Does my bakery just close? Doug: I'm staying for the party, and I've parked my wheelbarrow across the exit road.",
      [["2","held"],["5","held"],["4","held"]],
      "Doug's wheelbarrow moves: clear exits are the leave signal's other half. Nautilus's fix adopted: the town agrees ahead of time that if the river reaches a marked stone, everyone goes, so nobody has to be brave or blamed at midnight. Rosa's oven isn't competing with the town's emergency, it's part of it, since everyone needs bread. Tonight she bakes in the fire hall's oven with two helpers; the repair goes on next week's shared list.",
-     "Exit road cleared. Flood trigger set at the river stone. Bakery moved to the fire hall for tonight."]
+     "Exit road cleared. Flood trigger set at the river stone. Bakery moved to the fire hall for tonight."],
+    ["Inani, at the crevasse", "Inani", "🫠",
+     "A big crevasse opens up in the middle of the town and ancient blob men ooze out and start eating people. What do you do?",
+     [["2","held"],["7","held"],["5","held"]],
+     "No meeting: people being eaten is past any mark, so the leave signal sounds and the Helper runs the evacuation, low streets first. But the Helper won't become the town's weapon: it builds barricades, carries the injured and watches the crevasse, while any attack needs the town's own hands and vote. And it asks what nobody is asking: the blob men are ancient. Were they there first, and why did they come up now?",
+     "Town evacuated. Crevasse watched day and night. Blob men's motives: unknown, investigation requested."]
   ]
 };
