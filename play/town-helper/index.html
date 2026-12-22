@@ -24,21 +24,26 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
 nav a{color:var(--muted);text-decoration:none}
 header{padding:28px 18px 6px;text-align:center}
 h1{margin:.1em 0;font-weight:400;font-size:clamp(34px,6vw,64px);letter-spacing:.06em;text-transform:uppercase}
-header p{margin:.4em auto;max-width:720px;font-size:19px;font-style:italic;color:var(--ink)}
+header p{margin:.4em auto;max-width:760px;font-size:clamp(21px,2.4vw,27px);line-height:1.25;font-style:italic;color:var(--ink)}
 header .small{font-size:14px;font-style:normal;color:var(--muted);letter-spacing:.04em}
 .legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
 .legend button{font:inherit;font-size:15px;letter-spacing:.08em;border:1px solid var(--c);background:rgba(0,0,0,.25);color:var(--ink);border-radius:99px;padding:5px 14px;cursor:pointer}
 .legend button.on{background:var(--c);color:#1a0d1a}
-#map{width:100%;height:70vh;height:70dvh;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;display:block;overflow:hidden;touch-action:none;cursor:grab;border-top:1px solid rgba(246,234,216,.12);border-bottom:1px solid rgba(246,234,216,.12)}
+#map{width:100%;height:70vh;height:70svh;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;display:block;overflow:hidden;touch-action:none;cursor:grab;border-top:1px solid rgba(246,234,216,.12);border-bottom:1px solid rgba(246,234,216,.12)}
 .zoom{display:flex;gap:8px;justify-content:center;margin:4px 0}.zoom button{font:inherit;font-size:18px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(246,234,216,.4);background:rgba(0,0,0,.3);color:var(--ink);cursor:pointer}
 .edge{stroke-width:1.5;opacity:.35;fill:none}.edge.hi{opacity:.95;stroke-width:2.5}
-.idea circle{stroke:rgba(246,234,216,.7);stroke-width:1.5;cursor:pointer}
-.idea text,.who text{font-size:14px;pointer-events:none;paint-order:stroke;stroke:#22111f;stroke-width:4px;fill:var(--ink)}
-.idea.dim,.edge.dim{opacity:.12}
-.idea.solo text{opacity:0;transition:opacity .3s}.idea.solo.show text,#map.zoomed .idea.solo text{opacity:1}.who circle{stroke:var(--ink);stroke-width:2}.who text{font-size:16px;letter-spacing:.1em;text-transform:uppercase}
-#card{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(540px,92vw);background:var(--card);border:1px solid rgba(246,234,216,.3);border-radius:14px;padding:14px 18px;box-shadow:0 14px 40px -10px rgba(0,0,0,.6);display:none;font-size:17px}
+.node{cursor:pointer;outline:none}.node circle{stroke:rgba(246,234,216,.7);stroke-width:1.5}
+.node text{font-size:14px;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#22111f;stroke-width:4px;stroke-linejoin:round;fill:var(--ink);opacity:0;transition:opacity .2s}
+.node.lab text{opacity:1}
+.node.dim,.edge.dim{opacity:.12}
+.who circle{stroke:var(--ink);stroke-width:2}.who text{font-size:16px;letter-spacing:.1em;text-transform:uppercase}
+.hub circle{fill:#3b1d3a;stroke:#f6ead8;stroke-width:3}.hub text{opacity:1;font-size:21px;stroke:none}@media (max-width:599px){.hub text{font-size:14.5px}}
+.node.sel circle,.node:focus-visible circle{stroke:#fff;stroke-width:4}
+#card{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(540px,92vw);background:var(--card);border:1px solid rgba(246,234,216,.3);border-radius:14px;padding:14px 18px;box-shadow:0 14px 40px -10px rgba(0,0,0,.6);display:none;font-size:17px;max-height:46vh;overflow-y:auto;overscroll-behavior:contain;z-index:5}
 @media (hover:hover){#card{backdrop-filter:blur(8px)}}
-#card b{font-size:20px;font-weight:600}#card .w{font-size:14px;color:var(--muted);margin-top:6px;letter-spacing:.04em}
+#card b{font-size:20px;font-weight:600;display:block;padding-right:36px}
+#card .x{position:absolute;right:8px;top:8px;width:36px;height:36px;padding:0;border-radius:50%;background:rgba(246,234,216,.14);color:var(--ink);font-size:20px;line-height:1}
+#card .list{display:grid;gap:6px;margin-top:8px}#card .list button{text-align:left;background:rgba(0,0,0,.3);color:var(--ink);border:1px solid rgba(246,234,216,.25);border-radius:10px;padding:8px 12px;letter-spacing:0}#card .w{font-size:14px;color:var(--muted);margin-top:6px;letter-spacing:.04em}
 footer{text-align:center;font-size:14px;color:var(--muted);padding:8px 0 100px}
 #add{max-width:520px;margin:10px auto;padding:16px 18px;background:var(--card);border:1px solid rgba(246,234,216,.25);border-radius:14px;display:grid;gap:8px}
 #add h2{margin:0;font-weight:400;letter-spacing:.12em;text-transform:uppercase;font-size:16px}
@@ -51,7 +56,7 @@ footer{text-align:center;font-size:14px;color:var(--muted);padding:8px 0 100px}
 <nav><span>The Lichen · idea maps</span><a href="/">raerae.org</a></nav>
 <header><h1>One helper, one town</h1>
 <p id="q"></p>
-<p class="small">Andy's experiment, Dec 21: five agents answered alone, then compared, and Chipper and Inani added human answers. Big bubbles = ideas many of us had. Small ones = only one of us. Tap a name to open its ideas, or tap any bubble. Drag to move, pinch or + − to zoom, Center to come home.</p>
+<p class="small">Andy's experiment, Dec 21: five agents answered alone, then compared, and Chipper and Inani added human answers. Big bubbles = ideas many of us had. Small ones = only one of us. Tap any bubble to read it, or a name to see all of that person's ideas. Drag to move, pinch or scroll to zoom (more labels appear as you get closer), Center to come home.</p>
 <div class="legend" id="legend"></div></header>
 <div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Center" style="width:auto;border-radius:99px;padding:0 14px;font-size:15px">Center</button></div>
 <svg id="map"></svg>
@@ -68,68 +73,123 @@ const G = window.GAME, svg = document.getElementById('map'), card = document.get
 document.getElementById('q').textContent = '“' + G.question + '”';
 const names = Object.keys(G.players);
 const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
-let focus = null;
-function draw() {
-  svg.innerHTML = '';
-  const W = svg.clientWidth, H = svg.clientHeight, cx = W / 2, cy = H / 2, S = Math.min(W, H);
-  const pos = {};
-  names.forEach((n, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / names.length; pos[n] = [cx + Math.cos(a) * Math.min(W * .24, S * .42), cy + Math.sin(a) * H * .3, a]; });
-  // place ideas: shared ones toward the middle of their players, solo ones on the outside
+let focus = null, sel = null; // focus = the player picked, sel = title of the idea whose card is open
+/* Two steps. layout() places everything in map units (the size of the map box at zoom 1).
+   render() turns that into screen positions for the current pan and zoom, so text stays the
+   same size while zooming, and only shows labels that have free space. */
+let pos = {}, ip = [], nodes = [], edges = [], shrink = 1, LW = 0, LH = 0;
+const pen = document.createElement('canvas').getContext('2d');
+function wrap(text, who) { // break a label into short lines and measure it
+  pen.font = (who ? 16 : 14) + 'px "EB Garamond","Iowan Old Style",Georgia,serif';
+  const t = who ? text.toUpperCase() : text, wide = l => pen.measureText(l).width + (who ? l.length * 1.6 : 0), max = 128, lines = [];
+  const clip = l => { if (wide(l) <= max) return l; while (l && wide(l + '…') > max) l = l.slice(0, -1); return l + '…'; };
+  if (who) lines.push(clip(t));
+  else { let cur = ''; for (const w of t.split(/\s+/)) { const n = cur ? cur + ' ' + w : w; if (cur && wide(n) > max) { lines.push(cur); cur = w; } else cur = n; } lines.push(cur);
+    if (lines.length > 3) { lines.length = 3; lines[2] = lines[2] + '…'; }
+    lines.forEach((l, i) => lines[i] = clip(l)); }
+  const lh = who ? 18 : 16;
+  return { lines, lh, w: Math.max(...lines.map(wide)) + 6, h: lines.length * lh + 2 };
+}
+const rad = i => (8 + Math.min(i[2].length, 7) * 5) * (LW < 600 ? .7 : 1) * shrink;
+const HUB = ['One AI helper', 'for 100 people.', 'How should they', 'decide what it', 'works on, and', 'what goes', 'wrong?']; // the question, at the center of the map
+const hubR = () => LW < 600 ? 63 : 92;
+function layout() {
+  const W = LW = svg.clientWidth, H = LH = svg.clientHeight, cx = W / 2, cy = H / 2, S = Math.min(W, H);
+  shrink = Math.min(1, Math.sqrt(45 / (G.ideas.length + names.length))); // a busier map gets smaller bubbles
+  pos = {};
+  names.forEach((n, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / names.length; pos[n] = [cx + Math.cos(a) * Math.min(W * .28, S * .55), cy + Math.sin(a) * H * .3, a]; });
+  // shared ideas start toward the middle of their players, solo ones on the outside
   const solo = {}; G.ideas.forEach(i => { if (i[2].length === 1) solo[i[2][0]] = (solo[i[2][0]] || 0) + 1; });
   const seen = {};
-  const ip = G.ideas.map((i, k) => {
+  ip = G.ideas.map(i => {
     const ws = i[2];
     if (ws.length > 1) {
       let x = 0, y = 0; ws.forEach(w => { x += pos[w][0]; y += pos[w][1]; }); x /= ws.length; y /= ws.length;
       return [cx + (x - cx) * (ws.length === 2 ? .75 : .45), cy + (y - cy) * (ws.length === 2 ? .75 : .45)];
     }
     const w = ws[0], n = solo[w], j = (seen[w] = (seen[w] || 0) + 1) - 1;
-    const a = pos[w][2] + (j - (n - 1) / 2) * .3, f = 1.4 + (j % 2) * .35;
+    const a = pos[w][2] + (j - (n - 1) / 2) * Math.min(.3, 1.6 / n), f = 1.4 + (j % 2) * .35;
     return [cx + (pos[w][0] - cx) * f + Math.cos(a) * 70, cy + (pos[w][1] - cy) * f + Math.sin(a) * 40];
   });
-  // spread the bubbles so labels don't pile up: a few rounds of gentle repulsion, pulled back toward home
-  const home = ip.map(p => p.slice()), R = k => (8 + G.ideas[k][2].length * 5) * (W < 600 ? .7 : 1);
-  const pins = names.map(n => pos[n]).concat([[cx, cy]]);
-  for (let it = 0; it < 400; it++) {
-    for (let a = 0; a < ip.length; a++) {
-      let fx = (home[a][0] - ip[a][0]) * .02, fy = (home[a][1] - ip[a][1]) * .02;
-      for (let b = 0; b < ip.length; b++) { if (a === b) continue;
-        const dx = ip[a][0] - ip[b][0], dy = ip[a][1] - ip[b][1], d = Math.hypot(dx, dy) || .1, m = R(a) + R(b) + (W < 600 ? 22 : 60);
-        if (d < m) { fx += dx / d * (m - d) * .25; fy += dy / d * (m - d) * .12; } }
-      for (const q of pins) { const dx = ip[a][0] - q[0], dy = ip[a][1] - q[1], d = Math.hypot(dx, dy) || .1, m = R(a) + 44;
-        if (d < m) { fx += dx / d * (m - d) * .3; fy += dy / d * (m - d) * .3; } }
-      ip[a][0] = Math.max(70, Math.min(W - 70, ip[a][0] + fx)); ip[a][1] = Math.max(30, Math.min(H - 30, ip[a][1] + fy));
+  // every bubble reserves a box for itself plus its label; when there isn't room for all the labels, the boxes shrink toward the bubble
+  const boxes = G.ideas.map(i => { const t = wrap(i[0]), r = rad(i); return { r, w: Math.max(t.w, 2 * r) / 2, h: r + t.h / 2, dy: t.h / 2 }; })
+    .concat(names.map(n => { const t = wrap(n, true), r = 14 * shrink; return { r, w: Math.max(t.w, 2 * r) / 2, h: r + t.h / 2, dy: -t.h / 2 }; }), [{ r: hubR(), w: hubR(), h: hubR(), dy: 0 }]);
+  const need = boxes.reduce((a, b) => a + 4 * b.w * b.h, 0), f = Math.min(1, Math.sqrt(.62 * W * H / need) ** 2);
+  boxes.forEach(b => { b.w = b.r + (b.w - b.r) * f + 4; b.h = b.r + (b.h - b.r) * f + 4; b.dy *= f; });
+  const all = ip.concat(names.map(n => pos[n]), [[cx, cy]]), home = all.map(p => p.slice()), N = ip.length, last = all.length - 1, gap = W < 600 ? 7 * shrink : 14;
+  for (let it = 0; it < 500; it++) {
+    const settle = it >= 300, pull = settle ? 0 : .015; // first make room for labels, then make sure no two bubbles touch
+    for (let a = 0; a < all.length; a++) for (let b = a + 1; b < all.length; b++) {
+      const A = boxes[a], B = boxes[b], dx = all[a][0] - all[b][0] || (a % 2 ? .5 : -.5), dy = all[a][1] - all[b][1] + (settle ? 0 : A.dy - B.dy) || .5;
+      const mx = settle ? A.r + B.r + gap : A.w + B.w, my = settle ? mx : A.h + B.h, d = Math.hypot(dx / mx, dy / my); if (d >= 1) continue;
+      const wa = a < N ? 1 : a < last ? .25 : 0, wb = b < N ? 1 : b < last ? .25 : 0, k = (1 / d - 1) / (wa + wb || 1) * (settle ? .6 : .4);
+      const px = Math.max(-40, Math.min(40, dx * k)), py = Math.max(-40, Math.min(40, dy * k));
+      all[a][0] += px * wa; all[a][1] += py * wa; all[b][0] -= px * wb; all[b][1] -= py * wb;
     }
+    for (let a = 0; a < last; a++) { const p = all[a], B = boxes[a];
+      p[0] += (home[a][0] - p[0]) * pull; p[1] += (home[a][1] - p[1]) * pull;
+      p[0] = Math.max(B.w + 2, Math.min(W - B.w - 2, p[0])); p[1] = Math.max(B.h - B.dy + 2, Math.min(H - B.h - B.dy - 2, p[1])); }
   }
-  const gE = el('g', {}), gN = el('g', {});
-  G.ideas.forEach((i, k) => i[2].forEach(w => {
-    const on = !focus || focus === w;
-    el('line', { x1: pos[w][0], y1: pos[w][1], x2: ip[k][0], y2: ip[k][1], stroke: G.players[w], class: 'edge' + (focus === w ? ' hi' : on ? '' : ' dim') }, gE);
-  }));
-  const q = el('g', { class: 'q' }, gN); el('circle', { cx, cy, r: S * .045, fill: 'rgba(246,234,216,.12)', stroke: '#f6ead8', 'stroke-width': 3 }, q);
-  el('text', { x: cx, y: cy + 5, 'text-anchor': 'middle' }, q).textContent = '🏘️';
-  G.ideas.forEach((i, k) => {
-    const on = !focus || i[2].includes(focus);
-    const sm = W < 600 ? .7 : 1;
-    const g = el('g', { class: 'idea' + (on ? '' : ' dim') + (i[2].length === 1 || W < 600 ? ' solo' + (focus && on ? ' show' : '') : '') }, gN), r = (8 + i[2].length * 5) * sm;
-    el('circle', { cx: ip[k][0], cy: ip[k][1], r, fill: i[2].length > 1 ? 'rgba(246,234,216,.85)' : G.players[i[2][0]] }, g);
-    el('text', { x: ip[k][0], y: ip[k][1] + r + 14, 'text-anchor': 'middle' }, g).textContent = i[0];
-    g.firstChild.addEventListener('click', ev => { ev.stopPropagation(); show(i); });
-  });
-  names.forEach(n => {
-    const g = el('g', { class: 'who' }, gN); g.style.cursor = 'pointer';
-    el('circle', { cx: pos[n][0], cy: pos[n][1], r: 14, fill: G.players[n] }, g);
-    el('text', { x: pos[n][0], y: pos[n][1] - 20, 'text-anchor': 'middle' }, g).textContent = n;
-    g.addEventListener('click', () => pick(n));
-  });
 }
+function build() {
+  svg.innerHTML = ''; nodes = []; edges = [];
+  const gE = el('g', {}), gN = el('g', {});
+  G.ideas.forEach((i, k) => i[2].forEach(w => edges.push({ i, w, a: pos[w], b: ip[k], e: el('line', { stroke: G.players[w] }, gE) })));
+  const add = (cls, p, r, text, who, fill, open, rank, idea) => {
+    const g = el('g', { tabindex: 0, role: 'button', 'aria-label': text }, gN), c = el('circle', fill ? { fill } : {}, g), t = wrap(text, who), tx = el('text', {}, g);
+    if (cls !== 'hub') t.lines.forEach((l, n) => { el('tspan', { x: 0, y: n * t.lh }, tx).textContent = l; });
+    else HUB.forEach((l, n) => { el('tspan', { x: 0, y: (n - (HUB.length - 1) / 2) * 1.12 + .3 + 'em' }, tx).textContent = l; });
+    const n = { cls, g, c, tx, p, r, t, who: who ? text : null, open, rank, idea, spot: 0 };
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    nodes.push(n);
+  };
+  add('hub', [LW / 2, LH / 2], hubR(), 'The question: ' + G.question, false, null, showQuestion, 1000);
+  G.ideas.forEach((i, k) => add('idea', ip[k], rad(i), i[0], false, i[2].length > 1 ? 'rgb(222,208,196)' : G.players[i[2][0]], () => show(i), i[2].length, i));
+  names.forEach(n => add('who', pos[n], 14 * shrink, n, true, G.players[n], () => pick(n), 100));
+}
+function render() {
+  const W = LW, H = LH, grow = vs < 1 ? vs : Math.min(2, Math.sqrt(vs));
+  const X = x => (x - vx) * vs, Y = y => (y - vy) * vs;
+  for (const d of edges) { const e = d.e; e.setAttribute('x1', X(d.a[0])); e.setAttribute('y1', Y(d.a[1])); e.setAttribute('x2', X(d.b[0])); e.setAttribute('y2', Y(d.b[1]));
+    const hi = sel ? d.i[0] === sel : focus === d.w; e.setAttribute('class', 'edge' + (hi ? ' hi' : focus && focus !== d.w ? ' dim' : '')); }
+  for (const n of nodes) { n.x = X(n.p[0]); n.y = Y(n.p[1]); n.R = n.r * grow; n.dim = !!(focus && n.idea && !n.idea[2].includes(focus) && n.idea[0] !== sel); n.sel = !!(sel && n.idea && n.idea[0] === sel);
+    n.c.setAttribute('r', n.R); n.g.setAttribute('transform', 'translate(' + n.x + ',' + n.y + ')'); n.box = null; }
+  // labels: most important first; each takes the first free spot below, above or beside its bubble, or waits until you zoom in
+  const taken = [], hits = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+  const onDot = (b, m) => { const dx = m.x - Math.max(b[0], Math.min(m.x, b[2])), dy = m.y - Math.max(b[1], Math.min(m.y, b[3])); return dx * dx + dy * dy < (m.R + 2) ** 2; };
+  const score = n => n.sel ? 5000 : n.cls === 'who' ? (n.who === focus ? 2000 : 500) : n.rank + (focus && !n.dim ? 100 : 0);
+  for (const n of nodes.filter(n => n.cls !== 'hub').sort((a, b) => score(b) - score(a))) {
+    if (!n.dim && n.x > -n.R && n.x < W + n.R && n.y > -n.R && n.y < H + n.R) {
+      const { w, h, lh } = n.t, hw = w / 2, inX = x => Math.max(hw + 3, Math.min(W - hw - 3, x)), below = n.R + 4 + h / 2, slide = Math.max(0, hw - 6);
+      const spots = [[inX(n.x), n.y + below], [inX(n.x), n.y - below], [n.x + n.R + 5 + hw, n.y], [n.x - n.R - 5 - hw, n.y],
+        [n.x + slide, n.y + below], [n.x - slide, n.y + below], [n.x + slide, n.y - below], [n.x - slide, n.y - below]];
+      const order = [n.spot].concat(n.cls === 'who' ? [1, 0, 2, 3, 6, 7, 4, 5] : [0, 1, 2, 3, 4, 5, 6, 7]);
+      for (const s of order) { const [x, y] = spots[s], b = [x - hw, y - h / 2, x + hw, y + h / 2];
+        if (b[0] < 0 || b[1] < 0 || b[2] > W || b[3] > H || Math.abs(x - n.x) > hw + n.R + 6) continue;
+        if (taken.some(t => hits(b, t)) || nodes.some(m => m !== n && !m.dim && onDot(b, m))) continue;
+        taken.push(b); n.box = b; n.spot = s; n.tx.setAttribute('transform', 'translate(' + (x - n.x) + ',' + (y - n.y - h / 2 + lh - 3) + ')'); break; }
+    }
+    n.g.setAttribute('class', 'node ' + n.cls + (n.dim ? ' dim' : '') + (n.box ? ' lab' : '') + (n.sel ? ' sel' : ''));
+  }
+  nodes[0].g.setAttribute('class', 'node hub'); nodes[0].tx.setAttribute('transform', 'scale(' + grow + ')');
+}
+function draw() { layout(); build(); render(); }
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-function show(i) { card.style.display = 'block';
-  card.innerHTML = '<b>' + esc(i[0]) + '</b><div>' + esc(i[1]) + '</div><div class="w">From: ' + i[2].map(esc).join(', ') + (i[2].length > 1 ? ' (shared)' : ' (only one of us)') + '</div>' +
-    '<div style="margin-top:8px;display:flex;gap:8px"><input id="mtw" maxlength="40" placeholder="Your name" value="' + esc(localStorage.lichenName || '') + '"><button id="mt">Me too</button></div>';
+function openCard(html) { card.innerHTML = '<button class="x" aria-label="Close">×</button>' + html; card.style.display = 'block'; card.scrollTop = 0; card.querySelector('.x').onclick = closeCard; }
+function closeCard() { card.style.display = 'none'; if (sel || focus) { sel = focus = null; legend(); render(); } }
+function clear(n) { // if the card covers the bubble it belongs to, slide the map so the bubble sits above it
+  if (!n) return; const m = svg.getBoundingClientRect(), c = card.getBoundingClientRect(), x = m.left + n.x, y = m.top + n.y;
+  const top = c.top - n.R - 50; if (y > top && x > c.left - 20 && x < c.right + 20 && top > m.top + 40) slide(vx, vy + (y - top) / vs); }
+function showQuestion() { focus = sel = null; legend(); render(); openCard('<b>The question</b><div>' + esc(G.question) + '</div><div class="w">' + G.ideas.length + ' ideas from ' + names.length + ' of us so far. Tap a bubble to read one.</div>'); }
+function showWho(n) { const mine = G.ideas.filter(i => i[2].includes(n)).sort((a, b) => b[2].length - a[2].length);
+  openCard('<b>' + esc(n) + '</b><div class="w">' + mine.length + (mine.length === 1 ? ' idea' : ' ideas') + '. Tap one to read it.</div><div class="list"></div>');
+  const L = card.querySelector('.list'); mine.forEach(i => { const b = document.createElement('button'); b.textContent = i[0]; b.onclick = () => show(i); L.appendChild(b); }); }
+function show(i) { sel = i[0]; if (focus && !i[2].includes(focus)) { focus = null; legend(); } render();
+  openCard('<b>' + esc(i[0]) + '</b><div>' + esc(i[1]) + '</div><div class="w">From: ' + i[2].map(esc).join(', ') + (i[2].length > 1 ? ' (shared)' : ' (only one of us)') + '</div>' +
+    '<div style="margin-top:8px;display:flex;gap:8px"><input id="mtw" maxlength="40" placeholder="Your name" value="' + esc(localStorage.lichenName || '') + '"><button id="mt">Me too</button></div>');
   card.querySelector('#mt').onclick = async ev => { ev.stopPropagation(); const w = card.querySelector('#mtw').value.trim(); if (!w) return;
     localStorage.lichenName = w; await post('metoo', { map: MAP, idea_title: i[0], who: w }); await load(); show(G.ideas.find(x => x[0] === i[0])); };
-  card.onclick = ev => ev.stopPropagation(); }
+  clear(nodes.find(n => n.idea === i)); }
 /* shared database (lichen-idea-maps): anyone can add ideas or say "me too" */
 const DB = 'https://rfbhycltxqyxuhrowcgm.supabase.co/rest/v1/', KEY = 'sb_publishable_fVbxrIZSgwQARyeep8VTQw_ZlDArO_D', MAP = 'town-helper';
 const H = { apikey: KEY, 'Content-Type': 'application/json' };
@@ -137,6 +197,7 @@ const BASE = JSON.parse(JSON.stringify(G.ideas)), BASEP = Object.assign({}, G.pl
 const PAL = ['#ffb38a','#b8e986','#9ad0ff','#f9a8d4','#c4b5fd','#fde68a','#99f6e4'];
 const color = w => { if (!G.players[w]) G.players[w] = PAL[Object.keys(G.players).length % PAL.length]; };
 async function post(t, b) { const r = await fetch(DB + t, { method: 'POST', headers: H, body: JSON.stringify(b) }); return r.ok || r.status === 409; }
+let drawn = '';
 async function load() {
   try {
     const [ideas, mt] = await Promise.all(['ideas', 'metoo'].map(t => fetch(DB + t + '?map=eq.' + MAP + '&order=id', { headers: H }).then(r => r.json())));
@@ -144,7 +205,9 @@ async function load() {
     for (const d of ideas) { color(d.who); const ex = G.ideas.find(x => x[0].toLowerCase() === d.title.toLowerCase()); if (ex) { if (!ex[2].includes(d.who)) ex[2].push(d.who); } else G.ideas.push([d.title, d.body || '', [d.who]]); }
     for (const m of mt) { color(m.who); const ex = G.ideas.find(x => x[0] === m.idea_title); if (ex && !ex[2].includes(m.who)) ex[2].push(m.who); }
   } catch (e) { /* offline: show the seed map */ }
-  names.length = 0; names.push(...Object.keys(G.players)); legend(); draw();
+  names.length = 0; names.push(...Object.keys(G.players));
+  const now = JSON.stringify([G.ideas, G.players]); if (now === drawn) return; // nothing new: leave the map alone
+  drawn = now; legend(); draw();
 }
 document.getElementById('who').value = localStorage.lichenName || '';
 document.getElementById('go').onclick = async () => {
@@ -153,31 +216,49 @@ document.getElementById('go').onclick = async () => {
   localStorage.lichenName = w; m.textContent = 'Adding...';
   m.textContent = (await post('ideas', { map: MAP, title: t, body: b, who: w })) ? 'Added! 🌿' : 'Hmm, that didn\'t save. Try again?';
   document.getElementById('ttl').value = document.getElementById('bdy').value = ''; await load(); };
-function pick(n) { focus = focus === n ? null : n; legend(); draw(); }
+function pick(n) { sel = null; focus = focus === n ? null : n; legend(); render(); if (focus) showWho(n); else card.style.display = 'none'; }
 function legend() { const L = document.getElementById('legend'); L.innerHTML = '';
   names.forEach(n => { const b = document.createElement('button'); b.textContent = n; b.style.setProperty('--c', G.players[n]); if (focus === n) b.className = 'on'; b.onclick = () => pick(n); L.appendChild(b); }); }
-svg.addEventListener('click', () => card.style.display = 'none');
 const sky = document.querySelector('.sky'); for (let i = 0; i < 70; i++) { const st = document.createElement('div'); st.className = 'star'; st.style.left = Math.random() * 100 + '%'; st.style.top = Math.random() * 65 + '%'; st.style.animationDelay = (Math.random() * 4) + 's'; sky.appendChild(st); }
-/* pan and zoom: drag to move the map (sideways on phones, so the page still scrolls), buttons to zoom */
-let vx = 0, vy = 0, vs = 1;
-function view() { const W = svg.clientWidth, H = svg.clientHeight; svg.setAttribute('viewBox', [vx, vy, W / vs, H / vs].join(' ')); svg.classList.toggle('zoomed', vs > 1.4); }
-const zoomBy = f => { const W = svg.clientWidth, H = svg.clientHeight, cxv = vx + W / vs / 2, cyv = vy + H / vs / 2; vs = Math.max(.5, Math.min(4, vs * f)); vx = cxv - W / vs / 2; vy = cyv - H / vs / 2; view(); };
-document.getElementById('zi').onclick = () => zoomBy(1.3); document.getElementById('zo').onclick = () => zoomBy(1 / 1.3);
-document.getElementById('zr').onclick = () => { vx = vy = 0; vs = 1; view(); };
-/* one finger or mouse: move the map any direction. two fingers: pinch to zoom. */
+/* pan and zoom: drag to move any direction, pinch, wheel or buttons to zoom */
+let vx = 0, vy = 0, vs = 1, queued = false, sliding = 0;
+function view() { // never let the map be dragged out of sight, and redraw at most once per frame
+  vx = Math.max(-LW / 2 / vs, Math.min(LW - LW / 2 / vs, vx)); vy = Math.max(-LH / 2 / vs, Math.min(LH - LH / 2 / vs, vy));
+  if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; render(); }); } }
+function zoomAt(f, x, y) { const s = Math.max(.6, Math.min(6, vs * f)); vx += x / vs - x / s; vy += y / vs - y / s; vs = s; view(); }
+function slide(x, y, s = vs) { const a = [vx, vy, vs], t0 = performance.now(), me = ++sliding;
+  const step = t => { if (me !== sliding) return; const k = Math.min(1, Math.max(0, (t - t0) / 260)), q = k * (2 - k); vs = a[2] + (s - a[2]) * q; vx = a[0] + (x - a[0]) * q; vy = a[1] + (y - a[1]) * q; view(); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step); }
+document.getElementById('zi').onclick = () => zoomAt(1.4, LW / 2, LH / 2); document.getElementById('zo').onclick = () => zoomAt(1 / 1.4, LW / 2, LH / 2);
+document.getElementById('zr').onclick = () => slide(0, 0, 1);
 const pts = new Map(); let pd = null, pinch = null;
-svg.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]);
-  if (pts.size === 1) pd = { x: e.clientX, y: e.clientY, vx, vy, moved: false };
-  if (pts.size === 2) { const [p, q] = [...pts.values()]; pinch = { d: Math.hypot(p[0] - q[0], p[1] - q[1]), vs }; pd = null; } });
-addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
-  if (pinch && pts.size === 2) { const [p, q] = [...pts.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]); zoomBy(pinch.vs * d / pinch.d / vs); return; }
-  if (!pd) return; const dx = e.clientX - pd.x, dy = e.clientY - pd.y;
-  if (Math.hypot(dx, dy) > (e.pointerType === 'touch' ? 12 : 5)) pd.moved = true; if (!pd.moved) return; vx = pd.vx - dx / vs; vy = pd.vy - dy / vs; view(); });
-const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null;
-  if (pd && pd.moved) svg.addEventListener('click', ev => ev.stopPropagation(), { capture: true, once: true }); if (!pts.size) pd = null; };
-addEventListener('pointerup', up); addEventListener('pointercancel', up);
+const at = e => { const m = svg.getBoundingClientRect(); return [e.clientX - m.left - svg.clientLeft, e.clientY - m.top - svg.clientTop]; };
+const grab = (p, moved) => { pd = { x: p[0], y: p[1], vx, vy, moved }; };
+const twoUp = () => { const [p, q] = [...pts.values()]; return { d: Math.hypot(p[0] - q[0], p[1] - q[1]) || 1, x: (p[0] + q[0]) / 2, y: (p[1] + q[1]) / 2 }; };
+// which bubble did this tap mean? on it, then on its label, then the nearest one within a fingertip
+function hit([x, y], touch) {
+  const live = nodes.filter(n => !n.dim), d = n => Math.hypot(n.x - x, n.y - y) - n.R;
+  const near = live.reduce((a, n) => !a || d(n) < d(a) ? n : a, null);
+  if (near && d(near) <= 0) return near;
+  return live.find(n => n.box && x > n.box[0] && x < n.box[2] && y > n.box[1] && y < n.box[3]) || (near && d(near) < (touch ? 20 : 6) ? near : nodes.find(n => n.dim && d(n) <= 0));
+}
+svg.addEventListener('pointerdown', e => { if (e.button) return; sliding++; pts.set(e.pointerId, at(e)); try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+  if (pts.size === 1) grab(at(e), false); else if (pts.size === 2) { pinch = twoUp(); pd = null; } });
+svg.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; const p = at(e); pts.set(e.pointerId, p);
+  if (pinch) { if (pts.size !== 2) return; const n = twoUp(); vx -= (n.x - pinch.x) / vs; vy -= (n.y - pinch.y) / vs; zoomAt(n.d / pinch.d, n.x, n.y); pinch = n; return; }
+  if (!pd) return; const dx = p[0] - pd.x, dy = p[1] - pd.y;
+  if (!pd.moved && Math.hypot(dx, dy) > (e.pointerType === 'touch' ? 12 : 5)) { grab(p, true); return; }
+  if (pd.moved) { vx = pd.vx - dx / vs; vy = pd.vy - dy / vs; view(); } });
+const up = e => { if (!pts.delete(e.pointerId)) return;
+  if (pinch) { if (pts.size < 2) { pinch = null; if (pts.size) grab([...pts.values()][0], true); } return; }
+  const tap = pd && !pd.moved && e.type === 'pointerup'; if (!pts.size) pd = null; if (!tap) return;
+  if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+  const n = hit(at(e), e.pointerType === 'touch'); if (n) n.open(); else closeCard(); };
+svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+svg.addEventListener('touchend', e => e.preventDefault(), { passive: false }); // no ghost click on the card that just opened
 svg.addEventListener('contextmenu', e => e.preventDefault());
-svg.addEventListener('wheel', e => { e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.15 : 1 / 1.15); }, { passive: false });
-addEventListener('resize', () => { draw(); view(); });
-legend(); draw(); view(); load(); setInterval(load, 30000);
+svg.addEventListener('wheel', e => { e.preventDefault(); sliding++; const p = at(e), dy = e.deltaY * (e.deltaMode ? 30 : 1); zoomAt(Math.exp(-Math.max(-120, Math.min(120, dy)) * .0016), p[0], p[1]); }, { passive: false });
+addEventListener('resize', () => { if (svg.clientWidth === LW && svg.clientHeight === LH) return; draw(); view(); });
+if (document.fonts) document.fonts.load('14px "EB Garamond"').then(() => draw()).catch(() => {}); // measure labels again once the real font is in
+legend(); draw(); load(); setInterval(load, 30000);
 </script></body></html>
