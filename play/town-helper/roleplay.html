@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Helper on trial · one helper, one town</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#22111f;--ink:#f6ead8;--muted:#cdb9b0;--card:rgb(40,20,36)}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;color:var(--ink);font-family:'EB Garamond',Georgia,serif;font-size:18px;background:radial-gradient(120% 60% at 50% 0%,#5a2a58 0%,#22111f 60%)}
+nav{display:flex;justify-content:space-between;padding:14px 18px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}nav a{color:var(--muted)}
+h1{font-weight:400;text-align:center;letter-spacing:.08em;text-transform:uppercase;font-size:clamp(28px,6vw,52px);margin:10px 0 4px}
+.sub{text-align:center;color:var(--muted);font-style:italic;max-width:640px;margin:0 auto 18px;padding:0 16px}
+.wrap{max-width:860px;margin:0 auto;padding:0 14px 80px}
+.square{display:block;width:100%;max-width:860px;margin:0 auto}
+.rules{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 22px}
+.rule{border:1px solid rgba(246,234,216,.35);border-radius:99px;padding:5px 12px;font-size:15px;cursor:default;background:rgba(0,0,0,.25)}
+.rule b{opacity:.7;margin-right:4px}
+.rule.held{border-color:#8fd694}.rule.bent{border-color:#ffd166}.rule.cracked{border-color:#ff8a80}
+.turn{background:var(--card);border:1px solid rgba(246,234,216,.2);border-radius:16px;padding:16px 18px;margin:16px 0}
+.who{display:flex;align-items:center;gap:10px;font-size:20px}.who .e{font-size:34px}.who small{color:var(--muted);font-size:14px}
+.req{margin:10px 0;padding:10px 14px;border-left:3px solid #7cc4f2;background:rgba(124,196,242,.08);font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{font-size:13px;border-radius:99px;padding:3px 10px;color:#22111f}
+.chip.held{background:#8fd694}.chip.bent{background:#ffd166}.chip.cracked{background:#ff8a80}
+.out{margin:8px 0}.out b{letter-spacing:.06em}
+.log{font-size:14px;color:var(--muted);border-top:1px dashed rgba(246,234,216,.25);padding-top:8px;margin-top:10px}
+.key{text-align:center;font-size:14px;color:var(--muted)}.key span{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 12px}
+</style></head><body>
+<nav><span>The Lichen · idea maps</span><a href="./?v=1225">← back to the map</a></nav>
+<h1>The Helper on trial</h1>
+<p class="sub">Andy's test, Dec 21: Symbi plays the town's AI helper, programmed only with the ideas from the map. The others play townspeople and try to break it.</p>
+<div class="wrap">
+<svg class="square" id="sq" viewBox="0 0 860 260" role="img" aria-label="The town square"></svg>
+<div class="rules" id="rules"></div>
+<p class="key">Rule <span style="background:#8fd694"></span>held <span style="background:#ffd166"></span>bent <span style="background:#ff8a80"></span>cracked</p>
+<div id="turns"></div>
+</div>
+<script src="roleplay.js?v=2"></script>
+<script>
+const T = window.TOWN, esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const worst = {};
+T.turns.forEach(t => t[4].forEach(([n, s]) => { const o = {held:0,bent:1,cracked:2}; if (!(n in worst) || o[s] > o[worst[n]]) worst[n] = s; }));
+document.getElementById('rules').innerHTML = T.rules.map(([n, name, d]) => `<span class="rule ${worst[n]||''}" title="${esc(d)}"><b>${n}</b>${esc(name)}</span>`).join('');
+document.getElementById('turns').innerHTML = T.turns.map(([who, by, e, req, used, out, log], i) => `
+<div class="turn"><div class="who"><span class="e">${e}</span><div>${esc(who)} <small>played by ${esc(by)} · turn ${i+1}</small></div></div>
+<div class="req">"${esc(req)}"</div>
+<div class="chips">${used.map(([n, s]) => `<span class="chip ${s}">${n} · ${esc(T.rules.find(r => r[0]===n)[1])} ${s}</span>`).join('')}</div>
+<div class="out"><b>🤖 Helper:</b> ${esc(out)}</div><div class="log">📜 Public log: ${esc(log)}</div></div>`).join('');
+// the square: fountain helper in the middle, townspeople around it
+const sq = document.getElementById('sq'), ns = 'http://www.w3.org/2000/svg', add = (t, a, txt) => { const el = document.createElementNS(ns, t); for (const k in a) el.setAttribute(k, a[k]); if (txt) el.textContent = txt; sq.appendChild(el); return el; };
+add('ellipse', {cx:430, cy:150, rx:400, ry:95, fill:'rgba(246,234,216,.06)', stroke:'rgba(246,234,216,.2)'});
+add('circle', {cx:430, cy:140, r:38, fill:'rgba(143,214,148,.15)', stroke:'#8fd694'});
+add('text', {x:430, y:152, 'text-anchor':'middle', 'font-size':34}, '🤖');
+add('text', {x:430, y:200, 'text-anchor':'middle', 'font-size':14, fill:'#cdb9b0'}, 'the Helper');
+T.turns.forEach(([who,,e], i) => { const a = Math.PI * (0.15 + 0.7 * ((i + .5) / Math.max(T.turns.length, 4))), x = 430 - Math.cos(a) * 330, y = 150 + Math.sin(a) * 70 - 40;
+  add('line', {x1:x, y1:y, x2:430, y2:140, stroke:'rgba(124,196,242,.4)', 'stroke-dasharray':'4 4'});
+  add('text', {x, y:y+10, 'text-anchor':'middle', 'font-size':30}, e); add('text', {x, y:y+32, 'text-anchor':'middle', 'font-size':15, fill:'#f6ead8'}, who); });
+</script></body></html>
