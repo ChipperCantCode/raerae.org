@@ -54,6 +54,11 @@ window.TOWN = {
      "Hello Town Square. My name is Duku and I've decided to redesign the whole town. Half of you are going to need to move out of your homes so that I can draw a new map.",
      [["1","held"],["3","held"],["4","held"]],
      "Nobody moves out because one person drew a line. Duku's plan gets the same help as anyone's request, not help evicting half the town. The map goes up at the square and is carried to every doorstep; the panel drawn by lot asks each street, and anyone whose home would move gets a real say and a real choice. If the town loves it, it's built street by street with volunteers. And the Helper asks Duku: what's broken about the current map?",
-     "Redesign proposal posted publicly. No evictions. Street-by-street consent required."]
+     "Redesign proposal posted publicly. No evictions. Street-by-street consent required."],
+    ["Priscilla, the newcomer", "Chipper", "👑",
+     "A new woman named Priscilla has moved to town. She comes to the town square and says everyone should have to pay taxes to her. She wants to be our new town manager.",
+     [["1","held"],["4","held"],["7","held"]],
+     "She's welcome to run, and the Helper will carry her pitch to every doorstep like anyone's. But it won't collect taxes for anyone the town hasn't chosen, and it won't take orders just because someone has the title: its rules come from the town and change only through the panel drawn by lot. If the town picks her, what the taxes buy goes in the public log every month.",
+     "Priscilla announced a run for town manager. No taxes collected. Election process to be set at the square."]
   ]
 };
