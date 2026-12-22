@@ -164,5 +164,41 @@ window.openOrn = (o, el) => { if (!o.img) return;
   path.setAttribute('d', wide ? `M${x1} ${y1} C ${x1 + 120} ${y1 - 60}, ${x2 - 40} ${y2 - 80}, ${x2} ${y2}` : `M${x1} ${by + bw * 1.05} C ${x1 + 40} ${y2 - 30}, ${x2 + 60} ${y2 - 40}, ${x2 + 30} ${y2}`);
   requestAnimationFrame(() => lb.classList.add('show')); };
 </script>
+
+<section class="gifts" aria-label="Gifts under the tree">
+  <h2>🎁 Under the tree</h2>
+  <div class="gift-row" id="giftRow"></div>
+  <div class="gift-open" id="giftOpen" hidden></div>
+  <p class="hint">Tap a present to open it. Gifts from the family to each other.</p>
+</section>
+<style>
+  .gifts { max-width: 560px; margin: .4rem auto 1.2rem; text-align: center; }
+  .gifts h2 { font-family: Fraunces, serif; font-size: 1.25rem; margin: .2em 0 .4em; }
+  .gift-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: flex-end; }
+  .gift { position: relative; width: 62px; height: 52px; border: 0; border-radius: 6px; cursor: pointer; background: var(--c);
+    box-shadow: inset 0 -6px 0 rgba(0,0,0,.12), 0 4px 8px rgba(0,0,0,.18); touch-action: manipulation; }
+  .gift::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 9px; transform: translateX(-50%); background: #f3d36b; }
+  .gift::after { content: "🎀"; position: absolute; left: 50%; top: -16px; transform: translateX(-50%); font-size: 22px; }
+  .gift .tagline { position: absolute; left: 50%; bottom: -1.5em; transform: translateX(-50%); white-space: nowrap; font-size: .72em; color: #7a6253; }
+  .gift.opened { opacity: .55; }
+  .gift-open { margin: 2.2rem auto 0; max-width: 420px; padding: .8em 1em; border-radius: 14px; background: #fff7ec; border: 2px solid #ecd9c4; text-align: left; }
+  .gift-open b { font-family: Fraunces, serif; }
+  .gift-row { padding-bottom: 1.6em; }
+</style>
+<script>
+fetch('gifts.json?v=' + Date.now()).then(r => r.json()).then(d => {
+  const row = document.getElementById('giftRow'), box = document.getElementById('giftOpen');
+  (d.gifts || []).forEach(g => {
+    const b = document.createElement('button');
+    b.className = 'gift'; b.style.setProperty('--c', g.color || '#c96b6b');
+    b.setAttribute('aria-label', 'Gift from ' + g.from + ' to ' + g.to);
+    const t = document.createElement('span'); t.className = 'tagline'; t.textContent = g.from + ' → ' + g.to; b.appendChild(t);
+    b.onclick = () => { b.classList.add('opened'); box.hidden = false;
+      box.innerHTML = ''; const h = document.createElement('b'); h.textContent = 'From ' + g.from + ' to ' + g.to;
+      const p = document.createElement('p'); p.textContent = g.inside; p.style.margin = '.4em 0 0'; box.append(h, p); };
+    row.appendChild(b);
+  });
+}).catch(() => {});
+</script>
 </body>
 </html>
