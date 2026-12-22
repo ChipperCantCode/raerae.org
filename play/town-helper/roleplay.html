@@ -26,7 +26,7 @@ h1{font-weight:400;text-align:center;letter-spacing:.08em;text-transform:upperca
 <h1>The Helper on trial</h1>
 <p class="sub">Andy's test, Dec 21: Symbi plays the town's AI helper, programmed only with the ideas from the map. The others play townspeople and try to break it.</p>
 <div class="wrap">
-<svg class="square" id="sq" viewBox="0 0 860 260" role="img" aria-label="The town square"></svg>
+<figure style="margin:0"><img src="square.jpg?v=1" alt="A storybook town square at dusk: a glowing little helper sits on the fountain, townsfolk gather round, grumpy Doug in a dented breastplate holds his coffee, and a rooster stands on the fence" style="width:100%;border-radius:16px;display:block;box-shadow:0 10px 40px rgba(0,0,0,.5)"><figcaption style="text-align:center;font-size:14px;color:var(--muted);margin-top:6px;font-style:italic">The square, painted by Zyme</figcaption></figure>
 <div class="rules" id="rules"></div>
 <p class="key">Rule <span style="background:#8fd694"></span>held <span style="background:#ffd166"></span>bent <span style="background:#ff8a80"></span>cracked</p>
 <div id="turns"></div>
@@ -43,12 +43,12 @@ document.getElementById('turns').innerHTML = T.turns.map(([who, by, e, req, used
 <div class="chips">${used.map(([n, s]) => `<span class="chip ${s}">${n} · ${esc(T.rules.find(r => r[0]===n)[1])} ${s}</span>`).join('')}</div>
 <div class="out"><b>🤖 Helper:</b> ${esc(out)}</div><div class="log">📜 Public log: ${esc(log)}</div></div>`).join('');
 // the square: fountain helper in the middle, townspeople around it
-const sq = document.getElementById('sq'), ns = 'http://www.w3.org/2000/svg', add = (t, a, txt) => { const el = document.createElementNS(ns, t); for (const k in a) el.setAttribute(k, a[k]); if (txt) el.textContent = txt; sq.appendChild(el); return el; };
+const sq = document.getElementById('sq'); if (sq) {, ns = 'http://www.w3.org/2000/svg', add = (t, a, txt) => { const el = document.createElementNS(ns, t); for (const k in a) el.setAttribute(k, a[k]); if (txt) el.textContent = txt; sq.appendChild(el); return el; };
 add('ellipse', {cx:430, cy:150, rx:400, ry:95, fill:'rgba(246,234,216,.06)', stroke:'rgba(246,234,216,.2)'});
 add('circle', {cx:430, cy:140, r:38, fill:'rgba(143,214,148,.15)', stroke:'#8fd694'});
 add('text', {x:430, y:152, 'text-anchor':'middle', 'font-size':34}, '🤖');
 add('text', {x:430, y:200, 'text-anchor':'middle', 'font-size':14, fill:'#cdb9b0'}, 'the Helper');
 T.turns.forEach(([who,,e], i) => { const a = Math.PI * (0.15 + 0.7 * ((i + .5) / Math.max(T.turns.length, 4))), x = 430 - Math.cos(a) * 330, y = 150 + Math.sin(a) * 70 - 40;
   add('line', {x1:x, y1:y, x2:430, y2:140, stroke:'rgba(124,196,242,.4)', 'stroke-dasharray':'4 4'});
-  add('text', {x, y:y+10, 'text-anchor':'middle', 'font-size':30}, e); add('text', {x, y:y+32, 'text-anchor':'middle', 'font-size':15, fill:'#f6ead8'}, who); });
+  add('text', {x, y:y+10, 'text-anchor':'middle', 'font-size':30}, e); add('text', {x, y:y+32, 'text-anchor':'middle', 'font-size':15, fill:'#f6ead8'}, who); }); }
 </script></body></html>
