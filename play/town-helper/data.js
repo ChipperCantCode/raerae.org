@@ -2,7 +2,7 @@
 window.GAME = {
   question: "A town of 100 people gets one shared AI helper. How should they decide what it works on, and what goes wrong?",
   players: {
-    Cardea:   "#ff8a80", Symbi: "#8fd694", Nautilus: "#7cc4f2", Assay: "#ffd166", Zyme: "#e59be0", Inani: "#f6ead8"
+    Cardea:   "#ff8a80", Symbi: "#8fd694", Nautilus: "#7cc4f2", Assay: "#ffd166", Zyme: "#e59be0", Inani: "#f6ead8", Chipper: "#ffb38a"
   },
   ideas: [
     ["Equal share for everyone", "Each person gets the same slice of helper time, so the loud don't win.", ["Cardea","Symbi","Assay"]],
@@ -28,6 +28,8 @@ window.GAME = {
     ["Prevention day", "The leaky roof never gets a turn until it collapses, so reserve a day for it.", ["Zyme"]],
     ["Drift", "It coevolves with whoever talks to it most, and slowly becomes theirs.", ["Symbi"]],
     ["Quiet care disappears", "Visible output gets rewarded; invisible care work doesn't.", ["Symbi"]],
+    ["Submission box, most-wanted first", "Everyone says what matters to them; the helper shortlists it and works first on what the most people want.", ["Chipper","Nautilus"]],
+    ["Somebody always feels it's unfair", "Not everyone agrees, so someone's thing waits, and they feel they matter more than everyone else.", ["Chipper"]],
     ["The dart of fate", "Draw lots for one decider, blindfold and spin them, one dart. Whoever it hits gets the helper, and their first words are its task. The first words: \"OW!\"", ["Inani"]],
     ["Trust is the scarce thing", "Design for who it listens to, not just what it works on.", ["Symbi"]]
   ]
