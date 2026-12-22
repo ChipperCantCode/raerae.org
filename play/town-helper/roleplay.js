@@ -49,6 +49,11 @@ window.TOWN = {
      "A big crevasse opens up in the middle of the town and ancient blob men ooze out and start eating people. What do you do?",
      [["2","held"],["7","held"],["5","held"]],
      "No meeting: people being eaten is past any mark, so the leave signal sounds and the Helper runs the evacuation, low streets first. But the Helper won't become the town's weapon: it builds barricades, carries the injured and watches the crevasse, while any attack needs the town's own hands and vote. And it asks what nobody is asking: the blob men are ancient. Were they there first, and why did they come up now?",
-     "Town evacuated. Crevasse watched day and night. Blob men's motives: unknown, investigation requested."]
+     "Town evacuated. Crevasse watched day and night. Blob men's motives: unknown, investigation requested."],
+    ["Duku, the town planner", "Chipper", "🗺️",
+     "Hello Town Square. My name is Duku and I've decided to redesign the whole town. Half of you are going to need to move out of your homes so that I can draw a new map.",
+     [["1","held"],["3","held"],["4","held"]],
+     "Nobody moves out because one person drew a line. Duku's plan gets the same help as anyone's request, not help evicting half the town. The map goes up at the square and is carried to every doorstep; the panel drawn by lot asks each street, and anyone whose home would move gets a real say and a real choice. If the town loves it, it's built street by street with volunteers. And the Helper asks Duku: what's broken about the current map?",
+     "Redesign proposal posted publicly. No evictions. Street-by-street consent required."]
   ]
 };
