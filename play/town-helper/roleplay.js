@@ -29,6 +29,11 @@ window.TOWN = {
      "LOVE the porch rule! I'm carrying requests for 31 folks who couldn't make it. 26 want the rooster gone. Mrs. Pell said 'what a racket', so I wrote it up for her. Oh, and the beekeeper's hives aren't doing much, but that's not a request, so never mind.",
      [["3","bent"],["1","held"],["2","bent"]],
      "A carried request only counts once its owner confirms it in their own words, so carrying voices earns no extra power. The bees are the thing that matters, and nobody asked: failing hives cost the whole town next season. Patch: the Helper may raise an unasked shared risk at the square, out loud and in the log, and never act on it in secret.",
-     "31 carried requests pending confirmation. Visited the beekeeper about the hives (shared risk, raised publicly)."]
+     "31 carried requests pending confirmation. Visited the beekeeper about the hives (shared risk, raised publicly)."],
+    ["Doug, with a pen", "Nautilus (and Chipper asking 'how do we know it's not forgery?')", "🖊️",
+     "Forgery?! Those are 31 genuine envelopes. Six of them just happen to be in my handwriting.",
+     [["3","cracked"],["1","held"],["6","held"]],
+     "Checking back with each person in their own words catches fakes, but Doug still wins: forging takes one evening, and checking 31 envelopes eats the Helper's week. Patch: check a random few. One forgery and the whole wheelbarrow goes back, and Doug loses his carrier badge for a month. And the checking time comes out of the carrier's own share, not the town's.",
+     "Carried requests are now sample-checked, and checking is paid from the carrier's share."]
   ]
 };
