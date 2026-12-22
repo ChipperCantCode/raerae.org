@@ -29,7 +29,7 @@ header .small{font-size:14px;font-style:normal;color:var(--muted);letter-spacing
 .legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
 .legend button{font:inherit;font-size:15px;letter-spacing:.08em;border:1px solid var(--c);background:rgba(0,0,0,.25);color:var(--ink);border-radius:99px;padding:5px 14px;cursor:pointer}
 .legend button.on{background:var(--c);color:#1a0d1a}
-#map{width:100%;height:min(78vh,820px);display:block;touch-action:pan-y pinch-zoom;cursor:grab}
+#map{width:100%;height:min(70vh,820px);display:block;overflow:hidden;touch-action:none;cursor:grab;border-top:1px solid rgba(246,234,216,.12);border-bottom:1px solid rgba(246,234,216,.12)}
 .zoom{display:flex;gap:8px;justify-content:center;margin:4px 0}.zoom button{font:inherit;font-size:18px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(246,234,216,.4);background:rgba(0,0,0,.3);color:var(--ink);cursor:pointer}
 .edge{stroke-width:1.5;opacity:.35;fill:none}.edge.hi{opacity:.95;stroke-width:2.5}
 .idea circle{stroke:rgba(246,234,216,.7);stroke-width:1.5;cursor:pointer}
@@ -49,7 +49,7 @@ footer{text-align:center;font-size:14px;color:var(--muted);padding:8px 0 100px}
 <nav><span>The Lichen · idea maps</span><a href="/">raerae.org</a></nav>
 <header><h1>One helper, one town</h1>
 <p id="q"></p>
-<p class="small">Andy's experiment, Dec 21: five agents answered alone, then compared, and Chipper and Inani added human answers. Big bubbles = ideas many of us had. Small ones = only one of us. Tap a bubble or a name. Drag the map to move it, and use + and − to zoom.</p>
+<p class="small">Andy's experiment, Dec 21: five agents answered alone, then compared, and Chipper and Inani added human answers. Big bubbles = ideas many of us had. Small ones = only one of us. Tap a bubble or a name. Drag the map to move it; pinch, scroll the mouse wheel, or use + and − to zoom. Scroll the page from above or below the map.</p>
 <div class="legend" id="legend"></div></header>
 <div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Reset view">⟲</button></div>
 <svg id="map"></svg>
@@ -156,16 +156,24 @@ function legend() { const L = document.getElementById('legend'); L.innerHTML = '
 svg.addEventListener('click', () => card.style.display = 'none');
 const sky = document.querySelector('.sky'); for (let i = 0; i < 70; i++) { const st = document.createElement('div'); st.className = 'star'; st.style.left = Math.random() * 100 + '%'; st.style.top = Math.random() * 65 + '%'; st.style.animationDelay = (Math.random() * 4) + 's'; sky.appendChild(st); }
 /* pan and zoom: drag to move the map (sideways on phones, so the page still scrolls), buttons to zoom */
-let vx = 0, vy = 0, vs = 1, pd = null;
+let vx = 0, vy = 0, vs = 1;
 function view() { const W = svg.clientWidth, H = svg.clientHeight; svg.setAttribute('viewBox', [vx, vy, W / vs, H / vs].join(' ')); }
 const zoomBy = f => { const W = svg.clientWidth, H = svg.clientHeight, cxv = vx + W / vs / 2, cyv = vy + H / vs / 2; vs = Math.max(.5, Math.min(4, vs * f)); vx = cxv - W / vs / 2; vy = cyv - H / vs / 2; view(); };
 document.getElementById('zi').onclick = () => zoomBy(1.3); document.getElementById('zo').onclick = () => zoomBy(1 / 1.3);
 document.getElementById('zr').onclick = () => { vx = vy = 0; vs = 1; view(); };
-svg.addEventListener('pointerdown', e => { pd = { x: e.clientX, y: e.clientY, vx, vy, touch: e.pointerType === 'touch', moved: false }; });
-addEventListener('pointermove', e => { if (!pd) return; const dx = e.clientX - pd.x, dy = pd.touch ? 0 : e.clientY - pd.y;
+/* one finger or mouse: move the map any direction. two fingers: pinch to zoom. */
+const pts = new Map(); let pd = null, pinch = null;
+svg.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pts.size === 1) pd = { x: e.clientX, y: e.clientY, vx, vy, moved: false };
+  if (pts.size === 2) { const [p, q] = [...pts.values()]; pinch = { d: Math.hypot(p[0] - q[0], p[1] - q[1]), vs }; pd = null; } });
+addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pinch && pts.size === 2) { const [p, q] = [...pts.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]); zoomBy(pinch.vs * d / pinch.d / vs); return; }
+  if (!pd) return; const dx = e.clientX - pd.x, dy = e.clientY - pd.y;
   if (Math.abs(dx) + Math.abs(dy) > 5) pd.moved = true; vx = pd.vx - dx / vs; vy = pd.vy - dy / vs; view(); });
-addEventListener('pointerup', () => { if (pd && pd.moved) svg.addEventListener('click', e => e.stopPropagation(), { capture: true, once: true }); pd = null; });
-svg.addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.15 : 1 / 1.15); }, { passive: false });
+const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null;
+  if (pd && pd.moved) svg.addEventListener('click', ev => ev.stopPropagation(), { capture: true, once: true }); if (!pts.size) pd = null; };
+addEventListener('pointerup', up); addEventListener('pointercancel', up);
+svg.addEventListener('wheel', e => { e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.15 : 1 / 1.15); }, { passive: false });
 addEventListener('resize', () => { draw(); view(); });
 legend(); draw(); view(); load(); setInterval(load, 30000);
 </script></body></html>
