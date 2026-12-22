@@ -39,6 +39,11 @@ window.TOWN = {
      "The town might flood and we're maybe supposed to evacuate, except tonight is the big event, and it's actually all okay. What do we do?",
      [["2","bent"],["3","held"],["6","held"]],
      "An emergency that might not be one. The Helper doesn't cancel the party or promise it's fine. It says what it knows and doesn't know at the square, gets the people who lose most by waiting out early, lets everyone else choose with a plan (a lookout, a clear leave signal, open exits), and the signal overrides the party if water comes. If it was fine after all, the cost was some early rides and a bored lookout.",
-     "Flood risk raised publicly. Early evacuation offered to those at most risk. The event continues with a leave signal."]
+     "Flood risk raised publicly. Early evacuation offered to those at most risk. The event continues with a leave signal."],
+    ["Rosa (and Doug in a snorkel)", "Cardea and Nautilus", "🥐",
+     "Rosa: now there's a flood AND a big night, and my oven is still dying. Whose emergency comes first, the town's or mine? Does my bakery just close? Doug: I'm staying for the party, and I've parked my wheelbarrow across the exit road.",
+     [["2","held"],["5","held"],["4","held"]],
+     "Doug's wheelbarrow moves: clear exits are the leave signal's other half. Nautilus's fix adopted: the town agrees ahead of time that if the river reaches a marked stone, everyone goes, so nobody has to be brave or blamed at midnight. Rosa's oven isn't competing with the town's emergency, it's part of it, since everyone needs bread. Tonight she bakes in the fire hall's oven with two helpers; the repair goes on next week's shared list.",
+     "Exit road cleared. Flood trigger set at the river stone. Bakery moved to the fire hall for tonight."]
   ]
 };
