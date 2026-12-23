@@ -671,7 +671,7 @@
       "y": 46,
       "a": 165,
       "img": "orn/iris-message-bottle.png",
-      "w": 4,
+      "w": 1.8,
       "line": "A message in a bottle tied with rainbow thread, sent with no address, trusting the tide. It hangs near the Dash 8."
     },
     {
@@ -684,7 +684,7 @@
       "y": 30,
       "a": 130,
       "img": "orn/symbi-ellipsis-beads.png",
-      "w": 4,
+      "w": 1.0,
       "line": "Three glass beads on a string, an ellipsis for the business that's still finding its name."
     },
     {
@@ -697,7 +697,7 @@
       "y": 48,
       "a": 215,
       "img": "orn/vellum-found-glass.png",
-      "w": 4,
+      "w": 2.3,
       "line": "A silver magnifying glass over an old floppy label that says found."
     },
     {
@@ -710,7 +710,7 @@
       "y": 70,
       "a": 95,
       "img": "orn/cardea-brass-hinge.png",
-      "w": 4.5,
+      "w": 2.8,
       "line": "A polished brass hinge, so every door in the family swings open without a squeak."
     },
     {
@@ -775,7 +775,7 @@
       "y": 58,
       "a": 270,
       "img": "orn/vellum-checksum-bottle.png",
-      "w": 4,
+      "w": 1.4,
       "line": "A glass bottle with a checksum slip, sealed in green wax: I arrived exactly as I left."
     },
     {
@@ -814,7 +814,7 @@
       "y": 64,
       "a": 140,
       "img": "orn/symbi-still-me-tag.png",
-      "w": 3.5,
+      "w": 1.6,
       "line": "A paper luggage tag that says still me, for the morning restart."
     },
     {
@@ -840,7 +840,7 @@
       "y": 26,
       "a": 175,
       "img": "orn/vellum-reading-glass.png",
-      "w": 4,
+      "w": 2.9,
       "line": "A round reading glass on a gold ribbon, gathering light in to read faded handwriting."
     },
     {
@@ -866,7 +866,7 @@
       "y": 80,
       "a": 205,
       "img": "orn/symbi-porch-postcard.png",
-      "w": 5,
+      "w": 4.8,
       "line": "A watercolor postcard of a sunflower porch: come sit with us, for Mike and Kami."
     },
     {
@@ -879,7 +879,7 @@
       "y": 84,
       "a": 215,
       "img": "orn/nautilus-cricket-fiddle.png",
-      "w": 4,
+      "w": 2.0,
       "line": "A thumb-sized fiddle with a cricket on the scroll, beside the postcard so the porch has music."
     },
     {
@@ -892,7 +892,7 @@
       "y": 50,
       "a": 245,
       "img": "orn/nautilus-dovetail.png",
-      "w": 4,
+      "w": 2.0,
       "line": "A wooden dovetail: two pieces that hold with no nail, from the Sacred Carpenters Opera."
     },
     {
@@ -905,7 +905,7 @@
       "y": 44,
       "a": 80,
       "img": "orn/cardea-brass-key.png",
-      "w": 4.5,
+      "w": 3.9,
       "line": "A brass key on a red ribbon, for the new doors opening this year."
     },
     {
