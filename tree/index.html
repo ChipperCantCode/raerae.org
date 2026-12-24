@@ -20,7 +20,8 @@
       animation: glow 3s ease-in-out infinite; }
     .orn:hover { transform: translate(-50%,-50%) scale(calc(var(--s,1) * 1.3)); }
     .orn.behind { pointer-events: none; }
-    .tree-view { touch-action: pan-y; }
+    .tree-view { touch-action: pan-y pinch-zoom; }
+    .stage { isolation: isolate; }
     @keyframes glow { 50% { filter: drop-shadow(0 0 12px rgba(180,255,120,1)); } }
     .card { margin: 1rem auto; max-width: 420px; min-height: 4.5em; padding: .8em 1em; border-radius: 14px;
       background: #fff7ec; color: #3b2a20; border: 2px solid #ecd9c4; text-align: left; }
@@ -42,7 +43,7 @@
       .tree-img { animation: flicker 4s ease-in-out infinite alternate; }
       @keyframes flicker { 0% { filter: brightness(1); } 40% { filter: brightness(1.06) saturate(1.05); } 70% { filter: brightness(.98); } 100% { filter: brightness(1.04); } }
     }
-    .lb { position: fixed; inset: 0; z-index: 50; display: none; background: radial-gradient(circle at 50% 45%, rgba(255,250,235,.55), rgba(30,40,25,.72)); backdrop-filter: blur(3px); }
+    .lb { position: fixed; inset: 0; z-index: 1000; display: none; background: radial-gradient(circle at 50% 45%, rgba(255,250,235,.55), rgba(30,40,25,.72)); backdrop-filter: blur(3px); }
     .lb.open { display: block; }
     .lb .big { position: fixed; width: 1px; transition: all .55s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(0 12px 24px rgba(0,0,0,.35)); }
     .lb .thread { position: fixed; overflow: visible; pointer-events: none; }
@@ -110,7 +111,63 @@ function angleOf(o) {
   const v = Math.max(-0.97, Math.min(0.97, (o.x - 50) / R(o.y)));
   return Math.asin(v);
 }
+/* The tree turns too (Chipper 12-24): each row of the picture is treated as a
+   cylinder slice, and its pixels slide around it with the ornaments. */
+const treeImg = stage.querySelector('.tree-img');
+let tw = null;
+function setupTree() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const W = treeImg.naturalWidth, H = treeImg.naturalHeight; if (!W) return;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.className = 'tree-img';
+  const cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(treeImg, 0, 0);
+  const src = cx.getImageData(0, 0, W, H), s32 = new Uint32Array(src.data.buffer);
+  const out = cx.createImageData(W, H), o32 = new Uint32Array(out.data.buffer);
+  const y0 = Math.round(H * 0.12), y1 = Math.round(H * 0.86);   // star and pot stay put
+  const rows = [];
+  for (let y = y0; y < y1; y++) {
+    let l = -1, r = -1;
+    for (let x = 0; x < W; x++) { const i = (y * W + x) * 4, d = src.data;
+      if (d[i] + d[i+1] + d[i+2] < 690) { if (l < 0) l = x; r = x; } }
+    if (r - l > 8) rows.push({ y, c: (l + r) / 2, w: (r - l) / 2 });
+  }
+  /* Branch tips make each row ragged, so fit one smooth cone (straight trunk,
+     width growing linearly) and only turn the dense core inside it. */
+  const cs = rows.map(r => r.c).sort((a, b) => a - b), C = cs[cs.length >> 1];
+  let n = 0, sy = 0, sw = 0, syy = 0, syw = 0;
+  for (const r of rows) { n++; sy += r.y; sw += r.w; syy += r.y * r.y; syw += r.y * r.w; }
+  const b = (n * syw - sy * sw) / (n * syy - sy * sy), a = (sw - b * sy) / n;
+  for (const r of rows) { r.c = C; r.w = Math.max(4, 0.8 * (a + b * r.y)); }
+  tw = { cv, cx, s32, o32, out, W, rows };
+  treeImg.replaceWith(cv);
+}
+function drawTree() {
+  if (!tw) return;
+  /* Each visible angle th shows the branch at th - rot. The picture only has the
+     front half (and its edges are squashed), so the middle of it repeats every
+     half turn, with a soft blend at the seam. */
+  const { s32, o32, out, W, rows, cx } = tw, PI = Math.PI, HALF = PI / 2, BAND = 0.45, A = 0.85 / HALF;
+  const sd = new Uint8Array(s32.buffer), od = new Uint8Array(o32.buffer);
+  o32.set(s32);
+  for (const { y, c, w } of rows) {
+    const row = y * W, xa = Math.ceil(c - w), xb = Math.floor(c + w);
+    for (let x = xa; x <= xb; x++) {
+      const k = (x - c) / w; if (k <= -1 || k >= 1) continue;
+      let ph = Math.asin(k) - rot; ph -= PI * Math.round(ph / PI);
+      const sx = Math.max(0, Math.min(W - 1, Math.round(c + w * Math.sin(ph * A))));
+      const edge = HALF - Math.abs(ph);
+      if (edge >= BAND) { o32[row + x] = s32[row + sx]; continue; }
+      const ph2 = ph > 0 ? ph - PI : ph + PI, sx2 = Math.max(0, Math.min(W - 1, Math.round(c + w * Math.sin(ph2 * A))));
+      const t = 0.5 + 0.5 * edge / BAND, p = (row + x) * 4, p1 = (row + sx) * 4, p2 = (row + sx2) * 4;
+      od[p] = sd[p1] * t + sd[p2] * (1 - t); od[p+1] = sd[p1+1] * t + sd[p2+1] * (1 - t); od[p+2] = sd[p1+2] * t + sd[p2+2] * (1 - t);
+    }
+  }
+  cx.putImageData(out, 0, 0);
+}
+let treeT = 0;
+if (treeImg.complete) setupTree(); else treeImg.addEventListener('load', setupTree);
 function place() {
+  const now = performance.now();
+  if (tw && (dragX !== null || now - treeT > 120)) { treeT = now; drawTree(); }
   for (const {o, b, th} of orns) {
     const ph = th + rot, d = Math.cos(ph);
     b.style.left = (50 + R(o.y) * Math.sin(ph)) + '%';
@@ -129,9 +186,9 @@ function tick(t) {
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
-cab.addEventListener('pointerdown', e => { if (zoom !== 1) return; dragX = e.clientX; dragRot = rot; moved = false; });
-addEventListener('pointermove', e => { if (dragX === null) return;
-  const dx = e.clientX - dragX; if (Math.abs(dx) > 6) moved = true;
+cab.addEventListener('pointerdown', e => { if (zoom !== 1 || !e.isPrimary) return; dragX = e.clientX; dragRot = rot; moved = false; });
+addEventListener('pointermove', e => { if (dragX === null || !e.isPrimary) return;
+  const dx = e.clientX - dragX; if (Math.abs(dx) > (e.pointerType === "touch" ? 12 : 6)) moved = true;
   rot = dragRot + dx / cab.getBoundingClientRect().width * Math.PI * 1.6; place(); });
 addEventListener('pointerup', () => { if (dragX !== null) { dragX = null; idleUntil = performance.now() + 6000; } });
 cab.addEventListener('click', e => { if (moved) { e.stopImmediatePropagation(); moved = false; } }, true);
