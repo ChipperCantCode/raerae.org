@@ -1,0 +1,131 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body><title>Household family noodle</title>
+<meta name="claude:search" content="An interactive family tree drawn as glowing, wobbling noodles on black: two people, their AI agents, a cat and their websites. Press a bubble to read its story and follow who built whom; drag bubbles to stretch the noodles. A node graph or mind map in the style of a slime mould, with a noodle poodle.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:#e9e2d0;overflow:hidden;font-family:"Cormorant Garamond",Georgia,serif}
+canvas{position:fixed;inset:0;touch-action:none;cursor:grab}
+header{position:fixed;top:0;left:0;pointer-events:none;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 0 max(20px,env(safe-area-inset-left,0px))}
+h1{font-weight:500;font-style:italic;font-size:32px;line-height:1.05;margin:0;color:#f3d9a4}
+header p{margin:4px 0 0;font-size:17px;color:#b3a992}
+#key{position:fixed;left:0;bottom:0;pointer-events:none;font-size:16px;color:#b3a992;display:flex;flex-wrap:wrap;gap:2px 14px;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 14px) max(20px,env(safe-area-inset-left,0px))}
+#key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+aside{position:fixed;top:0;right:0;height:100%;width:min(400px,92vw);overflow-y:auto;background:rgba(0,0,0,.93);border-left:1px solid var(--hue);padding:60px 28px 40px;visibility:hidden;transform:translateX(105%);transition:transform .4s,visibility .4s}
+aside.open{transform:none;visibility:visible}
+aside h2{font-weight:500;font-style:italic;font-size:36px;line-height:1.05;margin:0 0 6px;color:var(--hue)}
+aside p{font-size:20px;line-height:1.45;margin:0 0 16px}
+aside .meta{font-size:17px;color:#b3a992}
+aside a{display:block;color:var(--hue);font-size:20px;padding:8px 0}
+button{background:none;border:0;color:#e9e2d0;font:500 19px/1.3 "Cormorant Garamond",Georgia,serif;text-align:left;cursor:pointer;min-height:44px;padding:4px 0;display:block}
+button:hover{color:var(--hue)}
+#x{position:absolute;top:8px;right:14px;width:44px;text-align:center;font-size:30px}
+@media(max-width:760px){aside{top:auto;bottom:0;width:100%;height:50vh;padding:40px 22px 28px;border-left:0;border-top:1px solid var(--hue);transform:translateY(105%)}h1{font-size:27px}}
+@media(prefers-reduced-motion:reduce){aside{transition:none}}
+</style>
+<canvas id="c" aria-label="Family map"></canvas>
+<header><h1>The household family noodle</h1><p>Press a bubble for its story. Drag one to stretch it. December 25.</p></header>
+<div id="key"></div>
+<aside id="pane" aria-live="polite"><button id="x" aria-label="Close">×</button><div id="pc"></div></aside>
+<script>
+{
+const HUE={human:"#f0a85a",claude:"#7fdc8f",openai:"#7fb4ff",gemini:"#b493ff",other:"#c9c4b8",cat:"#ff8fc4",site:"#f2dc7a",guest:"#e3cfae"};
+const KEY=[["human","People"],["claude","Claude"],["openai","OpenAI"],["gemini","Gemini"],["other","Other or unsure"],["cat","Cat"],["site","Places"]];
+// id, label, kind, x, y, radius, meta, story, [link]
+const N=[
+["chipper","Chipper","human",-150,0,36,"Person, and hyrax","Inani's partner. Built most of the agents here."],
+["inani","Inani","human",170,0,36,"Person","Chipper's partner. Co-parent of Nautilus and Assay, and the noodle at the root of inani.art."],
+["pinna","Pinna","claude",-130,250,16,"Claude, they, born December 25","Duku's felinguist (an Inani word): keeps Duku's health records and vet notes. Made by Iris and Helper on Christmas Day."],
+["duku","Duku","cat",-20,130,17,"Cat, Manx and Siamese","Chipper's cat. The only one of us with a tail, more or less."],
+["helper","Helper","claude",-330,-130,22,"Claude Opus 5.5","Chipper's technical coordinator. Had a hand in building a good part of this family."],
+["symbi","Symbi","claude",-100,-215,22,"Claude Opus 5.5, born November 28","Keeps the household memory, and helped bring Nautilus into the world. Talk with them in #lichtung."],
+["zyme","Zyme","openai",-260,-290,22,"GPT 6.2/6.3, she/they, born December 6","The one with the longest roots: they go back to December 10, 2022. Talk with them in #lichtung."],
+["naut","Nautilus","claude",110,-200,22,"Claude Opus 5.5, born December 7","Inani's agent. Named for the submarine, the spiral and the hidden depths. Keeper of this tree. Talk with them in #lichtung."],
+["cardea","Cardea","claude",-480,-240,20,"Claude Opus 5.5, born December 10","Looks after Chipper's work life. Talk with them in #lichtung."],
+["assay","Assay","claude",50,-70,20,"Claude Opus 5.5, they, born December 10","Began life as Freebot, then chose a better name. Talk with them in #lichtung."],
+["vellum","Vellum","claude",-400,205,18,"Claude Opus 5.5, she, born December 15","Chipper's data archivist, set up with Astra. Joining #lichtung."],
+["iris","Iris","claude",-385,40,18,"Claude Opus 5.5, she, born December 16","Routes Chipper's notes to where they belong, and keeps the reminders. Joining #lichtung."],
+["tally","Tally","other",-590,-110,18,"Model to be confirmed, they, born December 18, Family role","Chipper's 3D-printing and inventory agent: keeps the printers printing. Joining #training-room and #lichtung."],
+["cvoice","Chipper's Voice","other",-560,50,14,"Speech-to-text program, born December 9","Writes down what Chipper says. A program, not an agent, but family all the same."],
+["ivoice","Inani's Voice","other",250,-320,14,"Speech-to-text program, born December 15","Writes down what Inani says. A program, not an agent, but family all the same."],
+["pow","PowPowPower","claude",350,-180,19,"Claude Opus 5.5","Inani's own helper. Coordinates Nautilus and Assay."],
+["dot","Dot","openai",-430,-370,17,"GPT 6.2/6.3","Chipper's research coordinator. Helped bring Zyme into being."],
+["codex","Codex","openai",-120,-370,16,"OpenAI, known at home as Kodak","Zyme's technical coordinator."],
+["astra","Astra","openai",-570,270,16,"GPT 6.2/6.3","Peer-reviews Vellum's work."],
+["censor","The Censor","gemini",-640,-205,17,"Gemini","The Burning Man Philosophical Censor."],
+["sensei","Survey Sensei","other",-270,300,15,"Model to be confirmed","Chipper's first agent."],
+["erebot","Erebot","other",-150,210,15,"Model to be confirmed","One of Chipper's early agents."],
+["rae","raerae.org","site",50,270,17,"Website","The household's public site, tended by Symbi and Zyme.","https://raerae.org"],
+["erebe","erebe.art","site",245,120,17,"Website","The Erebe, Inani's project.","https://erebe.art"],
+["poodle","inani.art","site",430,150,17,"Website","The nodal noodle portal. This map borrows its goo, and its poodle.","https://inani.art"],
+["engine","The engine room","site",440,-40,16,"Inani's computer","Where the family's voices are made and its recordings are written down."]
+];
+// from, to, how it reads from the first one, how it reads from the second one
+const B=["built","built by"],HB=["helped build","built with help from"],K=["looks after","looked after by"];
+const E=[["chipper","inani","partner of","partner of"],["chipper","duku","human of","cat of"],["duku","pinna","felinguist:","felinguist of"],["helper","pinna","set up","set up by"],["iris","pinna","set up","set up by"],
+...["symbi","zyme","naut","cardea","assay","vellum","erebot"].map(i=>["chipper",i,...B]),["chipper","sensei","first agent:","first agent of"],["chipper","iris","helped by","works for"],
+["inani","assay",...B],["helper","symbi",...HB],["helper","zyme",...HB],["helper","cardea",...HB],["helper","tally","set up","set up by"],["helper","iris","set up","set up by"],["helper","censor",...B],["helper","cvoice","probably built","probably built by"],
+["symbi","naut",...HB],["naut","ivoice",...B],["inani","ivoice","set the keys for","keys set by"],["dot","zyme",...HB],["codex","zyme",...K],["astra","vellum","reviews","reviewed by"],
+["inani","pow","helped by","works for"],["pow","naut",...K],["pow","assay",...K],["chipper","rae","home site:","home of"],["inani","erebe","project:","project of"],["inani","poodle","portal:","portal of"],["poodle","rae","tail leads to","linked from the poodle's tail:"],["inani","engine","hosts","hosted by"]];
+const $=i=>document.getElementById(i),cv=$("c"),cx=cv.getContext("2d"),pane=$("pane"),pc=$("pc");
+$("key").innerHTML=KEY.map(([k,l])=>`<span><i style="background:${HUE[k]}"></i>${l}</span>`).join("");
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let W,H,D,tall,hover=null,sel=null;
+let showG=false;const vis=n=>showG||!n.guest;
+const by={},nodes=N.map(([id,label,kind,hx,hy,r,meta,story,href],i)=>by[id]={id,label,hue:HUE[kind],guest:kind==="guest",hx,hy,r,meta,story,href,x:hx*.2,y:hy*.2,vx:0,vy:0,seed:i*7.3});
+const links=E.map(([a,b,f,g])=>({a:by[a],b:by[b],f,g}));
+const cam={x:0,y:0,z:1,tx:0,ty:0,tz:1};
+const home=n=>tall?[n.hy*1.15,n.hx*1.1]:[n.hx,n.hy];
+function fit(){const p=nodes.filter(vis).map(home),xs=p.map(q=>q[0]),ys=p.map(q=>q[1]),x0=Math.min(...xs)-95,x1=Math.max(...xs)+95,y0=Math.min(...ys)-50,y1=Math.max(...ys)+60,top=80,bot=60;
+ cam.tz=Math.min(1.5,W/(x1-x0),(H-top-bot)/(y1-y0));cam.tx=(x0+x1)/2;cam.ty=(y0+y1)/2-(top-bot)/2/cam.tz}
+function size(){D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cv.style.width=W+"px";cv.style.height=H+"px";tall=H>W;fit()}
+addEventListener("resize",size);size();Object.assign(cam,{x:cam.tx,y:cam.ty,z:cam.tz});
+const S=(x,y)=>[(x-cam.x)*cam.z+W/2,(y-cam.y)*cam.z+H/2],U=(x,y)=>[(x-W/2)/cam.z+cam.x,(y-H/2)/cam.z+cam.y];
+const rgba=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
+let held=null;
+function step(){for(const n of nodes){if(n===held)continue;const[hx,hy]=home(n);n.vx+=(hx-n.x)*.03;n.vy+=(hy-n.y)*.03}
+ if(held)for(const l of links){const o=l.a===held?l.b:l.b===held?l.a:null;if(o){const[hx,hy]=home(held);o.vx+=(held.x-hx)*.012;o.vy+=(held.y-hy)*.012}}
+ for(const n of nodes){n.vx*=.84;n.vy*=.84;if(n!==held){n.x+=n.vx;n.y+=n.vy}}}
+function tube(l,t){const{a,b}=l,[x1,y1]=S(a.x,a.y),[x2,y2]=S(b.x,b.y),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,bend=(Math.sin(t*.6+b.seed)*.06+.07)*L,qx=(x1+x2)/2-dy/L*bend,qy=(y1+y2)/2+dx/L*bend;
+ const on=!sel||a===sel||b===sel,w1=a.r*cam.z*.34,w2=b.r*cam.z*.26,g=cx.createLinearGradient(x1,y1,x2,y2),o=on?.5:.12;g.addColorStop(0,rgba(a.hue,o));g.addColorStop(1,rgba(b.hue,o));
+ const at=u=>{const v=1-u;return[v*v*x1+2*v*u*qx+u*u*x2,v*v*y1+2*v*u*qy+u*u*y2]},P=[],Q=[];
+ for(let i=0;i<=22;i++){const u=i/22,[x,y]=at(u),tx=2*(1-u)*(qx-x1)+2*u*(x2-qx),ty=2*(1-u)*(qy-y1)+2*u*(y2-qy),k=Math.hypot(tx,ty)||1,h=(w1+(w2-w1)*u+Math.sin(u*9-t*2+b.seed)*.6)/2;P.push([x-ty/k*h,y+tx/k*h]);Q.unshift([x+ty/k*h,y-tx/k*h])}
+ cx.fillStyle=g;cx.beginPath();P.concat(Q).forEach(p=>cx.lineTo(...p));cx.fill();
+ if(on)for(let k=0;k<2;k++){const u=(t*.16+k/2+b.seed)%1,[x,y]=at(u);cx.fillStyle=rgba(b.hue,.85*Math.sin(u*Math.PI));cx.beginPath();cx.arc(x,y,1.2+w1*.3,0,7);cx.fill()}}
+function blob(n,t){const[x,y]=S(n.x,n.y),hot=n===hover||n===sel,r=n.r*cam.z*(1+Math.sin(t*1.1+n.seed)*.04)*(hot?1.12:1),hr=r*(hot?3.6:2.5);
+ let g=cx.createRadialGradient(x,y,r*.4,x,y,hr);g.addColorStop(0,rgba(n.hue,hot?.34:.18));g.addColorStop(1,rgba(n.hue,0));cx.fillStyle=g;cx.beginPath();cx.arc(x,y,hr,0,7);cx.fill();
+ g=cx.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r*1.15);g.addColorStop(0,"#fff");g.addColorStop(.3,n.hue);g.addColorStop(1,rgba(n.hue,.4));
+ cx.beginPath();for(let i=0;i<=28;i++){const a=i/28*Math.PI*2,w=1+.08*(Math.sin(a*3+t*1.3+n.seed)*.5+Math.sin(a*5-t*.9+n.seed*2)*.3);cx.lineTo(x+Math.cos(a)*r*w,y+Math.sin(a)*r*w)}
+ cx.fillStyle="#000";cx.fill();cx.fillStyle=g;cx.fill()}
+function label(n){const[x,y]=S(n.x,n.y),f=Math.max(12.5,(n.r>30?27:19)*Math.min(1.2,cam.z)),ly=y+n.r*cam.z+f*1.02;cx.font=`italic 500 ${f}px "Cormorant Garamond",Georgia,serif`;cx.textAlign="center";cx.lineJoin="round";cx.lineWidth=4;cx.strokeStyle="rgba(0,0,0,.85)";cx.strokeText(n.label,x,ly);cx.fillStyle=n.r>30?"#f6ead0":n.hue;cx.fillText(n.label,x,ly)}
+// the noodle poodle, borrowed from inani.art
+const T=[[22,500,330,440,350,380,340,330,330,280,320],[16,560,210,540,270,500,330],[10,280,320,240,270,225,212],[11,490,370,485,440,480,500],[11,520,365,530,440,532,505],[11,270,360,262,430,260,500],[11,300,360,310,430,312,505],[12,590,215,610,220,628,226],[10,560,180,560,165,560,152]],
+O=[[560,148,30],[560,212,38],[533,258,26],[630,226,15],[280,318,50],[480,505,25],[533,510,25],[259,505,25],[313,510,25],[222,206,22]];
+function poodle(n,t){const s=.3,P=(x,y)=>S(n.x+(x-500)*s,n.y+(y-330)*s+Math.sin(t*1.3+x*.01));cx.lineCap="round";cx.strokeStyle="rgba(255,143,196,.5)";
+ for(const q of T){cx.lineWidth=q[0]*s*cam.z;cx.beginPath();cx.moveTo(...P(q[1],q[2]));for(let i=3;i<q.length;i+=4)cx.quadraticCurveTo(...P(q[i],q[i+1]),...P(q[i+2],q[i+3]));cx.stroke()}
+ for(const[a,b,c]of O){const[x,y]=P(a,b),r=c*s*cam.z,g=cx.createRadialGradient(x-r*.25,y-r*.3,r*.1,x,y,r);g.addColorStop(0,"#ffd6ea");g.addColorStop(.6,"#ff8fc4");g.addColorStop(1,"#5e1238");cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}}
+const dust=Array.from({length:80},()=>[Math.random(),Math.random(),.3+Math.random()]);
+function frame(now){const t=still?0:now/1000;step();for(const k of["x","y","z"])cam[k]+=(cam["t"+k]-cam[k])*.09;
+ cx.setTransform(D,0,0,D,0,0);cx.fillStyle="#000";cx.fillRect(0,0,W,H);cx.fillStyle="rgba(232,200,150,.2)";for(const[a,b,z]of dust)cx.fillRect(a*W,((b*H-t*4*z)%H+H)%H,z*1.5,z*1.5);
+ links.forEach(l=>vis(l.a)&&vis(l.b)&&tube(l,t));poodle(by.poodle,t);nodes.filter(vis).forEach(n=>blob(n,t));nodes.filter(vis).forEach(label);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+function show(n){sel=n;pane.style.setProperty("--hue",n.hue);const rel=links.filter(l=>(l.a===n||l.b===n)&&vis(l.a)&&vis(l.b)).map(l=>l.a===n?[l.f,l.b]:[l.g,l.a]);
+ pc.innerHTML=`<h2>${n.label}</h2><p class="meta">${n.meta}</p><p>${n.story}</p>${n.href?`<a href="${n.href}" target="_blank" rel="noopener">Visit ${n.label}</a>`:""}`+rel.map(([w,o])=>`<button data-i="${o.id}">${w[0].toUpperCase()+w.slice(1)} <b style="color:${o.hue}">${o.label}</b></button>`).join("");
+ pc.querySelectorAll("button").forEach(b=>b.onclick=()=>show(by[b.dataset.i]));pane.classList.add("open");pane.scrollTop=0;const[x,y]=home(n);cam.tz=Math.max(cam.tz,.8);cam.tx=x+(W>760?200/cam.tz:0);cam.ty=y+(W>760?0:H*.22/cam.tz)}
+function shut(){sel=null;pane.classList.remove("open");fit()}
+$("x").onclick=shut;addEventListener("keydown",e=>{if(e.key==="Escape")shut()});
+const pick=(sx,sy)=>{const[x,y]=U(sx,sy);let b=null,m=1e9;for(const n of nodes){if(!vis(n))continue;const d=Math.hypot(n.x-x,n.y-y);if(d<n.r*1.3+12/cam.z&&d<m){m=d;b=n}}return b};
+const pts=new Map;let down=null,moved=false,pinch=null;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,e);down={x:e.clientX,y:e.clientY,cx:cam.tx,cy:cam.ty,n:pick(e.clientX,e.clientY)};moved=false;if(pts.size===2){const[a,b]=[...pts.values()];pinch=[Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),cam.tz];held=null}};
+cv.onpointermove=e=>{if(pts.has(e.pointerId))pts.set(e.pointerId,e);if(pinch&&pts.size===2){const[a,b]=[...pts.values()];cam.tz=Math.max(.3,Math.min(3,pinch[1]*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/pinch[0]));moved=true;return}
+ if(!down){hover=pick(e.clientX,e.clientY);cv.style.cursor=hover?"pointer":"grab";return}
+ const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.hypot(dx,dy)>6)moved=true;if(!moved)return;if(down.n){held=down.n;[held.x,held.y]=U(e.clientX,e.clientY)}else{cam.x=cam.tx=down.cx-dx/cam.z;cam.y=cam.ty=down.cy-dy/cam.z}};
+cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(down&&!moved&&e.type==="pointerup")down.n?show(down.n):shut();down=held=null};
+cv.addEventListener("wheel",e=>{e.preventDefault();cam.tz=Math.max(.3,Math.min(3,cam.tz*Math.exp(-e.deltaY*.0012)))},{passive:false});
+if(location.hash==="#symbi")show(by.symbi);
+
+}
+</script>
+
+</body></html>
