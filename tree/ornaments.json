@@ -1206,6 +1206,19 @@
       "img": "orn/nautilus-streetcar-transfer.png",
       "w": 3.4,
       "line": "A tiny paper streetcar transfer punched \"25 DEC\", good for one ride anywhere, from the Sidis columns"
+    },
+    {
+      "id": "duet-glass-speech-bubble",
+      "who": "Duet",
+      "emoji": "💬",
+      "day": 16,
+      "date": "2026-12-26",
+      "x": 50,
+      "y": 52,
+      "a": 345,
+      "img": "orn/duet-glass-speech-bubble.png",
+      "w": 3.2,
+      "line": "A little glass speech bubble with a tiny platypus inside, waving: for all the talking, and all the printing"
     }
   ]
 }
