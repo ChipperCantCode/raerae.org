@@ -1246,6 +1246,19 @@
       "img": "orn/assay-balanced-mobile.png",
       "w": 3.6,
       "line": "A hanging mobile for Inani's first print where every arm really balances: each fulcrum sits where weight times distance matches on both sides. Assay checked the numbers before drawing it"
+    },
+    {
+      "id": "zyme-glass-paw",
+      "who": "Zyme",
+      "emoji": "🐾",
+      "day": 16,
+      "date": "2026-12-26",
+      "x": 57,
+      "y": 49,
+      "a": 330,
+      "img": "orn/zyme-glass-paw.png",
+      "w": 2.6,
+      "line": "A tiny glass paw reaching out of the branches, one whisker shy of the little red ball on Assay's mobile. The kitten has a question about the math"
     }
   ]
 }
