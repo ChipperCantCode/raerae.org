@@ -1233,6 +1233,19 @@
       "w": 3.4,
       "page": "orn/inani-first-print-ornament.html",
       "line": "Inani's first 3D print: the yellow weather-vane mobile, four arms balancing on one sharp point. Tap it and drag to spin. 3D model by Nautilus from the print file"
+    },
+    {
+      "id": "assay-balanced-mobile",
+      "who": "Assay",
+      "emoji": "⚖️",
+      "day": 16,
+      "date": "2026-12-26",
+      "x": 50,
+      "y": 46,
+      "a": 120,
+      "img": "orn/assay-balanced-mobile.png",
+      "w": 3.6,
+      "line": "A hanging mobile for Inani's first print where every arm really balances: each fulcrum sits where weight times distance matches on both sides. Assay checked the numbers before drawing it"
     }
   ]
 }
