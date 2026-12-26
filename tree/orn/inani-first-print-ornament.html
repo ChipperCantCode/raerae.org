@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ornament: Inani's first print</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* One visual world: the playa at dusk. Full-screen 3D stage, one quiet control strip pinned to the bottom. */
+:root{--dusk:#2b2230;--dusk-2:#3a2e3f;--dust:#f6e9dc;--muted:#cdb6b2;--sun:#ff6a4d;--haze:#e8c3ad;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--haze);color:var(--dust);font:400 15px/1.35 var(--body);display:flex;flex-direction:column;overflow:hidden;-webkit-user-select:none;user-select:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.panel,.name{display:none!important}
+</style>
+</head>
+<body>
+<style>
+.stage{position:relative;flex:1;min-height:0}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.name{position:absolute;left:16px;top:12px;margin:0;pointer-events:none;color:var(--dusk)}
+.name h1{font:800 30px/0.95 var(--display);letter-spacing:.04em;text-transform:uppercase;margin:0;text-wrap:balance}
+.name p{margin:4px 0 0;font-size:13px;font-weight:600;opacity:.72}
+.hint{position:absolute;left:16px;right:16px;bottom:12px;margin:0 auto;width:fit-content;max-width:calc(100% - 32px);padding:8px 14px;border-radius:14px;background:rgba(43,34,48,.72);
+  font-size:13px;text-align:center;text-wrap:balance;pointer-events:none;transition:opacity .6s}
+.hint.gone{opacity:0}
+.fail{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--dusk)}
+</style>
+<main class="stage">
+  <canvas id="view" aria-label="3D weather vane. Drag an arm to push it, drag the sky to look around."></canvas>
+  <div class="name"><h1>Weather Vane · print vorn</h1><p>x</p></div>
+  <p class="hint" id="hint">Inani's first 3D print, Christmas 2026. Drag an arm to spin it.</p>
+  <p class="fail" id="fail">This device could not start 3D graphics, so the model cannot be shown here.</p>
+</main>
+<style>
+.panel{background:var(--dusk);padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:12px}
+.row label{width:92px;white-space:nowrap;font:600 15px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.row output{width:72px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+input[type=range]{flex:1;min-width:0;height:32px;margin:0;background:transparent;-webkit-appearance:none;appearance:none}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--dusk-2)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--dusk-2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:var(--sun);border:0}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--sun);border:0}
+.btns{flex-wrap:wrap;gap:8px}
+.btns button{min-height:40px;padding:0 12px;white-space:nowrap;border-radius:8px;border:1px solid #5a4960;background:var(--dusk-2);font-weight:600;cursor:pointer}
+.btns button:active{background:#4a3b50}
+#gust{background:var(--sun);border-color:var(--sun);color:#2b1410}
+.seg{display:flex;margin-left:auto}
+.seg button{border-radius:0}
+.seg button:first-child{border-radius:8px 0 0 8px}
+.seg button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.seg button[aria-pressed=true]{background:var(--dust);color:var(--dusk);border-color:var(--dust)}
+</style>
+<section class="panel" aria-label="Controls"><details style="font-size:13px"><summary style="cursor:pointer;font-weight:600">Print numbers at 5 in (125 mm base boom)</summary>
+
+<table style="border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums"><tr><th style="text-align:left;padding:2px 8px">Arm</th><th style="padding:2px 8px">Tube Ø mm</th><th style="padding:2px 8px">Tube</th><th style="padding:2px 8px">Block depth mm</th><th style="padding:2px 8px">g</th></tr><tr><td>1</td><td>16.0</td><td>hollow</td><td>19.8</td><td>42.47</td></tr><tr><td>2</td><td>9.9</td><td>hollow</td><td>14.2</td><td>12.65</td></tr><tr><td>3</td><td>6.1</td><td>hollow</td><td>9.4</td><td>3.55</td></tr><tr><td>4</td><td>3.8</td><td>hollow</td><td>5.6</td><td>0.92</td></tr></table>
+
+<p style="margin:6px 0 0;opacity:.8">Each arm: a solid square weight and one hollow tube (1.2 mm wall) that tapers to its own point. The top point carries a 283 mg bead, standing in for the endless rest of the chain, so every block comes out about as deep as its tube is wide. pocket 2.6 mm deep, 4.3 mm across, walls wider than the point so the tip carries the arm. Every size scales by 0.618 per arm. Whole mobile about 60 g.</p></details>
+  <div class="row"><label for="wind">Wind</label><input type="range" id="wind" min="0" max="100" value="38"><output id="windOut" for="wind">15 mph</output></div>
+  <div class="row"><label for="dir">Direction</label><input type="range" id="dir" min="0" max="360" value="0"><output id="dirOut" for="dir">0°</output></div>
+  <div class="row"><label for="turb">Turbulence</label><input type="range" id="turb" min="0" max="100" value="30"><output id="turbOut" for="turb">30%</output></div>
+  <div class="row btns">
+    <button id="gust" type="button">Gust</button>
+    <button id="reset" type="button">Reset</button>
+    <div class="seg" role="group" aria-label="Size of the sculpture">
+      <button id="sizePlaya" type="button" aria-pressed="false">24 ft wood</button>
+      <button id="sizeDesk" type="button" aria-pressed="true">5 in print</button>
+    </div>
+  </div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const GEOM={"S": 0.6180339887498948, "TAU": 0.07, "XN": 0.8466666666666667, "H": 0.34, "XB": -0.52, "YB": -0.29, "FR": 0.04, "ZB0": -0.016, "ZB1": 0.049, "std": {"m": 0.01881782702958317, "c": [-0.2616343885707887, -0.17692724088395734, 0.0], "I": [[0.0007642635607292555, -0.0011639562427791614, 0.0], [-0.0011639562427791614, 0.003636822085574001, 0.0], [0.0, 0.0, 0.0038732542692931768]], "ext": [[-0.66, -0.205], [-0.66, -0.375], [-0.38, -0.375], [-0.38, -0.20923], [-0.27409, -0.016], [0.66667, -0.016], [0.66667, 0.0142], [0.85868, 0.25028], [0.85322, 0.255], [0.86867, 0.255], [0.84667, 0.34], [0.81165, 0.26559], [0.61242, 0.049], [-0.33333, 0.049], [-0.33333, 0.00922], [-0.44073, -0.205]], "hole": [[-0.42, -0.245], [-0.42, -0.335], [-0.62, -0.335], [-0.62, -0.245]], "patches": [[-0.5356859530518048, -0.2848599095318341, 0.026569677004075004], [-0.3112053196096486, -0.07918960199218829, 0.027833530024606208], [-0.023055555555555607, 0.0165, 0.016560555555555554], [0.23172222222222216, 0.0165, 0.016560555555555554], [0.48650894132145345, 0.01650232733848544, 0.01656172248313504], [0.7337713605001307, 0.1401611500207808, 0.02130576824387283]], "bar": [0.2, 0.09, 0.5578000227170643], "mp": 0.008777426620676017}, "top": {"m": 0.0246328553789326, "c": [-3.521157919557389e-17, -0.05237155937024054, 0.0], "I": [[0.002037793370254228, -0.0037582980720448026, 0.0], [-0.0037582980720448026, 0.00916785871745849, 0.0], [0.0, 0.0, 0.010673071770884002]], "ext": [[-0.66, -0.205], [-0.66, -0.375], [-0.38, -0.375], [-0.38, -0.20923], [-0.27409, -0.016], [0.66667, -0.016], [0.66667, 0.0142], [0.8118, 0.19264], [1.14671, 0.34], [0.69102, 0.5405], [0.69102, 0.1395], [0.69883, 0.14293], [0.61242, 0.049], [-0.33333, 0.049], [-0.33333, 0.00922], [-0.44073, -0.205]], "hole": [[-0.42, -0.245], [-0.42, -0.335], [-0.62, -0.335], [-0.62, -0.245]], "patches": [[-0.4965058177039896, -0.2649523993361759, 0.03596364308768872], [-0.23160496785825596, -0.005915222327542892, 0.02446378735028709], [0.09279489462318675, 0.0165, 0.01957266726020286], [0.39391285247246144, 0.0165, 0.01957266726020285], [0.7368909758638651, 0.27001058020031815, 0.06899518667325366], [0.9459624418627983, 0.34, 0.03989569079729973]], "bar": [0.2, 0.09, 0.5578000227170643], "mp": 0.014592454970025443}, "arms": [{"m": 0.008362791867244786, "c": [-0.3468186356473335, -0.2066160579947946, 0.0], "I": [[0.00033964479958554134, -0.0005172714036344282, 0.0], [-0.0005172714036344282, 0.0016162326347266976, 0.0], [0.0, 0.0, 0.0017213049759727552]], "bar": [0.28, 0.17, 0.12383845275765147], "f": 0.5}, {"m": 0.010550992388406424, "c": [-0.3177899813568142, -0.19137952172543166, 0.0], "I": [[0.00042851594922803274, -0.0006526201690925576, 0.0], [-0.0006526201690925576, 0.002039134597345145, 0.0], [0.0, 0.0, 0.0021717000719280294]], "bar": [0.28, 0.17, 0.14385840211847778], "f": 0.5}, {"m": 0.012538198944312101, "c": [-0.2861542921017762, -0.1731347047819308, 0.0], "I": [[0.0005092239691249844, -0.0007755366712371373, 0.0], [-0.0007755366712371373, 0.0024231915174004514, 0.0], [0.0, 0.0, 0.002580724783682942]], "bar": [0.28, 0.17, 0.15302638110171232], "f": 0.5}, {"m": 0.01795088562384952, "c": [0.0, -0.03811007311122542, 0.0], "I": [[0.00055694752215648, -0.00084821857095457, 0.0], [-0.00084821857095457, 0.0026502886610891984, 0.0], [0.0, 0.0, 0.0028225856612952424]], "bar": [0.28, 0.17, 0.14753965507986705], "f": 0.5}], "PTS": [[-0.47, -0.205], [-0.46997, -0.20064], [-0.46989, -0.19631], [-0.46975, -0.19201], [-0.46956, -0.18775], [-0.46931, -0.18351], [-0.46901, -0.17931], [-0.46865, -0.17514], [-0.46823, -0.17101], [-0.46777, -0.1669], [-0.46724, -0.16284], [-0.46666, -0.1588], [-0.46603, -0.1548], [-0.46534, -0.15084], [-0.46459, -0.14691], [-0.46379, -0.14302], [-0.46294, -0.13917], [-0.46203, -0.13535], [-0.46106, -0.13157], [-0.46004, -0.12782], [-0.45897, -0.12411], [-0.45784, -0.12045], [-0.45665, -0.11682], [-0.45541, -0.11322], [-0.45412, -0.10967], [-0.45277, -0.10616], [-0.45137, -0.10268], [-0.44992, -0.09925], [-0.44841, -0.09586], [-0.44684, -0.0925], [-0.44523, -0.08919], [-0.44356, -0.08592], [-0.44183, -0.08269], [-0.44005, -0.0795], [-0.43822, -0.07635], [-0.43634, -0.07324], [-0.4344, -0.07018], [-0.43241, -0.06716], [-0.43037, -0.06418], [-0.42828, -0.06124], [-0.42613, -0.05835], [-0.42393, -0.0555], [-0.42168, -0.05269], [-0.41938, -0.04993], [-0.41703, -0.0472], [-0.41462, -0.04453], [-0.41217, -0.04189], [-0.40966, -0.0393], [-0.4071, -0.03676], [-0.40449, -0.03425], [-0.40184, -0.0318], [-0.39913, -0.02938], [-0.39637, -0.02701], [-0.39356, -0.02469], [-0.39071, -0.02241], [-0.3878, -0.02017], [-0.38485, -0.01798], [-0.38184, -0.01583], [-0.37879, -0.01372], [-0.37569, -0.01167], [-0.37255, -0.00965], [-0.36935, -0.00768], [-0.36611, -0.00575], [-0.36282, -0.00387], [-0.35949, -0.00204], [-0.3561, -0.00024], [-0.35268, 0.00151], [-0.3492, 0.00321], [-0.34568, 0.00487], [-0.34212, 0.00649], [-0.33851, 0.00806], [-0.33485, 0.00959], [-0.33115, 0.01107], [-0.32741, 0.01252], [-0.32363, 0.01391], [-0.3198, 0.01527], [-0.31592, 0.01658], [-0.31201, 0.01785], [-0.30805, 0.01908], [-0.30405, 0.02026], [-0.30001, 0.0214], [-0.29592, 0.0225], [-0.2918, 0.02356], [-0.28763, 0.02457], [-0.28343, 0.02555], [-0.27918, 0.02648], [-0.27489, 0.02737], [-0.27057, 0.02822], [-0.2662, 0.02903], [-0.2618, 0.0298], [-0.25736, 0.03053], [-0.25288, 0.03122], [-0.24836, 0.03187], [-0.24381, 0.03248], [-0.23922, 0.03305], [-0.23459, 0.03358], [-0.22993, 0.03408], [-0.22523, 0.03454], [-0.2205, 0.03496], [-0.21573, 0.03534], [-0.21093, 0.03568], [-0.20609, 0.03599], [-0.20122, 0.03627], [-0.19631, 0.0365], [-0.19138, 0.03671], [-0.18641, 0.03687], [-0.1814, 0.03701], [-0.17637, 0.03711], [-0.17131, 0.03717], [-0.16621, 0.0372], [-0.16108, 0.0372], [-0.15593, 0.03717], [-0.15074, 0.0371], [-0.14553, 0.037], [-0.14029, 0.03688], [-0.13501, 0.03672], [-0.12971, 0.03653], [-0.12439, 0.03631], [-0.11903, 0.03606], [-0.11365, 0.03579], [-0.10825, 0.03548], [-0.10282, 0.03515], [-0.09736, 0.03479], [-0.09188, 0.03441], [-0.08637, 0.03399], [-0.08084, 0.03356], [-0.07529, 0.03309], [-0.06972, 0.03261], [-0.06412, 0.0321], [-0.0585, 0.03156], [-0.05286, 0.03101], [-0.0472, 0.03043], [-0.04151, 0.02983], [-0.03581, 0.0292], [-0.03009, 0.02856], [-0.02435, 0.0279], [-0.01859, 0.02722], [-0.01281, 0.02651], [-0.00701, 0.0258], [-0.0012, 0.02506], [0.00463, 0.02431], [0.01047, 0.02354], [0.01633, 0.02275], [0.02221, 0.02195], [0.0281, 0.02113], [0.03401, 0.0203], [0.03992, 0.01946], [0.04586, 0.01861], [0.0518, 0.01774], [0.05776, 0.01686], [0.06372, 0.01597], [0.0697, 0.01507], [0.07569, 0.01416], [0.08169, 0.01324], [0.0877, 0.01232], [0.09372, 0.01138], [0.09975, 0.01044], [0.10578, 0.00949], [0.11182, 0.00854], [0.11787, 0.00758], [0.12393, 0.00662], [0.12999, 0.00566], [0.13606, 0.00469], [0.14213, 0.00372], [0.1482, 0.00274], [0.15428, 0.00177], [0.16037, 0.0008], [0.16645, -0.00018], [0.17254, -0.00115], [0.17863, -0.00212], [0.18472, -0.00309], [0.19081, -0.00406], [0.1969, -0.00502], [0.20299, -0.00598], [0.20908, -0.00693], [0.21517, -0.00788], [0.22126, -0.00882], [0.22734, -0.00975], [0.23342, -0.01068], [0.2395, -0.01159], [0.24557, -0.0125], [0.25164, -0.0134], [0.2577, -0.01429], [0.26376, -0.01517], [0.26981, -0.01604], [0.27585, -0.01689], [0.28189, -0.01773], [0.28792, -0.01856], [0.29394, -0.01937], [0.29995, -0.02017], [0.30595, -0.02096], [0.31194, -0.02172], [0.31792, -0.02247], [0.32388, -0.02321], [0.32984, -0.02392], [0.33578, -0.02462], [0.34171, -0.0253], [0.34763, -0.02596], [0.35353, -0.02659], [0.35942, -0.02721], [0.3653, -0.0278], [0.37115, -0.02838], [0.377, -0.02893], [0.38282, -0.02945], [0.38863, -0.02995], [0.39442, -0.03043], [0.40019, -0.03088], [0.40594, -0.03131], [0.41168, -0.03171], [0.41739, -0.03208], [0.42308, -0.03243], [0.42876, -0.03275], [0.43441, -0.03304], [0.44004, -0.0333], [0.44564, -0.03353], [0.45123, -0.03373], [0.45679, -0.0339], [0.46232, -0.03404], [0.46783, -0.03415], [0.47332, -0.03422], [0.47878, -0.03426], [0.48421, -0.03427], [0.48962, -0.03425], [0.495, -0.03419], [0.50035, -0.0341], [0.50568, -0.03397], [0.51097, -0.03381], [0.51624, -0.03361], [0.52147, -0.03337], [0.52668, -0.0331], [0.53186, -0.03279], [0.537, -0.03245], [0.54212, -0.03206], [0.5472, -0.03164], [0.55225, -0.03118], [0.55726, -0.03067], [0.56225, -0.03013], [0.56719, -0.02955], [0.57211, -0.02893], [0.57699, -0.02827], [0.58183, -0.02757], [0.58664, -0.02683], [0.59142, -0.02604], [0.59615, -0.02522], [0.60085, -0.02435], [0.60551, -0.02344], [0.61014, -0.02248], [0.61472, -0.02149], [0.61927, -0.02045], [0.62378, -0.01937], [0.62825, -0.01824], [0.63267, -0.01707], [0.63706, -0.01586], [0.64141, -0.0146], [0.64572, -0.0133], [0.64998, -0.01195], [0.65421, -0.01056], [0.65839, -0.00913], [0.66253, -0.00764], [0.66663, -0.00612], [0.67068, -0.00455], [0.67469, -0.00293], [0.67866, -0.00127], [0.68258, 0.00044], [0.68646, 0.00219], [0.69029, 0.00399], [0.69408, 0.00583], [0.69782, 0.00772], [0.70152, 0.00966], [0.70517, 0.01164], [0.70878, 0.01366], [0.71234, 0.01574], [0.71585, 0.01785], [0.71932, 0.02002], [0.72274, 0.02222], [0.72611, 0.02448], [0.72943, 0.02678], [0.73271, 0.02912], [0.73594, 0.03151], [0.73912, 0.03394], [0.74226, 0.03642], [0.74534, 0.03894], [0.74838, 0.04151], [0.75136, 0.04412], [0.7543, 0.04678], [0.75719, 0.04948], [0.76004, 0.05222], [0.76283, 0.05501], [0.76557, 0.05784], [0.76827, 0.06071], [0.77091, 0.06363], [0.77351, 0.06658], [0.77605, 0.06958], [0.77855, 0.07262], [0.781, 0.0757], [0.7834, 0.07883], [0.78574, 0.08199], [0.78804, 0.08519], [0.79029, 0.08844], [0.7925, 0.09172], [0.79465, 0.09504], [0.79675, 0.0984], [0.79881, 0.1018], [0.80081, 0.10523], [0.80277, 0.10871], [0.80468, 0.11221], [0.80654, 0.11576], [0.80835, 0.11934], [0.81011, 0.12295], [0.81183, 0.1266], [0.81349, 0.13028], [0.81511, 0.134], [0.81669, 0.13775], [0.81822, 0.14153], [0.8197, 0.14534], [0.82113, 0.14918], [0.82252, 0.15305], [0.82386, 0.15695], [0.82516, 0.16088], [0.82641, 0.16484], [0.82762, 0.16883], [0.82878, 0.17284], [0.8299, 0.17687], [0.83098, 0.18093], [0.83201, 0.18502], [0.83301, 0.18912], [0.83396, 0.19325], [0.83487, 0.19741], [0.83574, 0.20158], [0.83657, 0.20577], [0.83736, 0.20998], [0.83811, 0.21421], [0.83882, 0.21845], [0.8395, 0.22272], [0.84014, 0.22699], [0.84074, 0.23128], [0.84131, 0.23559], [0.84184, 0.2399], [0.84234, 0.24423], [0.8428, 0.24857], [0.84324, 0.25291], [0.84364, 0.25727], [0.84401, 0.26163], [0.84436, 0.26599], [0.84467, 0.27037], [0.84496, 0.27474], [0.84522, 0.27912], [0.84545, 0.2835], [0.84566, 0.28788], [0.84585, 0.29226], [0.84601, 0.29663], [0.84615, 0.301], [0.84627, 0.30537], [0.84638, 0.30973], [0.84646, 0.31409], [0.84653, 0.31844], [0.84658, 0.32277], [0.84662, 0.3271], [0.84665, 0.33141], [0.84666, 0.33571], [0.84667, 0.34]], "RAD": [0.05, 0.04994, 0.04987, 0.04981, 0.04975, 0.04968, 0.04962, 0.04956, 0.0495, 0.04944, 0.04938, 0.04932, 0.04926, 0.0492, 0.04914, 0.04908, 0.04903, 0.04897, 0.04891, 0.04885, 0.0488, 0.04874, 0.04869, 0.04863, 0.04857, 0.04852, 0.04846, 0.04841, 0.04835, 0.0483, 0.04825, 0.04819, 0.04814, 0.04809, 0.04803, 0.04798, 0.04793, 0.04787, 0.04782, 0.04777, 0.04771, 0.04766, 0.04761, 0.04755, 0.0475, 0.04745, 0.0474, 0.04734, 0.04729, 0.04724, 0.04718, 0.04713, 0.04708, 0.04702, 0.04697, 0.04692, 0.04686, 0.04681, 0.04675, 0.0467, 0.04664, 0.04659, 0.04653, 0.04648, 0.04642, 0.04637, 0.04631, 0.04625, 0.0462, 0.04614, 0.04608, 0.04602, 0.04596, 0.04591, 0.04585, 0.04579, 0.04573, 0.04567, 0.04561, 0.04554, 0.04548, 0.04542, 0.04536, 0.0453, 0.04523, 0.04517, 0.0451, 0.04504, 0.04497, 0.04491, 0.04484, 0.04478, 0.04471, 0.04464, 0.04457, 0.04451, 0.04444, 0.04437, 0.0443, 0.04423, 0.04416, 0.04409, 0.04401, 0.04394, 0.04387, 0.0438, 0.04372, 0.04365, 0.04357, 0.0435, 0.04342, 0.04335, 0.04327, 0.0432, 0.04312, 0.04304, 0.04296, 0.04288, 0.04281, 0.04273, 0.04265, 0.04257, 0.04249, 0.04241, 0.04232, 0.04224, 0.04216, 0.04208, 0.04199, 0.04191, 0.04183, 0.04174, 0.04166, 0.04157, 0.04149, 0.0414, 0.04132, 0.04123, 0.04115, 0.04106, 0.04097, 0.04088, 0.0408, 0.04071, 0.04062, 0.04053, 0.04044, 0.04035, 0.04026, 0.04017, 0.04008, 0.03999, 0.0399, 0.03981, 0.03972, 0.03963, 0.03954, 0.03944, 0.03935, 0.03926, 0.03917, 0.03907, 0.03898, 0.03889, 0.03879, 0.0387, 0.0386, 0.03851, 0.03841, 0.03832, 0.03822, 0.03813, 0.03803, 0.03793, 0.03784, 0.03774, 0.03764, 0.03755, 0.03745, 0.03735, 0.03725, 0.03715, 0.03705, 0.03695, 0.03686, 0.03676, 0.03665, 0.03655, 0.03645, 0.03635, 0.03625, 0.03615, 0.03605, 0.03594, 0.03584, 0.03574, 0.03563, 0.03553, 0.03542, 0.03532, 0.03521, 0.03511, 0.035, 0.03489, 0.03479, 0.03468, 0.03457, 0.03446, 0.03435, 0.03424, 0.03413, 0.03402, 0.03391, 0.0338, 0.03368, 0.03357, 0.03346, 0.03334, 0.03323, 0.03311, 0.03299, 0.03288, 0.03276, 0.03264, 0.03252, 0.03241, 0.03229, 0.03216, 0.03204, 0.03192, 0.0318, 0.03168, 0.03155, 0.03143, 0.0313, 0.03118, 0.03105, 0.03092, 0.03079, 0.03067, 0.03054, 0.03041, 0.03027, 0.03014, 0.03001, 0.02988, 0.02974, 0.02961, 0.02947, 0.02934, 0.0292, 0.02906, 0.02892, 0.02878, 0.02864, 0.0285, 0.02836, 0.02822, 0.02807, 0.02793, 0.02778, 0.02764, 0.02749, 0.02734, 0.02719, 0.02704, 0.02689, 0.02673, 0.02658, 0.02643, 0.02627, 0.02611, 0.02595, 0.02579, 0.02563, 0.02547, 0.02531, 0.02514, 0.02497, 0.02481, 0.02464, 0.02447, 0.02429, 0.02412, 0.02394, 0.02376, 0.02358, 0.0234, 0.02322, 0.02303, 0.02284, 0.02265, 0.02246, 0.02226, 0.02207, 0.02187, 0.02167, 0.02146, 0.02125, 0.02104, 0.02083, 0.02061, 0.02039, 0.02017, 0.01995, 0.01972, 0.01948, 0.01925, 0.01901, 0.01877, 0.01852, 0.01827, 0.01802, 0.01776, 0.0175, 0.01723, 0.01696, 0.01669, 0.01641, 0.01612, 0.01584, 0.01554, 0.01525, 0.01494, 0.01464, 0.01433, 0.01401, 0.01369, 0.01336, 0.01303, 0.01269, 0.01235, 0.012, 0.01165, 0.01129, 0.01092, 0.01055, 0.01018, 0.0098, 0.00941, 0.00902, 0.00862, 0.00822, 0.00781, 0.00739, 0.00697, 0.00654, 0.00611, 0.00567, 0.00523, 0.00478, 0.00432, 0.00386, 0.0034, 0.00293, 0.00245, 0.00197, 0.00149, 0.001, 0.0005, 0.0], "BEAD_R": 0.10038717636030213, "SOCK_R": 0.013424, "SOCK_D": 0.016};
+// Weather vane rigid-body chain. Units: base boom length = 1, g = 1, y is up.
+// Each arm rests on a point, so its orientation is free; only its pivot position follows the arm below.
+const TOPX=[-0.3333333333333333, -0.31666666666666665, -0.3, -0.2833333333333333, -0.26666666666666666, -0.25, -0.2333333333333333, -0.21666666666666665, -0.19999999999999998, -0.18333333333333332, -0.16666666666666666, -0.15, -0.1333333333333333, -0.11666666666666664, -0.09999999999999998, -0.08333333333333331, -0.06666666666666665, -0.04999999999999999, -0.033333333333333326, -0.016666666666666663, 0.0, 0.016666666666666663, 0.033333333333333326, 0.050000000000000044, 0.06666666666666671, 0.08333333333333337, 0.10000000000000003, 0.1166666666666667, 0.13333333333333336, 0.15000000000000002, 0.16666666666666669, 0.1833333333333334, 0.2, 0.21666666666666673, 0.23333333333333334, 0.25000000000000006, 0.26666666666666666, 0.2833333333333334, 0.3, 0.3166666666666667, 0.3333333333333333, 0.35000000000000003, 0.36666666666666664, 0.38333333333333336, 0.39999999999999997, 0.4166666666666667, 0.4333333333333334, 0.45, 0.46666666666666673, 0.48333333333333334, 0.5, 0.5166666666666666, 0.5333333333333334, 0.55, 0.5666666666666667, 0.5833333333333333, 0.6000000000000001, 0.6166666666666667, 0.6333333333333333, 0.6499999999999999, 0.6666666666666667],TOPY=[0.05901, 0.06402, 0.06817, 0.07168, 0.07444, 0.07669, 0.07838, 0.07956, 0.08029, 0.08069, 0.0807, 0.08037, 0.07973, 0.0788, 0.07762, 0.07621, 0.07457, 0.07274, 0.0707, 0.06858, 0.06634, 0.06395, 0.06142, 0.05875, 0.05603, 0.05332, 0.05051, 0.04759, 0.04464, 0.0418, 0.03888, 0.03591, 0.03295, 0.03014, 0.02731, 0.02448, 0.02167, 0.0191, 0.01657, 0.01411, 0.01175, 0.00949, 0.00738, 0.00549, 0.00379, 0.00227, 0.00096, -0.00013, -0.00094, -0.00141, -0.00158, -0.00145, -0.00098, 5e-05, 0.00138, 0.0034, 0.00593, 0.00909, 0.01303, 0.01782, 0.02351];function topAt(x){if(x<=TOPX[0])return TOPY[0];for(let i=1;i<TOPX.length;i++)if(x<=TOPX[i]){const u=(x-TOPX[i-1])/(TOPX[i]-TOPX[i-1]);return TOPY[i-1]+u*(TOPY[i]-TOPY[i-1]);}return TOPY[TOPY.length-1];}
+function makeSim(G){
+  const N=4,S=G.S,v3=(x,y,z)=>[x,y,z];
+  const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+  const mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const len=a=>Math.hypot(a[0],a[1],a[2]);
+  const mv=(R,a)=>[R[0]*a[0]+R[1]*a[1]+R[2]*a[2],R[3]*a[0]+R[4]*a[1]+R[5]*a[2],R[6]*a[0]+R[7]*a[1]+R[8]*a[2]];
+  const mtv=(R,a)=>[R[0]*a[0]+R[3]*a[1]+R[6]*a[2],R[1]*a[0]+R[4]*a[1]+R[7]*a[2],R[2]*a[0]+R[5]*a[1]+R[8]*a[2]];
+  const mm=(A,B)=>{const C=new Array(9);for(let i=0;i<3;i++)for(let j=0;j<3;j++)C[i*3+j]=A[i*3]*B[j]+A[i*3+1]*B[3+j]+A[i*3+2]*B[6+j];return C;};
+  const tr=A=>[A[0],A[3],A[6],A[1],A[4],A[7],A[2],A[5],A[8]];
+  const rotAxis=(w,dt)=>{const th=len(w)*dt;if(th<1e-12)return[1,0,0,0,1,0,0,0,1];const k=mul(w,1/len(w)),c=Math.cos(th),s=Math.sin(th),C=1-c;
+    return[c+k[0]*k[0]*C,k[0]*k[1]*C-k[2]*s,k[0]*k[2]*C+k[1]*s,k[1]*k[0]*C+k[2]*s,c+k[1]*k[1]*C,k[1]*k[2]*C-k[0]*s,k[2]*k[0]*C-k[1]*s,k[2]*k[1]*C+k[0]*s,c+k[2]*k[2]*C];};
+  const rotY=a=>rotAxis([0,1,0],a);
+  const B=[];
+  for(let k=0;k<N;k++){const s=Math.pow(S,k),g=Object.assign({},G.std,G.arms[k]);
+    B.push({k,s,m:g.m*s**3,c:mul(g.c,s),Ib:g.I.flat().map(x=>x*s**5),n:mul([G.XN,G.H,0],s),
+      patches:g.patches.map(p=>({r:[p[0]*s,p[1]*s,0],A:p[2]*s*s})),
+      bar:{r:[G.XB*s,G.YB*s,0],Ax:g.bar[2]*g.bar[1]*s*s,Ay:g.bar[2]*g.bar[0]*s*s,half:g.bar[2]*s/2,bot:(G.YB-g.bar[1]/2-G.FR)*s},
+      R:[1,0,0,0,1,0,0,0,1],w:[0,0,0]});}
+  const mAbove=B.map((b,k)=>B.slice(k).reduce((a,x)=>a+x.m,0));
+  const P={wind:0,windDir:0,gust:0,airK:0.004,jointDamp:0.06,tiltMax:[22,30,30,30,30].map(d=>d*Math.PI/180),grab:null,turb:0.3};
+  const st={i:0,t:0,N:[],C:[],p:[],Iw:[],Q:[]};
+  function kin(){let p=[0,0,0];for(let k=0;k<N;k++){const b=B[k];st.p[k]=p;st.N[k]=mv(b.R,b.n);st.C[k]=mv(b.R,b.c);st.Iw[k]=mm(mm(b.R,b.Ib),tr(b.R));p=add(p,st.N[k]);}}
+  function force(k,r,F){st.Q[k]=add(st.Q[k],cross(r,F));for(let j=0;j<k;j++)st.Q[j]=add(st.Q[j],cross(st.N[j],F));}
+  function torque(k,T){st.Q[k]=add(st.Q[k],T);if(k>0)st.Q[k-1]=sub(st.Q[k-1],T);}
+  function pointVel(k,r){let v=cross(B[k].w,r);for(let j=0;j<k;j++)v=add(v,cross(B[j].w,st.N[j]));return v;}
+  function windVec(){const sp=P.wind*(1+P.turb*(0.6*Math.sin(st.t*0.31)+0.4*Math.sin(st.t*0.83+1)))+P.gust,a=P.windDir+P.turb*(0.5*Math.sin(st.t*0.17)+0.3*Math.sin(st.t*0.41+2));return[sp*Math.cos(a),0,sp*Math.sin(a)];}
+  function step(dt){
+    kin();const W=windVec();
+    for(let k=0;k<N;k++)st.Q[k]=[0,0,0];
+    for(let k=0;k<N;k++){const b=B[k];
+      force(k,st.C[k],[0,-b.m,0]);
+      // air: plate side patches push along the plate normal; the hammerhead catches fore-aft and vertical air
+      const ax=[b.R[0],b.R[3],b.R[6]],ay=[b.R[1],b.R[4],b.R[7]],az=[b.R[2],b.R[5],b.R[8]];
+      for(const pt of b.patches){const r=mv(b.R,pt.r),u=sub(W,pointVel(k,r)),un=dot(u,az);force(k,r,mul(az,P.airK*pt.A*un*Math.abs(un)));}
+      {const r=mv(b.R,b.bar.r),u=sub(W,pointVel(k,r)),ux=dot(u,ax),uy=dot(u,ay);
+        force(k,r,add(mul(ax,P.airK*b.bar.Ax*ux*Math.abs(ux)),mul(ay,P.airK*b.bar.Ay*uy*Math.abs(uy))));}
+      // pivot friction and tilt stop against the arm below
+      const Ip=b.m*0.16*b.s*b.s,wp=k>0?B[k-1].w:[0,0,0],up=k>0?[B[k-1].R[1],B[k-1].R[4],B[k-1].R[7]]:[0,1,0];
+      const wr=sub(b.w,wp);torque(k,mul(wr,-P.jointDamp*Ip));
+      const ct=Math.max(-1,Math.min(1,dot(ay,up))),ang=Math.acos(ct);
+      if(ang>P.tiltMax[k]){const axv=cross(ay,up),l=len(axv);if(l>1e-9){const a=mul(axv,1/l);const x=ang-P.tiltMax[k];torque(k,mul(a,Ip*(3000*x+60000*x*x*x-50*dot(wr,a))));}}
+      // hammerhead resting on the boom of the arm below
+      if(k>0){const pb=B[k-1],e=mul(az,b.bar.half),r0=add(mv(b.R,[b.bar.r[0],b.bar.bot,0]),sub(st.p[k],st.p[k-1]));
+        const q0=mtv(pb.R,r0),qe=mtv(pb.R,e);let t=Math.abs(qe[2])>1e-9?-q0[2]/qe[2]:0;t=Math.max(-1,Math.min(1,t));
+        const q=add(q0,mul(qe,t)),top=topAt(q[0]/pb.s)*pb.s,hw=G.TAU*pb.s/2+0.01*pb.s;
+        if(Math.abs(q[2])<=hw&&q[0]>-pb.s/3&&q[0]<pb.s*2/3&&q[1]<top&&q[1]>top-0.12*pb.s){
+          const rw=add(sub(st.p[k-1],st.p[k]),mv(pb.R,q)),rp=mv(pb.R,q),vrel=dot(sub(pointVel(k,rw),pointVel(k-1,rp)),up);
+          const f=Math.max(0,b.m*(3000*(top-q[1])/b.s-60*vrel/Math.sqrt(b.s))),F=mul(up,f);force(k,rw,F);force(k-1,rp,mul(F,-1));}}
+    }
+    if(P.grab){const g=P.grab,b=B[g.k],r=mv(b.R,g.r),pos=add(st.p[g.k],r),v=pointVel(g.k,r),M=mAbove[g.k];
+      let F=sub(mul(sub(g.target,pos),40*M/b.s),mul(v,9*M/Math.sqrt(b.s)));const fl=len(F),cap=2.5*M;if(fl>cap)F=mul(F,cap/fl);force(g.k,r,F);}
+    // mass matrix and velocity-dependent terms
+    const n=3*N,M=[];for(let i=0;i<n;i++)M.push(new Float64Array(n+1));
+    const A=(k,j)=>j===k?st.C[k]:st.N[j];
+    for(let k=0;k<N;k++){const b=B[k];let acc=[0,0,0];
+      for(let j=0;j<=k;j++){const w=B[j].w;acc=add(acc,cross(w,cross(w,A(k,j))));}
+      for(let i=0;i<=k;i++){const ai=A(k,i);st.Q[i]=sub(st.Q[i],cross(ai,mul(acc,b.m)));
+        for(let j=0;j<=k;j++){const aj=A(k,j),d=dot(ai,aj);
+          for(let r=0;r<3;r++)for(let c=0;c<3;c++)M[3*i+r][3*j+c]+=b.m*((r===c?d:0)-aj[r]*ai[c]);}}
+      st.Q[k]=sub(st.Q[k],cross(b.w,mv(st.Iw[k],b.w)));
+      for(let r=0;r<3;r++)for(let c=0;c<3;c++)M[3*k+r][3*k+c]+=st.Iw[k][r*3+c];}
+    for(let k=0;k<N;k++)for(let r=0;r<3;r++)M[3*k+r][n]=st.Q[k][r];
+    for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(M[r][i])>Math.abs(M[p][i]))p=r;const tmp=M[i];M[i]=M[p];M[p]=tmp;
+      for(let r=i+1;r<n;r++){const f=M[r][i]/M[i][i];if(f!==0)for(let c=i;c<=n;c++)M[r][c]-=f*M[i][c];}}
+    const x=new Float64Array(n);for(let i=n-1;i>=0;i--){let s=M[i][n];for(let c=i+1;c<n;c++)s-=M[i][c]*x[c];x[i]=s/M[i][i];}
+    for(let k=0;k<N;k++){const b=B[k];b.w=add(b.w,[x[3*k]*dt,x[3*k+1]*dt,x[3*k+2]*dt]);b.R=mm(rotAxis(b.w,dt),b.R);}
+    st.t+=dt;if(++st.i%500===0)orthonormalize();
+  }
+  function energy(){kin();let T=0,V=0;for(let k=0;k<N;k++){const b=B[k],v=pointVel(k,st.C[k]);T+=0.5*b.m*dot(v,v)+0.5*dot(b.w,mv(st.Iw[k],b.w));V+=b.m*(st.p[k][1]+st.C[k][1]);}return T+V;}
+  function reset(yaw){for(const b of B){b.R=rotY(yaw||0);b.w=[0,0,0];}st.t=0;kin();}
+  function orthonormalize(){for(const b of B){let x=[b.R[0],b.R[3],b.R[6]],y=[b.R[1],b.R[4],b.R[7]];x=mul(x,1/len(x));y=sub(y,mul(x,dot(x,y)));y=mul(y,1/len(y));const z=cross(x,y);b.R=[x[0],y[0],z[0],x[1],y[1],z[1],x[2],y[2],z[2]];}}
+  reset(0);
+  return{B,P,st,step,kin,energy,reset,orthonormalize,windVec,mv,mAbove};
+}
+
+(function(){
+  const $=id=>document.getElementById(id),canvas=$('view');
+  if(!window.THREE){$('fail').style.display='flex';return;}
+  let renderer;try{renderer=new THREE.WebGLRenderer({canvas,antialias:true});}catch(e){$('fail').style.display='flex';return;}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  const G=GEOM,sim=makeSim(G),B=sim.B,st=sim.st,P=sim.P;
+  const GROUND=-0.62,scene=new THREE.Scene();scene.fog=new THREE.Fog(0xe8c3ad,9,46);
+  const cam=new THREE.PerspectiveCamera(40,1,0.05,200);
+
+  // sky, sun, ground
+  {const g=new THREE.SphereGeometry(80,32,16),col=[],c=new THREE.Color(),lo=new THREE.Color(0xf2c8aa),mid=new THREE.Color(0xd99ea6),hi=new THREE.Color(0x77809f),p=g.attributes.position;
+    for(let i=0;i<p.count;i++){const t=Math.max(0,p.getY(i)/80);if(t<0.28)c.copy(lo).lerp(mid,t/0.28);else c.copy(mid).lerp(hi,Math.min(1,(t-0.28)/0.6));col.push(c.r,c.g,c.b);}
+    g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));scene.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,fog:false})));}
+  const sunDir=new THREE.Vector3(-0.78,0.16,-0.6).normalize();
+  {const s=new THREE.Mesh(new THREE.CircleGeometry(2.6,40),new THREE.MeshBasicMaterial({color:0xff5340,fog:false}));s.position.copy(sunDir).multiplyScalar(70);s.lookAt(0,0,0);scene.add(s);}
+  {const g=new THREE.Mesh(new THREE.CircleGeometry(70,48),new THREE.MeshStandardMaterial({color:0xcbbba8,roughness:1}));g.rotation.x=-Math.PI/2;g.position.y=GROUND;g.receiveShadow=true;scene.add(g);}
+  scene.add(new THREE.HemisphereLight(0xf6d3c0,0x8a7a70,0.62));
+  const sun=new THREE.DirectionalLight(0xffc7a0,0.95);sun.position.copy(sunDir).multiplyScalar(12);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+  Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:30});sun.shadow.bias=-0.0015;scene.add(sun);scene.add(sun.target);
+  const fill=new THREE.DirectionalLight(0xfff1e6,0.5);fill.position.set(3,4,7);scene.add(fill);
+
+  // stand
+  const standMat=new THREE.MeshStandardMaterial({color:0xf2c12e,roughness:.55});
+  {const TH=0.12,TR=0.03,h=-GROUND-TH,post=new THREE.Mesh(new THREE.CylinderGeometry(TR,0.075,h,24),standMat);post.position.y=-TH-h/2;
+    const tip=new THREE.Mesh(new THREE.ConeGeometry(TR,TH,28),standMat);tip.position.y=-TH/2;
+    const base=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.4,0.03,48),standMat);base.position.y=GROUND+0.015;
+    for(const m of[post,tip,base]){m.castShadow=true;m.receiveShadow=true;scene.add(m);}}
+
+  // arms
+  const pickable=[],groups=[],woods=[0xf2c12e,0xf2c12e,0xf2c12e,0xf2c12e,0xf2c12e],barMat=new THREE.MeshStandardMaterial({color:0xf2c12e,roughness:.75});
+  function armGeo(g){const sh=new THREE.Shape(g.ext.map(p=>new THREE.Vector2(p[0],p[1])));sh.holes.push(new THREE.Path(g.hole.map(p=>new THREE.Vector2(p[0],p[1]))));
+    const e=new THREE.ExtrudeGeometry(sh,{depth:G.TAU,bevelEnabled:false});e.translate(0,0,-G.TAU/2);return e;}
+  const geoStd=null;function snake(){const P=G.PTS,R=G.RAD,n=P.length,seg=20,pos=[],idx=[];for(let i=0;i<n;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)];let tx=b[0]-a[0],ty=b[1]-a[1];const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;const nx=-ty,ny=tx;for(let j=0;j<=seg;j++){const th=j/seg*Math.PI*2,c=Math.cos(th)*Math.max(R[i],0.0015),s=Math.sin(th)*Math.max(R[i],0.0015);pos.push(P[i][0]+nx*c,P[i][1]+ny*c,s);}}for(let i=0;i<n-1;i++)for(let j=0;j<seg;j++){const a=i*(seg+1)+j,b=a+seg+1;idx.push(a,b,a+1,b,b+1,a+1);}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g;}
+  B.forEach((b,k)=>{const g=Object.assign({},G.std,G.arms[k]),grp=new THREE.Group();grp.matrixAutoUpdate=false;
+    
+    const bar=new THREE.Mesh(new THREE.BoxGeometry(g.bar[0],g.bar[1],g.bar[2]),barMat);bar.position.set(G.XB,G.YB,0);
+    const tube=new THREE.Mesh(snake(),new THREE.MeshStandardMaterial({color:woods[k],roughness:.6}));const sock=new THREE.Mesh(new THREE.ConeGeometry(G.SOCK_R,G.SOCK_D,20,1,true),new THREE.MeshBasicMaterial({color:0x1a0e08,side:THREE.DoubleSide}));sock.position.set(0,-0.016+G.SOCK_D/2-0.0005,0);const parts=[tube,bar,sock];if(k===G.arms.length-1){const bd=new THREE.Mesh(new THREE.SphereGeometry(G.BEAD_R,18,12),barMat);bd.position.set(G.XN,G.H,0);parts.push(bd);}for(const m of parts){m.castShadow=m!==sock&&m!==tube;m.receiveShadow=true;m.userData.k=k;grp.add(m);pickable.push(m);}
+    scene.add(grp);groups.push(grp);});
+  function syncMeshes(){sim.kin();B.forEach((b,k)=>{const R=b.R,s=b.s,p=st.p[k],g=groups[k];
+    g.matrix.set(R[0]*s,R[1]*s,R[2]*s,p[0],R[3]*s,R[4]*s,R[5]*s,p[1],R[6]*s,R[7]*s,R[8]*s,p[2],0,0,0,1);g.matrixWorldNeedsUpdate=true;});}
+
+  // wind streaks
+  const NS=70,sPos=new Float32Array(NS*6),sP=[];for(let i=0;i<NS;i++)sP.push([Math.random()*8-4,GROUND+0.1+Math.random()*2.6,Math.random()*8-4]);
+  const sGeo=new THREE.BufferGeometry();sGeo.setAttribute('position',new THREE.BufferAttribute(sPos,3));
+  const sMat=new THREE.LineBasicMaterial({color:0xfff6ee,transparent:true,opacity:0.3,fog:false}),streaks=new THREE.LineSegments(sGeo,sMat);streaks.frustumCulled=false;scene.add(streaks);
+
+  // grab marker
+  const dot=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),new THREE.MeshBasicMaterial({color:0xff6a4d,fog:false}));dot.visible=false;scene.add(dot);
+  const lGeo=new THREE.BufferGeometry();lGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(6),3));
+  const pull=new THREE.Line(lGeo,new THREE.LineBasicMaterial({color:0xff6a4d,fog:false}));pull.visible=false;pull.frustumCulled=false;scene.add(pull);
+
+  // sizes: time and wind scale with the real size and material
+  const SIZES={desk:{L:0.16,rho:1240,maxMph:8,label:'5 in print'},playa:{L:7.3,rho:500,maxMph:40,label:'24 ft wood'}};
+  let size='desk',timeScale=1,windFrac=0.15,gustT=-1,started=performance.now();
+  function applySize(){const z=SIZES[size];timeScale=Math.sqrt(9.81/z.L);P.airK=0.5*1.2*1.2/z.rho;applyWind();
+    $('sizeDesk').setAttribute('aria-pressed',size==='desk');$('sizePlaya').setAttribute('aria-pressed',size==='playa');}
+  function mphToSim(mph){return mph*0.447/Math.sqrt(9.81*SIZES[size].L);}
+  function applyWind(){const mph=windFrac*SIZES[size].maxMph;P.wind=mphToSim(mph);$('windOut').textContent=(mph<10?mph.toFixed(1):mph.toFixed(0))+' mph';}
+  $('wind').addEventListener('input',e=>{windFrac=e.target.value/100;applyWind();});
+  $('dir').addEventListener('input',e=>{P.windDir=e.target.value*Math.PI/180;$('dirOut').textContent=e.target.value+'°';});
+  $('gust').addEventListener('click',()=>{gustT=0;});
+  $('turb').addEventListener('input',e=>{P.turb=e.target.value/100;$('turbOut').textContent=e.target.value+'%';});
+  $('reset').addEventListener('click',()=>{sim.reset(P.windDir);P.grab=null;});
+  $('sizeDesk').addEventListener('click',()=>{size='desk';applySize();});
+  $('sizePlaya').addEventListener('click',()=>{size='playa';applySize();});
+
+  // camera
+  let az=1.22,el=0.13,zoom=1,fit=7;const tgt=new THREE.Vector3(0.75,0.25,0),goal=new THREE.Vector3();
+  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+    const tv=Math.tan(cam.fov*Math.PI/360);fit=Math.max(1.3/(tv*cam.aspect),1.0/tv)*1.05;}
+  window.addEventListener('resize',resize);if(window.ResizeObserver)new ResizeObserver(resize).observe(canvas);
+  function placeCam(){const d=fit*zoom,ce=Math.cos(el);cam.position.set(tgt.x+d*ce*Math.cos(az),Math.max(GROUND+0.15,tgt.y+d*Math.sin(el)),tgt.z+d*ce*Math.sin(az));cam.lookAt(tgt);cam.updateMatrixWorld();}
+
+  // touch: drag an arm, or orbit, or pinch
+  const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),ptrs=new Map(),plane=new THREE.Plane(),hitV=new THREE.Vector3();let mode=null,pinch0=0,zoom0=1;
+  const SAMPLES=[[G.XN,G.H,0],[0.3,0.015,0],[-0.2,0.015,0],[G.XB,G.YB,0],[0.62,0.015,0]];
+  function setNdc(e){const r=canvas.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));return r;}
+  function pick(e){const r=setNdc(e);scene.updateMatrixWorld();ray.setFromCamera(ndc,cam);const hits=ray.intersectObjects(pickable,false);
+    if(hits.length){const k=hits[0].object.userData.k,p=hits[0].point;return{k,world:[p.x,p.y,p.z]};}
+    let best=null,bd=34;const v=new THREE.Vector3();
+    B.forEach((b,k)=>{for(const sp of SAMPLES){const w=sim.mv(b.R,[sp[0]*b.s,sp[1]*b.s,0]);v.set(st.p[k][0]+w[0],st.p[k][1]+w[1],st.p[k][2]+w[2]);const world=[v.x,v.y,v.z];v.project(cam);
+      const d=Math.hypot((v.x-ndc.x)*r.width/2,(v.y-ndc.y)*r.height/2);if(v.z<1&&d<bd){bd=d;best={k,world};}}});
+    return best;}
+  function grabTarget(e){setNdc(e);ray.setFromCamera(ndc,cam);if(ray.ray.intersectPlane(plane,hitV))P.grab.target=[hitV.x,Math.max(GROUND+0.02,hitV.y),hitV.z];}
+  canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});$('hint').classList.add('gone');
+    if(ptrs.size===1){const h=pick(e);
+      if(h){const b=B[h.k],rel=[h.world[0]-st.p[h.k][0],h.world[1]-st.p[h.k][1],h.world[2]-st.p[h.k][2]],R=b.R;
+        P.grab={k:h.k,r:[R[0]*rel[0]+R[3]*rel[1]+R[6]*rel[2],R[1]*rel[0]+R[4]*rel[1]+R[7]*rel[2],R[2]*rel[0]+R[5]*rel[1]+R[8]*rel[2]],target:h.world.slice()};
+        plane.setFromNormalAndCoplanarPoint(cam.getWorldDirection(new THREE.Vector3()),new THREE.Vector3(...h.world));mode='grab';canvas.style.cursor='grabbing';}
+      else mode='orbit';}
+    else if(ptrs.size===2&&mode!=='grab'){const a=[...ptrs.values()];pinch0=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);zoom0=zoom;mode='pinch';}});
+  canvas.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+    if(mode==='grab'&&P.grab)grabTarget(e);
+    else if(mode==='orbit'){az+=dx*0.006;el=Math.max(-0.05,Math.min(1.2,el+dy*0.005));}
+    else if(mode==='pinch'&&ptrs.size===2){const a=[...ptrs.values()],d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(d>0)zoom=Math.max(0.4,Math.min(2.5,zoom0*pinch0/d));}});
+  function up(e){ptrs.delete(e.pointerId);if(mode==='grab'||ptrs.size===0){P.grab=null;mode=ptrs.size?'orbit':null;canvas.style.cursor='grab';}else if(ptrs.size===1)mode='orbit';}
+  canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
+  canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(0.4,Math.min(2.5,zoom*Math.exp(e.deltaY*0.001)));},{passive:false});
+
+  // loop
+  const still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(still){windFrac=0;$('wind').value=0;}
+  applySize();sim.reset(still?0:1.1);resize();
+  let last=performance.now();
+  function frame(now){const dtR=Math.min(0.05,(now-last)/1000);last=now;
+    if(gustT>=0){gustT+=dtR;const d=2.5;if(gustT>d){gustT=-1;P.gust=0;}else P.gust=mphToSim(0.6*SIZES[size].maxMph)*Math.pow(Math.sin(Math.PI*gustT/d),2);}
+    const T=dtR*timeScale,n=Math.min(60,Math.max(1,Math.ceil(T/0.004))),h=Math.min(0.005,T/n);for(let i=0;i<n;i++)sim.step(h);
+    syncMeshes();
+    // follow the middle of the sculpture
+    const b0=B[0],tail=sim.mv(b0.R,[G.XB,G.YB,0]),tip=[st.p[3][0]+st.N[3][0],st.p[3][1]+st.N[3][1],st.p[3][2]+st.N[3][2]];
+    goal.set((tail[0]+tip[0])/2,0.22,(tail[2]+tip[2])/2);tgt.lerp(goal,1-Math.exp(-dtR/1.4));placeCam();
+    sun.target.position.set(tgt.x,0,tgt.z);sun.position.copy(sunDir).multiplyScalar(12).add(sun.target.position);
+    // streaks
+    const W=sim.windVec(),ws=Math.hypot(W[0],W[2]),vis=ws*timeScale*0.11,ux=ws>1e-6?W[0]/ws:1,uz=ws>1e-6?W[2]/ws:0,ln=Math.min(0.9,0.08+ws*0.22);
+    for(let i=0;i<NS;i++){const p=sP[i];p[0]+=ux*vis*dtR*6;p[2]+=uz*vis*dtR*6;
+      if(p[0]-tgt.x>4)p[0]-=8;else if(p[0]-tgt.x<-4)p[0]+=8;if(p[2]-tgt.z>4)p[2]-=8;else if(p[2]-tgt.z<-4)p[2]+=8;
+      sPos.set([p[0],p[1],p[2],p[0]-ux*ln,p[1],p[2]-uz*ln],i*6);}
+    sGeo.attributes.position.needsUpdate=true;sMat.opacity=Math.min(0.5,ws*0.2);streaks.visible=ws>0.02;
+    // grab marker
+    if(P.grab){const g=P.grab,r=sim.mv(B[g.k].R,g.r),a=[st.p[g.k][0]+r[0],st.p[g.k][1]+r[1],st.p[g.k][2]+r[2]];dot.position.set(a[0],a[1],a[2]);dot.scale.setScalar(fit*zoom*0.006);dot.visible=pull.visible=true;
+      lGeo.attributes.position.array.set([a[0],a[1],a[2],g.target[0],g.target[1],g.target[2]]);lGeo.attributes.position.needsUpdate=true;}
+    else dot.visible=pull.visible=false;
+    if(now-started>9000)$('hint').classList.add('gone');
+    renderer.render(scene,cam);requestAnimationFrame(frame);}
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

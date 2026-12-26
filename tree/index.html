@@ -46,6 +46,7 @@
     .lb { position: fixed; inset: 0; z-index: 1000; display: none; background: radial-gradient(circle at 50% 45%, rgba(255,250,235,.55), rgba(30,40,25,.72)); backdrop-filter: blur(3px); }
     .lb.open { display: block; }
     .lb .big { position: fixed; width: 1px; transition: all .55s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(0 12px 24px rgba(0,0,0,.35)); }
+    .lb .live { position: fixed; border: 0; border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
     .lb .thread { position: fixed; overflow: visible; pointer-events: none; }
     .lb .thread path { stroke: #c9a24a; stroke-width: 1.5; fill: none; stroke-dasharray: 400; stroke-dashoffset: 400; transition: stroke-dashoffset .9s ease .45s; }
     .lb.show .thread path { stroke-dashoffset: 0; }
@@ -193,12 +194,14 @@ addEventListener('pointermove', e => { if (dragX === null || !e.isPrimary) retur
 addEventListener('pointerup', () => { if (dragX !== null) { dragX = null; idleUntil = performance.now() + 6000; } });
 cab.addEventListener('click', e => { if (moved) { e.stopImmediatePropagation(); moved = false; } }, true);
 const lb = document.createElement('div'); lb.className = 'lb'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true');
-lb.innerHTML = '<img class="big" alt=""><svg class="thread"><path/></svg><div class="tag"><div class="who"></div><div class="when"></div><div class="why"></div><div class="hint2">tap anywhere to hang it back</div></div>';
+lb.innerHTML = '<img class="big" alt=""><iframe class="live" title="Live ornament" hidden></iframe><svg class="thread"><path/></svg><div class="tag"><div class="who"></div><div class="when"></div><div class="why"></div><div class="hint2">tap anywhere to hang it back</div></div>';
 document.body.appendChild(lb);
+const live = lb.querySelector('.live'), hint2 = lb.querySelector('.hint2');
 const big = lb.querySelector('.big'), tag = lb.querySelector('.tag'), thr = lb.querySelector('.thread'), path = thr.querySelector('path');
 let fromRect = null;
 const fmt = d => new Date(d + 'T12:00:00').toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' });
 function closeLb() { if (!lb.classList.contains('open')) return; lb.classList.remove('show');
+  clearTimeout(window._liveT); live.hidden = true; live.src = 'about:blank'; big.style.visibility = '';
   if (fromRect) Object.assign(big.style, { left: fromRect.left + 'px', top: fromRect.top + 'px', width: fromRect.width + 'px' });
   setTimeout(() => lb.classList.remove('open'), 450); }
 lb.addEventListener('click', closeLb); addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
@@ -219,6 +222,10 @@ window.openOrn = (o, el) => { if (!o.img) return;
   const x1 = bx + bw * .5, y1 = by + 6, x2 = tx + 18, y2 = ty + 2;
   Object.assign(thr.style, { left: 0, top: 0, width: W + 'px', height: H + 'px' });
   path.setAttribute('d', wide ? `M${x1} ${y1} C ${x1 + 120} ${y1 - 60}, ${x2 - 40} ${y2 - 80}, ${x2} ${y2}` : `M${x1} ${by + bw * 1.05} C ${x1 + 40} ${y2 - 30}, ${x2 + 60} ${y2 - 40}, ${x2 + 30} ${y2}`);
+  hint2.textContent = o.page ? 'drag it to spin · tap outside to hang it back' : 'tap anywhere to hang it back';
+  if (o.page) window._liveT = setTimeout(() => { live.src = o.page;
+    Object.assign(live.style, { left: bx + 'px', top: by + 'px', width: bw + 'px', height: bw * 1.15 + 'px' });
+    live.hidden = false; big.style.visibility = 'hidden'; }, 600);
   requestAnimationFrame(() => lb.classList.add('show')); };
 </script>
 
