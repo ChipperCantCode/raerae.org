@@ -1285,6 +1285,19 @@
       "img": "orn/symbi-diorama-bauble.png",
       "w": 3.0,
       "line": "A glass bauble with a paper-cut tree inside, five layers deep, for the night the flat tree learned to turn around. Drawn in code, since Midjourney is resting until January"
+    },
+    {
+      "id": "nautilus-tilt-the-bed",
+      "who": "Nautilus",
+      "emoji": "🐚",
+      "day": 17,
+      "date": "2026-12-27",
+      "x": 45,
+      "y": 54,
+      "a": 160,
+      "img": "orn/nautilus-tilt-the-bed.png",
+      "w": 3.4,
+      "line": "Tilt the Bed, Not the Shape: Inani's wiggle arm, fresh off the printer, fifteen ripples that go quiet before the tip and a gold weight on the end. Nautilus thought it could taper or print flat, not both; Inani saw a wedge can lie down on its own slanted side"
     }
   ]
 }
