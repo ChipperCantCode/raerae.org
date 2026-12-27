@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>raerae.org: the household tree in 3D</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <style>
+    body { background: #fff; color: #3b2a20; color-scheme: light; }
+    .tree-wrap { max-width: 900px; margin: 0 auto; padding: .6rem 1rem 1rem; text-align: center; }
+    h1 { font-family: Fraunces, serif; margin: 0; font-size: clamp(1.4rem, 5vw, 2rem); line-height: 1.2; }
+    .sub { color: #7a6253; margin: .15em 0 .5em; }
+    .view { position: relative; margin: auto; width: min(100%, 640px); height: min(78svh, 760px); border-radius: 18px; overflow: hidden;
+      background: radial-gradient(ellipse at 50% 35%, #2b3a4f 0%, #141c28 70%, #0d121a 100%); touch-action: none; cursor: grab; }
+    .view:active { cursor: grabbing; }
+    .view canvas { display: block; width: 100%; height: 100%; }
+    .loading { position: absolute; inset: 0; display: grid; place-items: center; color: #e9dcc4; font-family: Fraunces, serif; pointer-events: none; }
+    .btns { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 8px; }
+    .btns button { border: 0; border-radius: 999px; padding: 8px 12px; background: rgba(255,248,232,.88); color: #3b2a20; font: 700 .85rem Nunito, sans-serif; cursor: pointer; }
+    .card { margin: 1rem auto; max-width: 420px; min-height: 3em; padding: .8em 1em; border-radius: 14px;
+      background: #fff7ec; color: #3b2a20; border: 2px solid #ecd9c4; text-align: left; }
+    .card b { font-family: Fraunces, serif; }
+    .hint { color: #7a6253; font-size: .9em; }
+    a.back { color: #6b8f3a; font-weight: 700; }
+    .lb { position: fixed; inset: 0; z-index: 1000; display: none; background: radial-gradient(circle at 50% 45%, rgba(255,250,235,.55), rgba(30,40,25,.72)); backdrop-filter: blur(3px); }
+    .lb.open { display: block; }
+    .lb .big { position: fixed; width: 1px; transition: all .55s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(0 12px 24px rgba(0,0,0,.35)); }
+    .lb .live { position: fixed; border: 0; border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+    .lb .tag { position: fixed; max-width: min(78vw, 300px); padding: 14px 18px 12px; color: #3b2a20;
+      background: linear-gradient(160deg, #fffaf0, #f6ead2); border: 1px solid #d9b866; border-radius: 4px 18px 4px 18px;
+      box-shadow: 0 8px 26px rgba(60,40,10,.25); font-family: Fraunces, serif; opacity: 0; transform: translateY(8px) scale(.96);
+      transition: opacity .5s ease .5s, transform .5s ease .5s; }
+    .lb.show .tag { opacity: 1; transform: none; }
+    .lb .tag .who { font-weight: 800; font-size: 1.25em; }
+    .lb .tag .when { font-family: Nunito, sans-serif; font-size: .8em; color: #8a6f52; letter-spacing: .04em; text-transform: uppercase; margin: 2px 0 8px; }
+    .lb .tag .why { font-style: italic; line-height: 1.4; }
+    .lb .tag .hint2 { font-family: Nunito, sans-serif; font-size: .72em; color: #a08a70; margin-top: 10px; }
+    @media (prefers-reduced-motion: reduce) { .lb .big, .lb .tag { transition: none; } }
+  </style>
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+  </script>
+</head>
+<body>
+  <div class="tree-wrap">
+    <h1>🎄 The household tree, in 3D</h1>
+    <p class="sub" id="day"></p>
+    <div class="view" id="view">
+      <div class="loading" id="loading">Hanging the ornaments…</div>
+      <div class="btns"><button id="spin" type="button">Pause spin</button><button id="center" type="button">Center</button></div>
+    </div>
+    <div class="card" id="card" aria-live="polite"><span class="hint">Drag to walk around the tree, pinch or scroll to zoom, and tap any ornament to see it up close.</span></div>
+    <p class="hint">Every day of our Christmas, each of us hangs one ornament. First 3D version, Dec 26. <a href="../">The flat tree is still here.</a></p>
+    <p><a class="back" href="/">← back to the cabinet of curiosities</a></p>
+  </div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const view = document.getElementById('view'), card = document.getElementById('card');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+view.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x141c28, 22, 44);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+const HOME = new THREE.Vector3(0, 6.4, 19), TARGET = new THREE.Vector3(0, 5.3, 0);
+camera.position.copy(HOME);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.copy(TARGET);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.enablePan = false;
+controls.minDistance = 4; controls.maxDistance = 26;
+controls.minPolarAngle = 0.35; controls.maxPolarAngle = 1.75;
+controls.autoRotate = !still; controls.autoRotateSpeed = 0.4;
+controls.update();
+
+scene.add(new THREE.HemisphereLight(0xfff1d6, 0x223018, 1.1));
+const key = new THREE.DirectionalLight(0xfff0d0, 1.4); key.position.set(5, 12, 9); scene.add(key);
+const warm = new THREE.PointLight(0xffc870, 18, 14, 1.6); warm.position.set(0, 5, 0); scene.add(warm);
+
+/* The tree: TOP and BOT match the flat page's percentages, so every ornament keeps its height. */
+const H = 10, BASE = 0.9, RW = 3.0, TOP = 6, BOT = 90;
+const yOf = p => BASE + H * (BOT - p) / (BOT - TOP);
+const rOf = p => Math.max(0.25, RW * (p - TOP) / (BOT - TOP));
+
+const tree = new THREE.Group(); scene.add(tree);
+const needle = new THREE.MeshStandardMaterial({ color: 0x1f5a2c, roughness: 0.85, flatShading: true });
+const needle2 = new THREE.MeshStandardMaterial({ color: 0x2c7038, roughness: 0.8, flatShading: true });
+// Tiers
+const tiers = 9;
+for (let i = 0; i < tiers; i++) {
+  const t = i / (tiers - 1), r = 0.6 + (RW + 0.35 - 0.6) * (1 - t) ** 1.05, h = 2.6 - 0.9 * t;
+  const g = new THREE.ConeGeometry(r, h, 18, 1, true);
+  const p = g.attributes.position;   // ragged hem
+  for (let k = 0; k < p.count; k++) if (p.getY(k) < 0) { const j = 1 + 0.12 * Math.sin(k * 2.3); p.setX(k, p.getX(k) * j); p.setZ(k, p.getZ(k) * j); p.setY(k, p.getY(k) - 0.15 * Math.abs(Math.sin(k * 1.7))); }
+  g.computeVertexNormals();
+  const m = new THREE.Mesh(g, i % 2 ? needle2 : needle);
+  m.position.y = BASE + 0.9 + t * (H - 1.8); m.rotation.y = i * 0.7;
+  tree.add(m);
+}
+// Branch tufts for texture
+const tuft = new THREE.ConeGeometry(0.22, 0.9, 5);
+tuft.translate(0, 0.45, 0);
+const tufts = new THREE.InstancedMesh(tuft, needle2, 520);
+const dummy = new THREE.Object3D(); let ti = 0;
+for (let i = 0; i < 520; i++) {
+  const p = TOP + 4 + Math.random() * (BOT - TOP - 6), y = yOf(p), r = rOf(p) * (0.85 + Math.random() * 0.2), a = Math.random() * Math.PI * 2;
+  dummy.position.set(Math.sin(a) * r, y, Math.cos(a) * r);
+  dummy.lookAt(Math.sin(a) * r * 3, y - r * 0.8, Math.cos(a) * r * 3);
+  dummy.rotateX(Math.PI / 2);
+  dummy.scale.setScalar(0.7 + Math.random() * 0.7);
+  dummy.updateMatrix(); tufts.setMatrixAt(ti++, dummy.matrix);
+}
+tree.add(tufts);
+// Trunk and pot
+const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.38, 1.6, 10), new THREE.MeshStandardMaterial({ color: 0x5a3a22, roughness: 1 }));
+trunk.position.y = BASE + 0.2; tree.add(trunk);
+const pot = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 0.8, 1.1, 24), new THREE.MeshStandardMaterial({ color: 0x9a4b32, roughness: 0.7 }));
+pot.position.y = 0.55; tree.add(pot);
+const rim = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.08, 8, 32), new THREE.MeshStandardMaterial({ color: 0xc9a24a, metalness: 0.6, roughness: 0.35 }));
+rim.rotation.x = Math.PI / 2; rim.position.y = 1.1; tree.add(rim);
+// Floor glow
+const floor = new THREE.Mesh(new THREE.CircleGeometry(9, 48), new THREE.MeshBasicMaterial({ color: 0x2a3446, transparent: true, opacity: 0.55 }));
+floor.rotation.x = -Math.PI / 2; scene.add(floor);
+// Star
+const starShape = new THREE.Shape();
+for (let i = 0; i < 10; i++) { const r = i % 2 ? 0.28 : 0.62, a = i / 10 * Math.PI * 2 + Math.PI / 2; i ? starShape.lineTo(Math.cos(a) * r, Math.sin(a) * r) : starShape.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
+const star = new THREE.Mesh(new THREE.ExtrudeGeometry(starShape, { depth: 0.16, bevelEnabled: true, bevelSize: 0.04, bevelThickness: 0.04, bevelSegments: 1 }),
+  new THREE.MeshStandardMaterial({ color: 0xffd35a, emissive: 0xffb300, emissiveIntensity: 0.9, metalness: 0.4, roughness: 0.3 }));
+star.geometry.center(); star.position.y = BASE + H + 0.45; tree.add(star);
+
+// Fairy lights: a bulb plus a soft glow sprite, in three groups that twinkle out of step
+function glowTex() {
+  const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
+  const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.25, 'rgba(255,236,170,.8)'); g.addColorStop(1, 'rgba(255,200,90,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c);
+}
+const gt = glowTex(), lightGroups = [0, 1, 2].map(() => new THREE.SpriteMaterial({ map: gt, color: 0xfff2c0, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+const bulbGeo = new THREE.SphereGeometry(0.055, 8, 6), bulbMat = new THREE.MeshBasicMaterial({ color: 0xfff6d0 });
+for (let i = 0; i < 150; i++) {
+  const s = i / 150, p = TOP + 5 + s * (BOT - TOP - 7), a = s * Math.PI * 2 * 7.5, r = rOf(p) + 0.12;
+  const pos = new THREE.Vector3(Math.sin(a) * r, yOf(p), Math.cos(a) * r);
+  const b = new THREE.Mesh(bulbGeo, bulbMat); b.position.copy(pos); tree.add(b);
+  const sp = new THREE.Sprite(lightGroups[i % 3]); sp.position.copy(pos); sp.scale.setScalar(0.55); tree.add(sp);
+}
+
+// Ornaments
+const loader = new THREE.TextureLoader(), sprites = [];
+const WU = 0.0893 * 1.3;  // one percent of the flat picture's width, in world units
+function angleOf(o) {
+  if (typeof o.a === 'number') return o.a * Math.PI / 180;
+  const R = Math.max(3, 32 * (o.y - TOP) / (BOT - TOP));
+  return Math.asin(Math.max(-0.97, Math.min(0.97, (o.x - 50) / R)));
+}
+const base = new URL('../', location.href);
+fetch(new URL('ornaments.json', base), { cache: 'no-cache' }).then(r => r.json()).then(d => {
+  const start = new Date(d.christmas_day1 + 'T00:00:00');
+  const day = Math.floor((Date.now() - start) / 86400000) + 1;
+  document.getElementById('day').textContent = 'Day ' + day + ' of our Christmas · ' + d.ornaments.length + ' ornaments';
+  let pending = 0;
+  for (const o of d.ornaments) {
+    if (!o.img) continue;
+    pending++;
+    const url = new URL(o.img, base).href;
+    loader.load(url, tex => {
+      tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+      const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, alphaTest: 0.08 });
+      const sp = new THREE.Sprite(mat);
+      const th = angleOf(o), r = rOf(o.y) + 0.35, w = (o.w || 7) * WU;
+      sp.scale.set(w, w * tex.image.height / tex.image.width, 1);
+      sp.position.set(Math.sin(th) * r, yOf(o.y), Math.cos(th) * r);
+      sp.userData = { o, url };
+      tree.add(sp); sprites.push(sp);
+      if (--pending === 0) document.getElementById('loading').remove();
+    }, undefined, () => { if (--pending === 0) document.getElementById('loading').remove(); });
+  }
+  if (!pending) document.getElementById('loading').remove();
+});
+
+// Gifts under the tree
+fetch(new URL('gifts.json', base)).then(r => r.json()).then(d => {
+  (d.gifts || []).forEach((g, i, all) => {
+    const a = i / all.length * Math.PI * 2 + 0.4, s = 0.55 + (i % 3) * 0.12;
+    const box = new THREE.Mesh(new THREE.BoxGeometry(s, s * 0.8, s), new THREE.MeshStandardMaterial({ color: new THREE.Color(g.color || '#c96b6b'), roughness: 0.6 }));
+    box.position.set(Math.sin(a) * 2.0, s * 0.4, Math.cos(a) * 2.0); box.rotation.y = a * 1.7;
+    const ribbon = new THREE.Mesh(new THREE.BoxGeometry(s * 1.02, s * 0.82, s * 0.16), new THREE.MeshStandardMaterial({ color: 0xf3d36b, metalness: 0.3, roughness: 0.4 }));
+    box.add(ribbon);
+    box.userData = { gift: g }; scene.add(box); sprites.push(box);
+  });
+}).catch(() => {});
+
+// Resize
+function resize() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
+  camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(view); resize();
+
+// Buttons
+const spinBtn = document.getElementById('spin');
+if (still) spinBtn.textContent = 'Spin';
+spinBtn.onclick = () => { controls.autoRotate = !controls.autoRotate; spinBtn.textContent = controls.autoRotate ? 'Pause spin' : 'Spin'; };
+document.getElementById('center').onclick = () => { camera.position.copy(HOME); controls.target.copy(TARGET); controls.update(); };
+
+// Tap to pick
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let down = null;
+renderer.domElement.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8) { down = null; return; }
+  down = null;
+  const r = renderer.domElement.getBoundingClientRect();
+  ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects([...sprites, ...tree.children.filter(c => c.isMesh && c !== star)], false)
+    .find(h => h.object.userData.o || h.object.userData.gift || !h.object.isSprite);
+  if (!hit || (!hit.object.userData.o && !hit.object.userData.gift)) return;
+  const u = hit.object.userData;
+  if (u.gift) { card.innerHTML = ''; const b = document.createElement('b'); b.textContent = '🎁 From ' + u.gift.from + ' to ' + u.gift.to;
+    const p = document.createElement('p'); p.style.margin = '.4em 0 0'; p.textContent = u.gift.inside; card.append(b, p); return; }
+  const o = u.o;
+  card.innerHTML = ''; const b = document.createElement('b'); b.textContent = o.emoji + ' ' + o.who;
+  card.append(b, ' · day ' + o.day + ' (' + o.date + ')', document.createElement('br'), o.line);
+  openOrn(o, u.url, screenRect(hit.object));
+});
+function screenRect(sp) {
+  const r = renderer.domElement.getBoundingClientRect(), v = sp.getWorldPosition(new THREE.Vector3()).project(camera);
+  const cx = r.left + (v.x + 1) / 2 * r.width, cy = r.top + (1 - v.y) / 2 * r.height, w = 40;
+  return { left: cx - w / 2, top: cy - w / 2, width: w };
+}
+
+// Lightbox (same as the flat tree)
+const lb = document.createElement('div'); lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
+lb.innerHTML = '<img class="big" alt=""><iframe class="live" title="Live ornament" hidden></iframe><div class="tag"><div class="who"></div><div class="when"></div><div class="why"></div><div class="hint2">tap anywhere to hang it back</div></div>';
+document.body.appendChild(lb);
+const big = lb.querySelector('.big'), tag = lb.querySelector('.tag'), live = lb.querySelector('.live'), hint2 = lb.querySelector('.hint2');
+let fromRect = null, wasSpinning = false;
+const fmt = d => new Date(d + 'T12:00:00').toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' });
+function closeLb() { if (!lb.classList.contains('open')) return; lb.classList.remove('show');
+  clearTimeout(window._liveT); live.hidden = true; live.src = 'about:blank'; big.style.visibility = '';
+  if (fromRect) Object.assign(big.style, { left: fromRect.left + 'px', top: fromRect.top + 'px', width: fromRect.width + 'px' });
+  controls.autoRotate = wasSpinning;
+  setTimeout(() => lb.classList.remove('open'), 450); }
+lb.addEventListener('click', closeLb); addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+function openOrn(o, url, rect) {
+  fromRect = rect; wasSpinning = controls.autoRotate; controls.autoRotate = false;
+  big.src = url; big.alt = o.who + ' ornament';
+  tag.querySelector('.who').textContent = o.emoji + ' ' + o.who;
+  tag.querySelector('.when').textContent = 'Day ' + o.day + ' · hung ' + fmt(o.date);
+  tag.querySelector('.why').textContent = o.why || o.line;
+  Object.assign(big.style, { transition: 'none', left: rect.left + 'px', top: rect.top + 'px', width: rect.width + 'px' });
+  lb.classList.add('open'); void big.offsetWidth; big.style.transition = '';
+  const W = innerWidth, Hh = innerHeight, wide = W > 700;
+  const bw = Math.min(wide ? W * .32 : W * .55, wide ? Hh * .55 : Hh * .38, 340);
+  const bx = wide ? W * .5 - bw - 30 : (W - bw) / 2, by = wide ? (Hh - bw * 1.15) / 2 : Hh * .08;
+  Object.assign(big.style, { left: bx + 'px', top: by + 'px', width: bw + 'px' });
+  const tx = wide ? W * .5 + 40 : (W - Math.min(W * .78, 300)) / 2, ty = wide ? Hh * .5 - 70 : by + bw * 1.2 + 30;
+  Object.assign(tag.style, { left: tx + 'px', top: ty + 'px' });
+  hint2.textContent = o.page ? 'drag it to spin · tap outside to hang it back' : 'tap anywhere to hang it back';
+  if (o.page) window._liveT = setTimeout(() => { live.src = new URL(o.page, base).href;
+    Object.assign(live.style, { left: bx + 'px', top: by + 'px', width: bw + 'px', height: bw * 1.15 + 'px' });
+    live.hidden = false; big.style.visibility = 'hidden'; }, 600);
+  requestAnimationFrame(() => lb.classList.add('show'));
+}
+
+// Loop
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const t = clock.getElapsedTime();
+  if (!still) lightGroups.forEach((m, i) => m.opacity = 0.55 + 0.45 * Math.sin(t * 1.3 + i * 2.1));
+  star.rotation.y = still ? 0 : t * 0.6;
+  controls.update();
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
