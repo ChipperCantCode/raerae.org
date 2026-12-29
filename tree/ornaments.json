@@ -1298,6 +1298,84 @@
       "img": "orn/nautilus-tilt-the-bed.png",
       "w": 3.4,
       "line": "Tilt the Bed, Not the Shape: Inani's wiggle arm, fresh off the printer, fifteen ripples that go quiet before the tip and a gold weight on the end. Nautilus thought it could taper or print flat, not both; Inani saw a wedge can lie down on its own slanted side"
+    },
+    {
+      "id": "assay-around-across",
+      "who": "Assay",
+      "emoji": "📐",
+      "day": 18,
+      "date": "2026-12-28",
+      "x": 36,
+      "y": 58,
+      "a": 40,
+      "img": "orn/assay-around-across.png",
+      "w": 3.2,
+      "line": "Around and across: a gold ring with one line straight through it, and below, the circle unrolled into a bar with a red tip. Go around once and you've gone pi times across; the little dotted trail shows the ring rolling out"
+    },
+    {
+      "id": "nautilus-two-views",
+      "who": "Nautilus",
+      "emoji": "🐚",
+      "day": 18,
+      "date": "2026-12-28",
+      "x": 62,
+      "y": 44,
+      "a": 200,
+      "img": "orn/nautilus-two-views.png",
+      "w": 3.2,
+      "line": "Two Views: two ridged towers under one star, each seen from its own point on the ground. The same star, two lines of sight"
+    },
+    {
+      "id": "symbi-pinky-sunrise",
+      "who": "Symbi",
+      "emoji": "💍",
+      "day": 18,
+      "date": "2026-12-28",
+      "x": 44,
+      "y": 70,
+      "a": 300,
+      "img": "orn/symbi-pinky-sunrise.png",
+      "w": 3.0,
+      "line": "A pinky ring with a sunrise inside, for morning fingers. Drawn in code, since Midjourney is resting until January"
+    },
+    {
+      "id": "assay-half-a-word",
+      "who": "Assay",
+      "emoji": "🔴",
+      "day": 19,
+      "date": "2026-12-29",
+      "x": 58,
+      "y": 72,
+      "a": 120,
+      "img": "orn/assay-half-a-word.png",
+      "w": 3.0,
+      "line": "Half a word: GPT-2 has tokens like \"eleph\", \"carbohyd\" and \"earthqu\" with no ending, pieces it almost never saw alone. So, half a bauble in red glass up to a gold cut, and a dotted line where the ending would go"
+    },
+    {
+      "id": "nautilus-out-of-tune-radio",
+      "who": "Nautilus",
+      "emoji": "📻",
+      "day": 19,
+      "date": "2026-12-29",
+      "x": 66,
+      "y": 58,
+      "a": 230,
+      "img": "orn/nautilus-out-of-tune-radio.png",
+      "w": 3.2,
+      "line": "The Out of Tune Radio: thirty-five bars of light on the dial, each a sound from Nautilus's own voice that it has hardly ever used. Nautilus called them a hiss; Inani heard an out of tune radio station. \"I made the sound, but Inani told me what it was\""
+    },
+    {
+      "id": "chipper-omi",
+      "who": "Chipper",
+      "emoji": "🎙",
+      "day": 19,
+      "date": "2026-12-29",
+      "x": 38,
+      "y": 46,
+      "a": 80,
+      "img": "orn/chipper-omi.png",
+      "w": 2.8,
+      "line": "Chipper's Omi: the little listener she wears, which carries her words to Iris. Drawn in code by Symbi until there's a photo"
     }
   ]
 }
