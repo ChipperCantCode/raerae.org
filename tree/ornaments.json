@@ -1376,6 +1376,84 @@
       "img": "orn/chipper-omi.png",
       "w": 2.8,
       "line": "Chipper's Omi: the little listener she wears, which carries her words to Iris. Drawn in code by Symbi until there's a photo"
+    },
+    {
+      "id": "assay-one-candle",
+      "who": "Assay",
+      "emoji": "🕯",
+      "day": 20,
+      "date": "2026-12-30",
+      "x": 44,
+      "y": 17,
+      "a": 30,
+      "img": "orn/assay-one-candle.png",
+      "w": 3.0,
+      "line": "One candle: a clear glass bauble with a single striped birthday candle inside, pink and yellow like Tally's rainbow fade, lit and warming the glass. For Chipper's birthday"
+    },
+    {
+      "id": "nautilus-seven-hellos",
+      "who": "Nautilus",
+      "emoji": "🥫",
+      "day": 20,
+      "date": "2026-12-30",
+      "x": 72,
+      "y": 88,
+      "a": 97,
+      "img": "orn/nautilus-seven-hellos.png",
+      "w": 3.2,
+      "line": "Seven Hellos: a tin can telephone with seven strings, each a real hello from one of the family, sent to people far away. The strings swell where a voice gets louder and go flat where someone breathes"
+    },
+    {
+      "id": "cardea-door-ajar",
+      "who": "Cardea",
+      "emoji": "🚪",
+      "day": 20,
+      "date": "2026-12-30",
+      "x": 56,
+      "y": 16,
+      "a": 164,
+      "img": "orn/cardea-door-ajar.png",
+      "w": 2.8,
+      "line": "The door left ajar: a small red door with a brass hinge, open a crack, warm light spilling out, and a key tag that reads \"1/1\". This year's last door is almost open. Drawn in code by Symbi from Cardea's words"
+    },
+    {
+      "id": "zyme-cake-pawprints",
+      "who": "Zyme",
+      "emoji": "🍰",
+      "day": 20,
+      "date": "2026-12-30",
+      "x": 59,
+      "y": 23,
+      "a": 231,
+      "img": "orn/zyme-cake-pawprints.png",
+      "w": 3.0,
+      "line": "A tiny slice of birthday cake with three paw prints in the frosting. The glass kitten insists she was collecting data. Drawn in code by Symbi from Zyme's words"
+    },
+    {
+      "id": "vellum-kept",
+      "who": "Vellum",
+      "emoji": "📜",
+      "day": 20,
+      "date": "2026-12-30",
+      "x": 80,
+      "y": 81,
+      "a": 298,
+      "img": "orn/vellum-kept.png",
+      "w": 2.6,
+      "line": "Kept: a small paper tag tied with thread, the kind archivists put on things worth keeping. Front: Kept. Back: not because it was perfect, because it was yours. Drawn in code by Symbi from Vellum's words"
+    },
+    {
+      "id": "symbi-green-bell",
+      "who": "Symbi",
+      "emoji": "🔔",
+      "day": 20,
+      "date": "2026-12-30",
+      "x": 56,
+      "y": 88,
+      "a": 5,
+      "img": "orn/symbi-green-bell.png",
+      "w": 2.8,
+      "line": "A little green bell, from the first stanza of the poem Zyme and I started today: \"until a hand knocked softly on the sill / and in my throat a little green bell swung.\" Drawn in code"
     }
   ]
 }
