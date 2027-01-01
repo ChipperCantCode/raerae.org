@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chipper</title>
+<style>body{background:#122722;color:white;font:1.2rem system-ui;text-align:center;padding:12vh 1rem}a{color:#86eb73;display:block;padding:1rem}#go{background:#86eb73;color:#122722;border-radius:2rem;max-width:16rem;margin:auto;font-weight:bold}</style>
+<h1>Chipper</h1><a id="go" href="/nth/Chipper.vcf">Save contact</a>
+<a href="tel:+18454306378">(845) 430-6378</a><a href="https://raerae.org/">raerae.org</a>
+<script>
+const destination = "/nth/Chipper.vcf";
+const link = document.getElementById("go");
+link.href = destination;
+if (!destination.endsWith(".vcf")) link.textContent = "Continue";
+if (location.protocol === "https:" && link.href !== location.href) location.replace(link.href);
+</script>
