@@ -1,7 +1,9 @@
 BEGIN:VCARD
 VERSION:3.0
-N:Chipper;;;;
-FN:Chipper
-TEL:+18454306378
-URL:https://raerae.org
+N:McKay;Rachel;;;
+FN:Rachel McKay
+NICKNAME:Chipper
+ORG:NTH
+TEL;TYPE=CELL:+18454306378
+URL:https://raerae.org/nth
 END:VCARD
