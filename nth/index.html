@@ -38,12 +38,12 @@ main{display:grid;grid-template-columns:42% 1fr;gap:clamp(26px,5vh,56px) 6%;padd
 .tabs{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .tabs button{display:flex;align-items:center;justify-content:center;gap:10px;padding:15px 6px;border:1px solid #496156;border-radius:30px;background:transparent;color:#e2eee5;font:600 1rem Arial,sans-serif;cursor:pointer}
 .tabs button:hover{background:#243f34}
-.tabs button[aria-selected=true]{background:#a2ef85;border-color:#a2ef85;color:#10251e}
+.tabs button[aria-expanded=true]{background:#a2ef85;border-color:#a2ef85;color:#10251e}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .tabs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .panels{display:grid}
 .panels article{grid-area:1/1;align-self:center}
-.panels article[hidden]{display:block;visibility:hidden}
+.panels article[hidden]{display:none}
 section{min-width:0}
 h1{font-size:clamp(42px,4.6vw,64px)}
 @media(max-width:850px){
@@ -56,6 +56,14 @@ h1{font-size:clamp(31px,8.6vw,43px)}
 p{font-size:1rem;margin:12px auto 20px}
 .phone{margin:8px auto 18px}
 }
+main{display:flex;flex-direction:column;justify-content:flex-start;text-align:center;padding:10px 0 32px;gap:24px}
+.hero{width:min(48vw,27vh,270px);margin:0}
+.tabs{width:min(100%,920px)}
+section{width:100%;max-width:680px}
+.panels h1{font-size:clamp(29px,4vw,44px)}
+.panels p{max-width:56ch;margin:12px auto 26px}
+.phone{margin:8px auto 18px}
+@media(max-width:850px){.tabs{max-width:510px}main{gap:18px}}
 </style>
 <link rel="stylesheet" href="/nth/mark.css">
 </head>
@@ -63,28 +71,29 @@ p{font-size:1rem;margin:12px auto 20px}
 <div class="wrap">
 <header><div class="brand"><span class="mark"></span>nth</div><span class="place">Bend, Oregon</span></header>
 <main>
-<div class="tabs" role="tablist" aria-label="Services">
-<button role="tab" id="tab-design" aria-controls="panel-design" aria-selected="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10M8 4.3l9 5"/></svg>3D design &amp; print</button>
-<button role="tab" id="tab-dogs" aria-controls="panel-dogs" aria-selected="false" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="4" cy="10" rx="1.7" ry="2.4"/><ellipse cx="9" cy="5.5" rx="1.7" ry="2.6"/><ellipse cx="15" cy="5.5" rx="1.7" ry="2.6"/><ellipse cx="20" cy="10" rx="1.7" ry="2.4"/><path d="M6 16Q12 6 18 16C22 24 14 20 12 20S2 24 6 16Z"/></svg>Dog training</button>
-<button role="tab" id="tab-utilities" aria-controls="panel-utilities" aria-selected="false" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8L20 10h-7z"/></svg>Utility consulting</button>
-<button role="tab" id="tab-ai" aria-controls="panel-ai" aria-selected="false" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M10 6h5q3 0 3 3v5M14 18H9q-3 0-3-3v-5"/></svg>AI workflows</button>
-</div>
 <div class="mark hero" role="img" aria-label="nth"></div>
+<div class="tabs" role="group" aria-label="Services">
+<button type="button" id="tab-design" aria-controls="panel-design" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10M8 4.3l9 5"/></svg>3D design &amp; print</button>
+<button type="button" id="tab-dogs" aria-controls="panel-dogs" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="4" cy="10" rx="1.7" ry="2.4"/><ellipse cx="9" cy="5.5" rx="1.7" ry="2.6"/><ellipse cx="15" cy="5.5" rx="1.7" ry="2.6"/><ellipse cx="20" cy="10" rx="1.7" ry="2.4"/><path d="M6 16Q12 6 18 16C22 24 14 20 12 20S2 24 6 16Z"/></svg>Dog training</button>
+<button type="button" id="tab-utilities" aria-controls="panel-utilities" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8L20 10h-7z"/></svg>Utility consulting</button>
+<button type="button" id="tab-ai" aria-controls="panel-ai" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M10 6h5q3 0 3 3v5M14 18H9q-3 0-3-3v-5"/></svg>AI workflows</button>
+</div>
+
 <section>
 <div class="panels">
-<article role="tabpanel" id="panel-design" aria-labelledby="tab-design" tabindex="0">
+<article role="region" id="panel-design" aria-labelledby="tab-design" tabindex="0" hidden>
 <h1>Custom 3D design &amp; printing</h1>
 <p>At nth, I turn sketches and measurements into things you can hold, from custom game pieces to a part that fits just right.</p>
 </article>
-<article role="tabpanel" id="panel-dogs" aria-labelledby="tab-dogs" tabindex="0" hidden>
+<article role="region" id="panel-dogs" aria-labelledby="tab-dogs" tabindex="0" hidden>
 <h1>Dog training</h1>
 <p>What would you love to do with your dog? Whether it’s a walk on a loose leash or a new trick, I’ll show you how to break it into small steps you can practice together.</p>
 </article>
-<article role="tabpanel" id="panel-utilities" aria-labelledby="tab-utilities" tabindex="0" hidden>
+<article role="region" id="panel-utilities" aria-labelledby="tab-utilities" tabindex="0" hidden>
 <h1>Utility software consulting</h1>
 <p>I help utilities choose and implement customer information and billing systems. We start with the real cases your team handles, then use them to compare software and test the results.</p>
 </article>
-<article role="tabpanel" id="panel-ai" aria-labelledby="tab-ai" tabindex="0" hidden>
+<article role="region" id="panel-ai" aria-labelledby="tab-ai" tabindex="0" hidden>
 <h1>AI workflows</h1>
 <p>I help teams figure out where AI can save time. We might start with meeting notes and build a workflow that drafts tasks, flags missing details and waits for your review.</p>
 </article>
@@ -98,22 +107,22 @@ p{font-size:1rem;margin:12px auto 20px}
 <footer><span>nth</span><a href="https://raerae.org/">raerae.org</a></footer>
 </div>
 <script>
-const tabs = [...document.querySelectorAll('[role="tab"]')];
+const tabs = [...document.querySelectorAll('.tabs button')];
 function selectTab(active) {
   for (const tab of tabs) {
     const selected = tab === active;
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
+    tab.setAttribute('aria-expanded', String(selected));
     document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
   }
 }
 function readService() {
-  selectTab(tabs.find(tab => tab.id === 'tab-' + location.hash.slice(1)) || tabs[0]);
+  selectTab(tabs.find(tab => tab.id === 'tab-' + location.hash.slice(1)));
 }
 tabs.forEach((tab, index) => {
   tab.addEventListener('click', () => {
-    selectTab(tab);
-    history.replaceState(null, '', '#'+tab.id.slice(4));
+    const open = tab.getAttribute('aria-expanded') !== 'true';
+    selectTab(open ? tab : null);
+    history.replaceState(null, '', open ? '#'+tab.id.slice(4) : location.pathname + location.search);
   });
   tab.addEventListener('keydown', event => {
     const step = matchMedia('(max-width:850px)').matches ? 2 : 1;
